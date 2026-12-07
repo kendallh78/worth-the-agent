@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Worth the Agent? — Evaluation Integrity Lab</title><meta content="An interactive architectural experiment using recorded Backblaze and KKBox model-evaluation investigations." name="description"/>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--ink:#151a1c;--paper:#f4f2eb;--cream:#eae7dc;--line:#cfcfc4;--muted:#5d6663;--green:#1e7864;--coral:#a13b63;--dark:#151d20;--light:#f7f7f0;font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--paper)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px}button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #b75a7f;outline-offset:3px}button:disabled{opacity:.35;cursor:not-allowed}::selection{background:#e7b6c8}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:'Space Grotesk',sans-serif}h1{font-size:clamp(3.7rem,9vw,9.5rem);line-height:.84;letter-spacing:-.09em;font-weight:600}h2{font-size:clamp(2.6rem,5.7vw,6rem);line-height:.98;letter-spacing:-.075em;font-weight:600}h3{font-size:1.3rem;letter-spacing:-.04em}.mono,.eyebrow,.count,.navlabel{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase}.eyebrow{color:var(--green)}.wrap{max-width:1480px;margin:auto;padding:0 clamp(20px,4vw,72px)}.top{height:75px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}.brand{display:flex;align-items:center;gap:12px;font-weight:700;text-decoration:none;color:var(--ink);font-size:.94rem}.brandmark{width:29px;height:29px;border:2px solid var(--ink);border-radius:50%;position:relative}.brandmark:after{content:'';width:11px;height:11px;background:var(--coral);border-radius:50%;position:absolute;right:-5px;top:-4px}.toplinks{display:flex;gap:9px;align-items:center}.toplinks a{text-decoration:none;color:var(--ink);font-size:.79rem;border:1px solid var(--line);padding:9px 13px;border-radius:30px}.toplinks a:hover{background:var(--ink);color:white}.chapter-nav{display:flex;gap:20px;align-items:center;overflow:auto;padding:13px 0;border-bottom:1px solid var(--line);scrollbar-width:none}.chapter-nav button{border:0;background:none;padding:4px 0;white-space:nowrap;font:500 .7rem 'DM Mono',monospace;text-transform:uppercase;color:#868d88}.chapter-nav button.active{color:var(--ink);box-shadow:0 2px var(--coral)}.chapter-nav .chapter-index{color:var(--coral);margin-right:8px}.hero{display:grid;grid-template-columns:1.1fr .9fr;min-height:660px;align-items:center;gap:30px;padding-top:52px;padding-bottom:70px}.hero h1 em{font-style:normal;color:var(--coral)}.hero .deck{font-size:clamp(1rem,1.5vw,1.28rem);line-height:1.5;max-width:520px;margin:30px 0 32px;color:#4a5351}.hero-eyebrow{margin-bottom:22px}.primary{border:1px solid var(--ink);border-radius:50px;background:var(--ink);color:#fff;padding:14px 22px;display:inline-flex;gap:16px;align-items:center;justify-content:center;font-weight:600;font-size:.88rem;transition:transform .2s,background .2s}.primary:hover{transform:translateY(-2px);background:#343b3e}.textlink{border:0;background:none;text-decoration:underline;text-underline-offset:4px;margin-left:18px;font-size:.84rem}.section{padding:100px 0;border-top:1px solid var(--line);scroll-margin-top:15px}.section-head{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-bottom:42px}.section-head>p{font-size:1.06rem;line-height:1.65;color:#4c5654;max-width:520px;align-self:end}.section-head .eyebrow{margin-bottom:18px}.big-index{font:500 3rem 'DM Mono';letter-spacing:-.08em;color:var(--coral)}.machine{border:1px solid #364449;background:var(--dark);border-radius:8px;overflow:hidden;color:#f5f5ed;box-shadow:0 15px 45px #151a1c17}.machine-top{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:14px 20px;border-bottom:1px solid #435050;font:500 .67rem 'DM Mono';letter-spacing:.07em;text-transform:uppercase;color:#b8c5bd}.machine-top .live{color:#8cd7b7}.live:before{content:'';display:inline-block;width:7px;height:7px;background:#95d9a6;border-radius:50%;margin-right:8px;box-shadow:0 0 13px #95d9a6}.machine-main{display:grid;grid-template-columns:minmax(0,1fr) 350px;min-height:540px}.chamber{padding:28px;position:relative;overflow:hidden;background-image:radial-gradient(#57666044 .7px,transparent .7px);background-size:21px 21px;display:flex;flex-direction:column}.chamber-title{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.chamber-title h3{font-size:clamp(1.3rem,2.3vw,2rem);line-height:1.12}.chamber-title .mono{color:#8fa19a}.machine-svg{width:100%;height:auto;max-height:365px;margin:auto;overflow:visible}.machine-svg text{font-family:'DM Mono',monospace}.pipe{stroke:#435551;stroke-width:1.5;fill:none;stroke-dasharray:5 7;transition:stroke .3s}.pipe.open{stroke:#a7d7bb;stroke-dasharray:none;stroke-width:2.5;filter:drop-shadow(0 0 5px #a7d7bb66)}.node-circle{fill:#243136;stroke:#6b8278;stroke-width:1.3;transition:fill .3s,stroke .3s}.node-circle.fired{fill:#204c3e;stroke:#9fdbb6;stroke-width:2}.node-circle.violated{fill:#593047;stroke:#e29ebd;stroke-width:2}.node-circle.dimmed{opacity:.45}.flow-dot{fill:#dcf5c9;filter:drop-shadow(0 0 7px #dbf8af)}.machine-caption{font:.7rem 'DM Mono';letter-spacing:.04em;color:#a3b0a8;display:flex;justify-content:space-between;gap:10px}.machine-side{border-left:1px solid #435050;background:#1d272b;display:flex;flex-direction:column;min-width:0}.side-head{padding:23px 23px 17px;border-bottom:1px solid #3c494b}.side-head h3{font-size:1.35rem;margin:8px 0}.side-head p{font-size:.84rem;color:#b7c4bc;line-height:1.5}.side-body{padding:20px 23px;flex:1}.evidence-lead{font-size:.7rem;color:#a5b5a9;text-transform:uppercase;font-family:'DM Mono';margin-bottom:13px}.evidence-big{font:500 clamp(2.2rem,3.4vw,3.2rem) 'Space Grotesk';letter-spacing:-.07em;line-height:1.1}.evidence-copy{color:#b9c6bd;font-size:.85rem;line-height:1.65;margin-top:13px}.evidence-stat{margin:17px 0;padding:15px;border-left:2px solid var(--coral);background:#29353a;font:500 .8rem 'DM Mono';line-height:1.8}.side-footer{border-top:1px solid #3c494b;padding:18px 23px;display:flex;justify-content:space-between;align-items:center;gap:9px}.mini-btn{border:1px solid #75867b;background:transparent;color:white;padding:10px 13px;border-radius:3px;font:500 .75rem 'DM Mono';transition:background .2s}.mini-btn:hover:not(:disabled){background:#34463f}.mini-btn.go{background:#d9e9d5;color:#11221a;border-color:#d9e9d5}.dots{display:flex;gap:7px}.dots i{display:block;width:18px;height:5px;border-radius:2px;background:#52635a}.dots i.on{background:#e7bdd0}.toolrow{border-top:1px solid #3d4d4b;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.toolbtn{background:#192529;color:white;border:0;border-right:1px solid #3d4d4b;text-align:left;padding:18px;min-height:101px;transition:background .2s}.toolbtn:last-child{border:0}.toolbtn:hover:not(:disabled){background:#2c3b3c}.toolbtn.chosen{background:#244335}.toolbtn b{display:block;font-family:'Space Grotesk';font-size:1rem;margin:8px 0 4px}.toolbtn small{font:500 .64rem 'DM Mono';color:#aebcaf}.toolbtn .toolnum{color:#d7a2b7;font:500 .66rem 'DM Mono'}.tag{font:500 .67rem 'DM Mono';border:1px solid #7b8d81;padding:7px 10px;border-radius:30px;color:#cfdbce;white-space:nowrap}.bridge-copy p{font-size:1.12rem;line-height:1.65;max-width:540px;color:#4c5d52;margin-top:24px}.bridge-control .large{font:600 clamp(3rem,5vw,6rem) 'Space Grotesk';letter-spacing:-.1em}.bridge-control input{width:100%;margin-inline:0;accent-color:var(--green);cursor:pointer;margin:22px 0}.kk-controls{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px}.case-select{display:flex;align-items:center;gap:12px}.case-select label{font:500 .72rem 'DM Mono';text-transform:uppercase}.case-select select{padding:10px 34px 10px 12px;background:transparent;border:1px solid #8e9b90;border-radius:3px;color:var(--ink)}.mode-tabs{display:flex;border:1px solid #b5beb4;border-radius:4px;overflow:hidden}.mode-tabs button{background:transparent;border:0;border-right:1px solid #b5beb4;padding:11px 15px;font:500 .74rem 'DM Mono'}.mode-tabs button:last-child{border:0}.mode-tabs button.active{background:var(--ink);color:white}.budget-pips{display:flex;gap:6px;margin:10px 0 17px}.budget-pips span{display:block;width:calc(20% - 5px);height:11px;border-radius:3px;background:#485751;transition:background .25s}.budget-pips span.filled{background:#e7bdd0}.trace-steps{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.trace-steps button{border:1px solid #778d81;background:#223137;color:#e9f1e9;border-radius:3px;padding:8px 10px;font:500 .7rem 'DM Mono'}.trace-steps button.current{background:#dcdfb1;color:#11221a}.trace-steps button:hover{border-color:#e7bdd0}.trace-steps button span{opacity:.65;margin-right:5px}.strategy-picker{width:100%;background:#29383a;color:#f3f6ec;border:1px solid #657b71;padding:11px;font-size:.84rem;border-radius:3px}.reveal-banner{padding:19px 23px;background:#3f2935;border-top:1px solid #9e627c;color:#f7e7ef;font-size:.84rem;line-height:1.6}.reveal-banner .mini-btn{margin-top:12px}.reveal-banner strong{font-family:'Space Grotesk';font-size:1.16rem;display:block}.evidence-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:20px}.evidence-tile{background:transparent;color:#eff4e9;border:1px solid #566a60;padding:13px;text-align:left;border-radius:4px;min-height:65px}.evidence-tile.selected{background:#2c4b3d;border-color:#80b69d}.evidence-tile b{font:500 .76rem 'DM Mono';display:block}.evidence-tile small{font:.67rem 'DM Mono';color:#a6b6aa}.evidence-tile:hover{border-color:#d4e1c7}.verdict{background:#182221;color:white;margin:0 calc(-1*clamp(20px,4vw,72px));padding:100px clamp(20px,4vw,72px)}.verdict h2{max-width:900px}.verdict h2 em{font-style:normal;color:#c3dbb6}.verdict-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#485852;margin-top:45px}.verdict-card{padding:28px;background:#202e2b}.verdict-card .mono{color:#b4d2bf}.verdict-card h3{font-size:1.5rem;margin:22px 0 13px}.verdict-card p{font-size:.9rem;color:#c2d0c5;line-height:1.65}.limits{margin-top:38px;max-width:920px;color:#bec9c0;font-size:.89rem;line-height:1.75}.foot{display:flex;justify-content:space-between;gap:20px;padding:35px 0 50px;border-top:1px solid var(--line);color:var(--muted);font-size:.83rem;flex-wrap:wrap}.foot a{color:var(--green)}.hide{display:none!important}.mobile-only{display:none}.flash{animation:flash .65s ease}.pulse{animation:pulse 1s ease-in-out infinite alternate}@keyframes flash{0%{filter:brightness(1.7)}100%{filter:brightness(1)}}@keyframes pulse{to{filter:drop-shadow(0 0 10px #a1e5bd)}}@media(max-width:1080px){.machine-main{grid-template-columns:minmax(0,1fr) 300px}.chamber{padding:20px}.hero{min-height:580px}.toolbtn{padding:13px}}@media(max-width:780px){.hero,.section-head,.bridge{grid-template-columns:1fr}.hero{min-height:auto;padding-top:70px;padding-bottom:65px}.machine-main{grid-template-columns:1fr}.machine-side{border-left:0;border-top:1px solid #435050;min-height:300px}.machine-svg{max-height:260px}.machine-caption{font-size:.6rem}.section{padding:70px 0}.outcome-grid,.verdict-grid{grid-template-columns:1fr}.toplinks .extra{display:none}.evidence-tiles{grid-template-columns:repeat(3,1fr)}}@media(max-width:460px){.toolrow{grid-template-columns:1fr}.toolbtn{min-height:68px}.evidence-tiles{grid-template-columns:1fr}.case-select{width:100%}.case-select select{flex:1}.mode-tabs{width:100%}.mode-tabs button{flex:1}.hero h1{font-size:clamp(3.6rem,15vw,5rem)}.toplinks a{padding:8px}.chamber-title h3{font-size:1.25rem}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* 2026 editorial instrument extension */
+.reveal-section{padding:95px 0;border-top:1px solid var(--line)}.reveal-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.7fr);gap:42px;align-items:end;margin-bottom:30px}.reveal-head h2{font-size:clamp(2.3rem,5vw,5.3rem)}.reveal-head p{font-size:.99rem;line-height:1.65;color:var(--muted)}.instrument{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,.78fr);background:#161e20;color:#edf1e9;border:1px solid #3b4945;border-radius:6px;overflow:hidden}.instrument-main{padding:25px 30px 30px;min-width:0}.instrument-side{border-left:1px solid #43514e;background:#202a2b;padding:25px;display:flex;flex-direction:column;gap:14px}.instrument .mono{color:#b8c9bc}.instrument-controls{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:18px 0 22px}.instrument-controls button,.toggle-btn{padding:10px 13px;border:1px solid #5b6b64;background:none;color:#d8e2db;border-radius:3px;font:500 .71rem 'DM Mono';cursor:pointer}.instrument-controls button.active,.toggle-btn.active{background:#e5ebdc;color:#15201a;border-color:#e5ebdc}.instrument-numeral{font:600 clamp(2.4rem,4.4vw,4.7rem)/1 'Space Grotesk';letter-spacing:-.08em;color:#f1f4e9}.instrument-numeral.coral{color:#e7bdd0}.instrument-side h3{font-size:1.45rem}.instrument-side p{color:#c5d0c8;font-size:.86rem;line-height:1.65}.scope-note{font:400 .69rem/1.6 'DM Mono';color:#879a90!important}.axis-label{display:flex;justify-content:space-between;color:#a8bbb0;font:.67rem 'DM Mono';margin-top:13px}.metric-track{height:23px;border-left:1px solid #82968b;border-right:1px solid #82968b;border-bottom:1px solid #82968b;position:relative;display:flex;align-items:center}.metric-fill{height:8px;background:#d591af;transition:width .55s cubic-bezier(.2,.8,.2,1)}.metric-fill.green{background:#9acdb4}.model-grid{display:grid;grid-template-columns:minmax(140px,1.2fr) minmax(0,2fr) 65px;gap:11px;align-items:center;margin:14px 0}.model-grid .mono{overflow-wrap:anywhere;letter-spacing:0;font-size:.65rem}.scan-slider{width:100%;accent-color:#d591af;cursor:ew-resize;margin:15px 0 4px}.evidence-seam{height:1px;background:#40534a;margin:18px 0}.result-pills{display:flex;gap:7px;flex-wrap:wrap}.result-pills span{border:1px solid #52635a;color:#c8d9cb;border-radius:40px;padding:5px 9px;font:500 .64rem 'DM Mono'}.layer-header{display:flex;justify-content:space-between;gap:10px;align-items:center}.layer-workshop{background:#e5e9df;border:1px solid #b8c9bb;border-radius:5px;padding:23px;margin-top:24px}.layer-workshop h3{font-size:1.45rem}.layer-buttons{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}.layer-buttons button{border:1px solid #9bac9e;background:transparent;border-radius:30px;padding:10px 14px;font:500 .7rem 'DM Mono';color:#24332c}.layer-buttons button.active{background:#1d3830;color:white;border-color:#1d3830}.blueprint{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:18px 0}.blueprint .stage{min-height:128px;border:1px solid #aebeb0;background:#f6f5ee;border-radius:3px;padding:13px;position:relative}.blueprint .stage.active{border-color:var(--coral);box-shadow:inset 0 -3px var(--coral)}.blueprint .stage:after{content:'→';position:absolute;right:-11px;top:44%;color:#63776d;font-size:17px;z-index:1}.blueprint .stage:last-child:after{display:none}.blueprint .stage .mono{color:#61766b}.blueprint .stage strong{display:block;margin:9px 0;font:600 .92rem 'Space Grotesk';line-height:1.1}.blueprint .stage small{display:block;font-size:.7rem;color:#57685f;line-height:1.4}.layer-description{display:grid;grid-template-columns:1fr 1fr;gap:24px;border-top:1px solid #b7c8b8;padding-top:19px}.layer-description p{font-size:.88rem;color:#415149;line-height:1.6}.layer-description strong{display:block;margin-bottom:7px;font-size:.88rem}.trace-film{display:flex;gap:6px;overflow-x:auto;padding:12px 0}.trace-film button{flex:1;min-width:90px;border:1px solid #a5b7a8;padding:10px;background:transparent;text-align:left;color:#33473c;font:500 .68rem 'DM Mono'}.trace-film button.selected{background:#203a31;color:#eff2e9}.figure-cap{font:.68rem/1.6 'DM Mono';color:#566c60;text-align:center}.live-path{stroke-dasharray:7 10;animation:flowpath 2.3s linear infinite}@keyframes flowpath{to{stroke-dashoffset:-34}}.inspector-tap{font:500 .65rem 'DM Mono';color:#a9d8b8;margin-top:14px}.minibar{height:9px;background:#394942;border-radius:15px;overflow:hidden;margin-top:8px}.minibar span{display:block;height:100%;background:#d591af;transition:width .4s}.evidence-micro{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.evidence-micro>div{padding:12px;background:#293939;border:1px solid #465a52}.evidence-micro strong{display:block;font:600 1.5rem 'Space Grotesk';color:#e7bdd0}.evidence-micro small{font:.67rem 'DM Mono';color:#bed0c3}.compact-method{padding:20px 0;border-top:1px solid #cdd1c5}.compact-method summary{font-weight:700;cursor:pointer}.compact-method p{font-size:.85rem;line-height:1.6;color:#526259;margin-top:10px}button:focus-visible{outline-offset:3px}@media(max-width:850px){.instrument,.design-map,.reveal-head{grid-template-columns:1fr}.instrument-side,.map-controls{border-left:0;border-right:0;border-top:1px solid #43514e}.blueprint{grid-template-columns:repeat(2,minmax(0,1fr))}.blueprint .stage:nth-child(2):after{display:none}}@media(max-width:510px){.instrument-main,.instrument-side,.map-controls,.map-visual{padding:18px}.model-grid{grid-template-columns:minmax(110px,1.15fr) minmax(0,2fr) 50px;gap:6px}.layer-description{grid-template-columns:1fr}.blueprint .stage{min-height:140px}.reveal-section{padding:65px 0}}@media(prefers-reduced-motion:reduce){.live-path{animation:none!important}.metric-fill{transition:none}}
+</style><style>
+/* v3: a shorter, approachable experience with optional technical depth */
+.hero{min-height:72vh!important}.hero h1{font-size:clamp(3.6rem,8vw,7.7rem)!important}.hero .deck{max-width:590px;font-size:clamp(1.13rem,2vw,1.45rem)!important;line-height:1.55}.section{padding-bottom:clamp(52px,6vw,92px)!important}.section-head{margin-bottom:29px!important}.section-head p{max-width:540px!important;font-size:1.03rem!important;line-height:1.7!important}.reveal-section.embedded-lens,.reveal-section.embedded-xray{padding:22px 0 8px!important;min-height:0!important;border:0!important}.embedded-lens .reveal-head,.embedded-xray .reveal-head{margin-bottom:20px!important}.embedded-lens .reveal-head h2,.embedded-xray .reveal-head h2{font-size:clamp(1.5rem,3vw,2.4rem)!important}.deep-dive{margin-top:28px;border:1px solid #b8bdb2;border-radius:12px;background:#f4f3ed;overflow:hidden;color:#202924}.deep-dive>summary{cursor:pointer;padding:20px 24px;font-size:1rem;font-weight:700;display:list-item;list-style-position:inside;transition:background .15s}.deep-dive>summary:hover{background:#e9eae1}.deep-dive[open]>summary{border-bottom:1px solid #cdd1c6}.deep-dive>.reveal-section,.deep-dive>.limits{padding:22px!important}.verdict .design-map{margin-top:22px!important}.verdict .deep-dive{background:#192b25;color:#f4f4ed;border-color:#526a5a}.verdict .deep-dive>summary:hover{background:#233a31}.verdict .limits{border:0!important;margin:0!important}.embedded-xray .layer-workshop,.embedded-lens .instrument{box-shadow:none!important}@media(max-width:700px){.hero{min-height:initial!important}.deep-dive>.reveal-section,.deep-dive>.limits{padding:14px!important}.deep-dive>summary{padding:16px!important}}
+</style><style>[hidden]{display:none!important}.kk-verdict{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:.85rem 0 1rem;padding:.65rem .8rem;border:1px solid #91a297;border-radius:.25rem;color:#182723;font-size:.9rem}
+.kk-verdict legend{padding:0 .3rem;font-weight:700}.kk-verdict label{display:inline-flex;align-items:center;gap:.35rem;cursor:pointer}.kk-verdict input{accent-color:#a13b63}
+[aria-disabled=true].mini-btn.go{opacity:.5;cursor:not-allowed}#trace-steps button[aria-current=step]{outline:2px solid #a13b63;outline-offset:2px}
+</style><style>
+
+.hero-teaser {
+  min-width: 0;
+  width: 100%;
+  max-width: 540px;
+  justify-self: center;
+  margin: 0;
+  padding: clamp(14px, 2.5vw, 26px);
+  border: 1px solid #465953;
+  border-radius: 12px;
+  background: #202e2b;
+  color: #f7f7f0;
+}
+.hero-teaser .eyebrow { color: #c5d4c8; }
+.teaser-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #52675c;
+}
+.teaser-status { color: #efd0df; }
+.teaser-status::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #d591af;
+}
+.teaser-model {
+  margin: clamp(18px, 2.5vw, 28px) 0 0;
+  padding: clamp(16px, 3vw, 30px);
+  border: 1px solid #758b7d;
+  border-radius: 8px;
+  background: #2b3c36;
+}
+.teaser-model span, .teaser-model strong { display: block; }
+.teaser-label { color: #c5d4c8; font: 500 .82rem/1.4 'DM Mono', monospace; }
+.teaser-model strong {
+  margin-top: 8px;
+  font: 600 clamp(1.45rem, 2.6vw, 2.25rem)/1.15 'Space Grotesk', sans-serif;
+}
+.teaser-context {
+  max-width: 36ch;
+  margin-top: 9px;
+  font-size: .95rem;
+  line-height: 1.5;
+  color: #d2ded5;
+}
+.teaser-stem { width: 2px; height: 28px; margin: auto; background: #9c788a; }
+.hero-teaser[data-preview] .teaser-stem { background: #f2b4d0; }
+.teaser-checks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(5px, 1.2vw, 12px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.teaser-checks li { display: flex; position: relative; flex-direction: column; }
+.teaser-checks li::before {
+  content: '';
+  width: 2px;
+  height: 17px;
+  margin: 0 auto;
+  background: #9c788a;
+}
+.teaser-checks li:is(:first-child, :last-child)::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: calc(100% + clamp(5px, 1.2vw, 12px));
+  height: 2px;
+  background: #9c788a;
+  pointer-events: none;
+}
+.teaser-checks li:first-child::after { left: 50%; transform-origin: right; }
+.teaser-checks li:last-child::after { right: 50%; transform-origin: left; }
+.teaser-checks li.preview::before, .teaser-checks li.preview::after { background: #f2b4d0; }
+.teaser-checks li.preview::before { transform-origin: top; }
+@media (prefers-reduced-motion: no-preference) {
+  .teaser-checks li.preview::before { animation: teaser-connect-down .22s ease-out both; }
+  .teaser-checks li.preview::after { animation: teaser-connect-across .22s ease-out both; }
+  .teaser-checks li.preview:is(:first-child, :last-child)::before { animation-delay: .18s; }
+}
+@keyframes teaser-connect-across { from { transform: scaleX(0); } }
+@keyframes teaser-connect-down { from { transform: scaleY(0); } }
+.teaser-checks button {
+  flex: 1;
+  min-width: 0;
+  min-height: 70px;
+  padding: 8px 4px;
+  border: 1px solid #83978a;
+  border-radius: 6px;
+  background: #293a34;
+  color: inherit;
+  font: 600 clamp(.875rem, 1.35vw, 1.1rem)/1.2 'Space Grotesk', sans-serif;
+}
+.teaser-checks li.preview button {
+  border-color: #f2b4d0;
+  background: #593047;
+}
+.hero-teaser figcaption {
+  min-height: 3em;
+  margin-top: 17px;
+  color: #e8eee9;
+  font-size: .94rem;
+  line-height: 1.5;
+  text-align: center;
+}
+[data-bb].teaser-target { outline: 3px solid #b75a7f; outline-offset: -5px; }
+.backblaze-heading { grid-template-columns: 1fr; gap: 14px; }
+.backblaze-heading h2 { text-wrap: balance; }
+#backblaze .backblaze-heading > p { max-width: none !important; }
+.journey-nav {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 3vw, 32px);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.journey-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: .8em;
+  min-height: 68px;
+  padding: 4px 0 0;
+  border-bottom: 4px solid transparent;
+  color: #526059;
+  text-decoration: none;
+  font-size: clamp(.9rem, 1.55vw, 1.18rem);
+  font-weight: 700;
+}
+.journey-nav a span:first-child { color: var(--coral); font: 500 .85em 'DM Mono', monospace; }
+.journey-nav a[aria-current], .journey-nav a:hover {
+  border-color: var(--coral);
+  color: var(--ink);
+}
+#top, #backblaze, #constraint, #workbench, #verdict { scroll-margin-top: 74px; }
+@media (max-width: 620px) {
+  .journey-nav { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 4px; }
+  .journey-nav a { flex-direction: column; justify-content: center; gap: 3px; min-height: 62px; font-size: .75rem; line-height: 1.15; text-align: center; }
+}
+.constraint-summary {
+  max-width: 740px;
+  padding: clamp(18px, 3vw, 28px);
+  border-left: 3px solid var(--coral);
+  background: #efe5e9;
+  line-height: 1.55;
+}
+.constraint-summary strong { display: block; margin-bottom: 6px; font-size: 1.25rem; }
+.chapter-end { display: flex; justify-content: flex-end; margin-top: 24px; }
+.primary { text-decoration: none; }
+.case-select { min-width: 0; max-width: 100%; }
+.case-select select { min-width: 0; }
+.kk-budget-note {
+  margin-bottom: 18px;
+  border-left: 3px solid var(--coral);
+  padding: 12px 15px;
+  background: #efe5e9;
+  color: #45303b;
+  line-height: 1.5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kk-budget-note.entered { animation: budget-arrive .32s ease-out; }
+  @keyframes budget-arrive { from { transform: translateX(-8px); } }
+}
+.verdict-rubric { margin-top: 8px; }
+.results-lead { max-width: 72ch; margin: 22px 0; color: #d6e3d9; line-height: 1.65; }
+.pass-definition { max-width: 76ch; margin: 0 0 24px; padding: 14px 16px; border: 1px solid #52675c; border-radius: 6px; color: #d6e3d9; line-height: 1.55; }
+.pass-definition .eyebrow { margin-bottom: 5px; color: #e7bdd0; }
+.results-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; margin-bottom: 26px; }
+.result-group { padding: clamp(12px, 2.5vw, 26px); border-radius: 8px; background: #f2f2e9; color: var(--ink); }
+.result-group .eyebrow { color: var(--coral); }
+.result-group h3 { margin: 8px 0; }
+.result-group p { font-size: .9rem; line-height: 1.55; color: #48574f; }
+.result-group table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: .88rem; }
+.result-group caption { text-align: left; padding: 4px 0; color: #48574f; }
+.result-group th, .result-group td { padding: 8px 6px; border-bottom: 1px solid #ccd2c6; }
+.result-group th { text-align: left; }
+.result-group td, .result-group thead th:not(:first-child) { text-align: center; }
+.result-group .result-best { color: #8d2d54; font-weight: 800; }
+:is([data-bb-node], [data-kk-node]) { -webkit-tap-highlight-color: transparent; }
+:is([data-bb-node], [data-kk-node]):not([aria-disabled="true"]) { cursor: pointer; }
+:is([data-bb-node], [data-kk-node]):not([aria-disabled="true"]):hover circle,
+:is([data-bb-node], [data-kk-node]):focus circle { stroke: #f2b4d0; stroke-width: 3; }
+:is([data-bb-node], [data-kk-node]):focus { outline: none; }
+[data-kk-node="profile"][aria-pressed="true"] circle { fill: #214637; }
+#profile-button.chosen { background: #244335; }
+.engineering-takeaway {
+  max-width: 76ch;
+  margin: 34px 0 28px;
+  padding-left: 18px;
+  border-left: 3px solid var(--coral);
+}
+.engineering-takeaway .eyebrow { color: #e7bdd0; }
+.engineering-takeaway h3 { margin: 7px 0; font-size: clamp(1.35rem, 3vw, 2.35rem); }
+.engineering-takeaway p { color: #d6e3d9; line-height: 1.65; }
+.results-details { padding: clamp(10px, 2.2vw, 24px); }
+.verdict .results-details .embedded-lens,
+.verdict .results-details .embedded-xray { color: var(--ink); }
+@media (max-width: 760px) {
+  .results-pair { grid-template-columns: 1fr; }
+}
+
+body { overflow-x: clip; }
+#chapter-content > :is(.section, .verdict) { padding-top: clamp(24px, 3vw, 42px); }
+#chapter-content > section[hidden] { display: none !important; }
+#chapter-content h1:focus, #chapter-content h2:focus { outline: none; }
+.chapter-end { justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+#kk-machine .machine-main {
+  grid-template-columns: minmax(0, 1fr) minmax(310px, 31%);
+}
+#kk-machine .machine-top { flex-wrap: wrap; gap: 8px 16px; }
+.kk-header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+#kk-reset { padding: 6px 9px; }
+.kk-machine-left { min-width: 0; display: flex; flex-direction: column; }
+#kk-machine .chamber { flex: 1; }
+#kk-machine .machine-svg { max-height: 430px; }
+:is(#blaze-machine, #kk-machine) .machine-side { min-width: 0; container-type: inline-size; }
+.audit-evidence-panel {
+  min-block-size: 19.5rem;
+  overflow-wrap: anywhere;
+}
+.audit-evidence-panel .side-head { padding-block: 15px 9px; }
+.audit-evidence-panel .side-body { padding-block: 8px 12px; }
+.audit-evidence-panel .evidence-big { font-size: clamp(1.8rem, 2.7vw, 2.5rem); }
+.audit-evidence-panel .evidence-copy { margin-top: 6px; line-height: 1.45; }
+.audit-evidence-panel .evidence-stat { margin: 8px 0 0; padding: 7px 10px; line-height: 1.45; }
+@container (max-width: 390px) {
+  .audit-evidence-panel { min-block-size: 22.5rem; }
+}
+@container (max-width: 320px) {
+  .audit-evidence-panel { min-block-size: 23.5rem; }
+  #blaze-machine .audit-evidence-panel { min-block-size: 26rem; }
+}
+#kk-machine #trace-result { min-height: 6em; }
+@media (max-width: 480px) {
+  #kk-machine .machine-caption { min-height: 3em; }
+}
+.kk-profile-row { padding: 10px 18px; border-top: 1px solid #435050; }
+.kk-budget-panel {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 22px;
+  border-block: 1px solid #435050;
+  color: #d9e8e1;
+}
+.kk-budget-panel strong { display: block; font: 600 2.5rem/1.1 'Space Grotesk', sans-serif; }
+.kk-budget-detail { min-width: 0; padding-left: 16px; border-left: 1px solid #52675c; font-size: .85rem; }
+.kk-budget-detail .budget-pips { max-width: 145px; width: 100%; margin: 7px 0 0; }
+.kk-findings { padding: 15px 22px; border-bottom: 1px solid #435050; color: #d9e8e1; }
+.kk-findings ul { list-style: none; padding: 0; margin: 8px 0 0; font-size: .86rem; }
+.kk-findings li + li { margin-top: 6px; }
+.kk-findings li::before { content: '○'; display: inline-block; width: 1.5em; color: #9dd8b4; }
+.kk-findings li[data-complete]::before { content: '✓'; }
+.kk-trace-wrap:has(.hide) { display: none; }
+.kk-trace-wrap { padding: 0 22px 16px; }
+.kk-verdict-controls {
+  margin: 14px;
+  padding: 14px;
+  border: 1px solid #d591af;
+  border-radius: 8px;
+  background: #382d36;
+  color: #f7ebf2;
+}
+.kk-verdict-controls p { font-size: .86rem; line-height: 1.45; }
+.kk-verdict-controls .kk-verdict {
+  gap: 0;
+  margin: 12px 0;
+  padding: 0;
+  border-color: #977986;
+  color: inherit;
+}
+.kk-verdict-controls .kk-verdict legend { color: #efb3cf; }
+.kk-verdict-controls label { flex: 1 1 auto; padding: 8px 6px; font-size: .78rem; }
+.kk-verdict-controls label:has(input:checked) { background: #f2b4d0; color: #251b22; }
+.kk-verdict-controls .go { width: 100%; min-height: 40px; border-color: #f2b4d0; background: #f2b4d0; color: #251b22; }
+@media (max-width: 850px) {
+  #kk-machine .machine-main { grid-template-columns: 1fr; }
+}
+.chapter-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-size: .9rem;
+  text-underline-offset: .22em;
+}
+.hero .textlink { display: inline-block; color: var(--ink); padding: 6px 0; }
+</style>
+</head><body>
+<div class="wrap"><header class="top"><a class="brand" href="#top"><span class="brandmark"></span> EVALUATION INTEGRITY LAB</a></header>
+<nav class="journey-nav" aria-label="Experiment chapters">
+  <a href="#top" aria-current="location"><span aria-hidden="true">01</span><span>The question</span></a>
+  <a href="#backblaze"><span aria-hidden="true">02</span><span>Backblaze</span></a>
+  <a href="#constraint"><span aria-hidden="true">03</span><span>The constraint</span></a>
+  <a href="#workbench"><span aria-hidden="true">04</span><span>KKBox</span></a>
+  <a href="#verdict"><span aria-hidden="true">05</span><span>The findings</span></a>
+</nav>
+<main id="chapter-content">
+<section class="hero" id="top"><div><div class="eyebrow hero-eyebrow">Two real-data experiments · One practical question</div><h1>Does this need<br/><em>an AI agent?</em></h1><p class="deck">An AI model can look accurate and still have serious problems hiding underneath. We tested four ways to uncover them. Can you figure out which approach works best?</p><a class="primary" id="begin" href="#backblaze">Start the investigation →</a><a class="textlink" id="jump-results" href="#verdict">Skip to results</a><p style="font:.66rem 'DM Mono';margin-top:27px;color:#75817a">RECORDED TRACES · NO LIVE MODEL · NO FABRICATED AGENT REASONING</p></div><figure class="hero-teaser" aria-labelledby="teaser-title">
+  <div class="teaser-meta mono">
+    <span>Backblaze · Case FT-21</span>
+    <span class="teaser-status">Evidence sealed</span>
+  </div>
+  <div class="teaser-model">
+    <span class="teaser-label">Hard-drive failure prediction</span>
+    <strong id="teaser-title">Looks accurate overall.</strong>
+    <p class="teaser-context">The report says the model can predict hard-drive failures. Which part of that evaluation would you verify first?</p>
+  </div>
+  <div class="teaser-stem" aria-hidden="true"></div>
+  <ul class="teaser-checks" aria-label="Choose a first check">
+    <li><button type="button" data-teaser-audit="0" data-question="Could the model be using information from the future?">Feature timing</button></li>
+    <li><button type="button" data-teaser-audit="1" data-question="Does the test reflect how the model would be used?">Train/test split</button></li>
+    <li><button type="button" data-teaser-audit="2" data-question="Could the model miss failures for a particular hard-drive model?">Subgroup recall</button></li>
+  </ul>
+  <figcaption id="teaser-question">Choose a check to start your investigation.</figcaption>
+</figure></section>
+<section class="section" id="backblaze"><div class="section-head backblaze-heading"><div><div class="eyebrow">02 / Backblaze</div><h2>Can we trust a failure prediction?</h2></div><p>A missed prediction can cost the chance to replace a hard drive before it fails. These checks examine the model’s <strong>evaluation</strong> across hard drives. This is one frozen Q1 example. The later-quarter benchmark is in The findings.</p></div>
+<div class="machine" id="blaze-machine"><div class="machine-top"><span>BACKBLAZE / FT-21 / Q1 FROZEN CASE</span><span class="live">Evidence connected</span></div><div class="machine-main"><div class="chamber"><div class="chamber-title"><div><div class="mono" style="color:#8eaaa0">3 WAYS TO CHECK</div><h3>Prove the evaluation is trustworthy.</h3></div><span class="tag" id="bb-counter">0 / 3 opened</span></div><svg aria-label="Backblaze diagnostic checks" class="machine-svg" role="group" viewbox="0 0 660 350"><path class="pipe" d="M 330 72 V 130 H 110 V 180" id="bp0"></path><path class="pipe" d="M 330 72 V 180" id="bp1"></path><path class="pipe" d="M 330 72 V 130 H 550 V 180" id="bp2"></path><g data-bb-node="overview" role="button" tabindex="0" aria-label="Show the evaluation overview"><circle cx="330" cy="68" fill="#293734" r="43" stroke="#b8c9bb" stroke-width="1.5"></circle><text fill="#dfede5" font-size="11" text-anchor="middle" x="330" y="61">MODEL</text><text fill="#9cb6a7" font-size="10" text-anchor="middle" x="330" y="77">EVALUATION</text></g><g id="bn0" data-bb-node="0" role="button" tabindex="0" aria-label="Feature timestamps"><circle class="node-circle" cx="110" cy="228" r="48"></circle><text fill="#f2f6ee" font-size="11" text-anchor="middle" x="110" y="220">FEATURE</text><text fill="#f2f6ee" font-size="11" text-anchor="middle" x="110" y="235">TIMESTAMPS</text></g><g id="bn1" data-bb-node="1" role="button" tabindex="0" aria-label="Split integrity"><circle class="node-circle" cx="330" cy="228" r="48"></circle><text fill="#f2f6ee" font-size="11" text-anchor="middle" x="330" y="220">SPLIT</text><text fill="#f2f6ee" font-size="11" text-anchor="middle" x="330" y="235">INTEGRITY</text></g><g id="bn2" data-bb-node="2" role="button" tabindex="0" aria-label="Hard-drive recall"><circle class="node-circle" cx="550" cy="228" r="48"></circle><text fill="#f2f6ee" font-size="11" text-anchor="middle" x="550" y="220">HARD-DRIVE</text><text fill="#f2f6ee" font-size="11" text-anchor="middle" x="550" y="235">RECALL</text></g><text fill="#8ba399" font-size="10" id="bs0" text-anchor="middle" x="110" y="302">UNINSPECTED</text><text fill="#8ba399" font-size="10" id="bs1" text-anchor="middle" x="330" y="302">UNINSPECTED</text><text fill="#8ba399" font-size="10" id="bs2" text-anchor="middle" x="550" y="302">UNINSPECTED</text></svg><div class="machine-caption"><span>OPEN EACH AUDIT TO EXPOSE WHAT THE MODEL REPORT HIDES</span><span>Q1 PACKET / REPLAY</span></div></div><aside class="machine-side"><div class="audit-evidence-panel" role="region" aria-label="Audit evidence"><div class="side-head"><div class="mono" style="color:#9ab8a4">EVIDENCE VIEWER</div><h3 id="bb-evidence-title">The surface looks ordinary.</h3><p id="bb-evidence-intro">Choose a diagnostic. Each audit reveals a different reason that evaluation metrics may be misleading.</p></div><div class="side-body"><div class="evidence-lead" id="bb-evidence-label">Pending investigation</div><div class="evidence-big" id="bb-evidence-number">—</div><div class="evidence-copy" id="bb-evidence-desc">The evidence is drawn from recorded Backblaze Q1 case FT-21, not a simulated success story.</div><div class="evidence-stat hide" id="bb-evidence-raw"></div></div></div><div class="side-footer"><button class="mini-btn" id="bb-reset">↺ Reset</button><span class="mono" id="bb-remaining" style="color:#acc2b1">3 checks remaining</span></div></aside></div><div class="toolrow" id="bb-tools"><button class="toolbtn" data-bb="0"><span class="toolnum">CHECK 01 / COST 1</span><b>Source time</b><small>Did future observations enter?</small></button><button class="toolbtn" data-bb="1"><span class="toolnum">CHECK 02 / COST 1</span><b>Holdout integrity</b><small>Is the validation protocol valid?</small></button><button class="toolbtn" data-bb="2"><span class="toolnum">CHECK 03 / COST 1</span><b>Model recall</b><small>Is one hard-drive group failing?</small></button></div></div>
+<div class="chapter-end"><a class="chapter-back" href="#top">← The question</a><a class="primary" href="#constraint">See the constraint →</a></div>
+</section>
+<section class="section" id="constraint">
+  <div class="section-head">
+    <div><h2>Now you have to choose.</h2></div>
+    <p>The first investigation let you run every check. Now imagine each check uses limited resources. You cannot inspect everything, so the order matters.</p>
+  </div>
+  <div class="constraint-summary">
+    <strong>Five points available. Six needed for all three checks.</strong>
+    <p>Each full check costs two points. An optional one-point profile gives you clues about where to start. The experiment assigns these costs. Actual latency and model calls are separate measures.</p>
+  </div>
+  <div class="chapter-end"><a class="chapter-back" href="#backblaze">← Backblaze</a><a class="primary" href="#workbench">Continue to KKBox →</a></div>
+</section>
+<section class="section" id="workbench"><div class="section-head"><div><div class="eyebrow">04 / KKBox</div><h2>You make the call.</h2></div><p>This model predicts which music subscribers may cancel. You have five points to investigate its evaluation. Gather evidence, then decide whether to approve it, stop it, or ask for more information.</p></div>
+<div class="kk-budget-note"><div class="mono">How to play</div><p>An orientation profile costs 1 point. Each deeper check costs 2. Read the evidence and choose <strong>Ship</strong>, <strong>Hold</strong>, or <strong>Request more evidence</strong>. You may not have enough points to prove everything. Select an open check again to return its points.</p></div><div class="kk-controls"><div class="case-select"><label for="case-select">Case file</label><select id="case-select"></select></div><div aria-label="Investigation modes" class="mode-tabs"><button class="active" id="tab-you">Your investigation</button><button id="tab-ghost">How the systems did</button></div></div>
+<div class="machine" id="kk-machine">
+  <div class="machine-top">
+    <span id="kk-case-head">KKBOX / KB-03 / RETROSPECTIVE AUDIT</span>
+    <div class="kk-header-actions">
+      <span class="live" id="kk-state">Awaiting decision</span>
+      <button class="mini-btn" id="kk-reset" type="button">↺ Reset case</button>
+    </div>
+  </div>
+  <div class="machine-main">
+    <div class="kk-machine-left">
+<div class="chamber"><div class="chamber-title"><div><div class="mono" id="kk-context" style="color:#8eaaa0">5 POINTS TO INVESTIGATE</div><h3 id="kk-chamber-title">Which evidence do you trust first?</h3></div><span class="tag" id="kk-budget">5 remaining</span></div><svg aria-label="KKBox diagnostic checks" class="machine-svg" role="group" viewbox="0 0 660 350"><path class="pipe" d="M 330 56 V 103 L 110 165" id="kp0"></path><path class="pipe" d="M 330 56 V 165" id="kp1"></path><path class="pipe" d="M 330 56 V 103 L 550 165" id="kp2"></path><g data-kk-node="profile" role="button" tabindex="0" aria-label="Open orientation profile, 1 point"><circle cx="330" cy="56" fill="#2b3837" r="40" stroke="#b1cbb9"></circle><text fill="#e8f2ec" font-size="11" text-anchor="middle" x="330" y="50">CHURN</text><text fill="#e8f2ec" font-size="11" text-anchor="middle" x="330" y="65">MODEL</text></g><g id="kn0" data-kk-node="availability" role="button" tabindex="0" aria-label="Feature availability, 2 points"><circle class="node-circle" cx="110" cy="208" r="46"></circle><text fill="#f4f3ea" font-size="11" text-anchor="middle" x="110" y="202">FEATURE</text><text fill="#f4f3ea" font-size="11" text-anchor="middle" x="110" y="216">AVAILABILITY</text></g><g id="kn1" data-kk-node="validation" role="button" tabindex="0" aria-label="Split validation, 2 points"><circle class="node-circle" cx="330" cy="208" r="46"></circle><text fill="#f4f3ea" font-size="11" text-anchor="middle" x="330" y="202">SPLIT</text><text fill="#f4f3ea" font-size="11" text-anchor="middle" x="330" y="216">VALIDATION</text></g><g id="kn2" data-kk-node="subgroup" role="button" tabindex="0" aria-label="Subgroup recall, 2 points"><circle class="node-circle" cx="550" cy="208" r="46"></circle><text fill="#f4f3ea" font-size="11" text-anchor="middle" x="550" y="202">SUBGROUP</text><text fill="#f4f3ea" font-size="11" text-anchor="middle" x="550" y="216">RECALL</text></g><path class="pipe" d="M330 95 V 112"></path><text fill="#a7c1ad" font-size="10" text-anchor="middle" x="330" y="122">PROFILE / ORIENTATION</text><text fill="#8ba399" font-size="10" id="ks0" text-anchor="middle" x="110" y="286">UNINSPECTED</text><text fill="#8ba399" font-size="10" id="ks1" text-anchor="middle" x="330" y="286">UNINSPECTED</text><text fill="#8ba399" font-size="10" id="ks2" text-anchor="middle" x="550" y="286">UNINSPECTED</text><text fill="#9caea5" font-size="10" id="kk-footnote" text-anchor="middle" x="330" y="330">UNOPENED AUDITS MAY CONTAIN THE MISSING EVIDENCE</text></svg><div class="machine-caption"><span id="kk-path">PATH / NO CHECKS YET</span><span id="kk-mode-label">VISITOR ROUTE</span></div></div>
+      <div id="kk-play-tools">
+        <div class="kk-profile-row"><button class="mini-btn" id="profile-button" type="button">Read orientation profile / −1 unit</button></div>
+<div class="toolrow"><button class="toolbtn" data-kk="availability"><span class="toolnum">AUDIT A / −2 UNITS</span><b>Source time</b><small>Evidence after prediction date?</small></button><button class="toolbtn" data-kk="validation"><span class="toolnum">AUDIT B / −2 UNITS</span><b>Split integrity</b><small>Subscriber overlap prohibited?</small></button><button class="toolbtn" data-kk="subgroup"><span class="toolnum">AUDIT C / −2 UNITS</span><b>Subgroup recall</b><small>Hidden classification failures?</small></button></div>
+      </div>
+    </div>
+    <aside class="machine-side">
+      <div class="audit-evidence-panel" role="region" aria-label="Case evidence">
+<div class="side-head"><div class="mono" id="kk-side-kicker" style="color:#9ab8a4">CASE OVERVIEW</div><h3 id="kk-evidence-title">An evaluation needs your review.</h3><p id="kk-evidence-intro">Choose a diagnostic or start with the inexpensive orientation profile. Evidence appears only when you pay its diagnostic cost.</p></div>
+      <div class="side-body" id="kk-current-evidence" hidden>
+<div class="evidence-lead" id="kk-evidence-label">Budget available</div><div class="evidence-big" id="kk-evidence-number">5 / 5</div><div class="evidence-copy" id="kk-evidence-desc">Find all supported problems, or make the evidence-grounded decision that you cannot know yet.</div><div class="evidence-stat hide" id="kk-evidence-raw"></div>
+      </div>
+      </div>
+      <div class="kk-budget-panel" id="kk-budget-panel">
+        <div><div class="mono">Budget status</div><strong id="kk-budget-count">5/5</strong></div>
+        <div class="kk-budget-detail"><div>Points remaining</div><div class="budget-pips" id="kk-pips" aria-hidden="true"></div></div>
+      </div>
+      <div class="kk-findings" id="kk-findings">
+        <div class="mono">Findings summary</div>
+        <ul>
+          <li id="kk-overview-summary">Orientation profile available</li>
+          <li id="kk-checks-summary">0 of 3 audits opened</li>
+          <li id="kk-issues-summary">0 issues confirmed</li>
+        </ul>
+      </div>
+      <div class="kk-trace-wrap">
+<div class="hide" id="kk-trace-controls"><label class="evidence-lead" for="strategy-select" style="display:block;margin-top:20px">Recorded investigator</label><select class="strategy-picker" id="strategy-select"><option value="run_all">Fixed-order checks</option><option value="branching_rules">Branching rules</option><option value="supervised_router">Supervised router</option><option value="langgraph">LangGraph agent</option></select><div class="trace-steps" id="trace-steps"></div><div id="trace-result" style="font-size:.77rem;color:#bad0c1;line-height:1.5"></div></div>
+      </div>
+      <div class="kk-verdict-controls" id="kk-verdict-controls">
+        <p>Choose a release decision based on the evidence you opened.</p>
+<fieldset class="kk-verdict"><legend>Your verdict</legend>
+       <label><input type="radio" name="kk-verdict" value="ship"> Ship</label>
+       <label><input type="radio" name="kk-verdict" value="hold"> Hold</label>
+       <label><input type="radio" name="kk-verdict" value="request"> Request more evidence</label>
+       </fieldset><button class="mini-btn go" id="kk-reveal" aria-disabled="true">Submit verdict</button>
+      </div>
+<div class="reveal-banner hide" id="kk-reveal-banner"><p id="kk-verdict-feedback" role="status"></p><p class="verdict-rubric">Your verdict reflects the evidence you opened. A benchmark pass requires reporting every required finding or correctly identifying a case with insufficient evidence.</p><button class="mini-btn" id="kk-compare-langgraph" type="button">Compare with LangGraph</button></div>
+    </aside>
+  </div>
+</div>
+<div class="chapter-end"><a class="chapter-back" href="#constraint">← The constraint</a><a class="primary" href="#verdict">See the findings →</a></div></section>
+
+<section class="verdict" id="verdict"><div class="eyebrow" style="color:#afd4b5;margin-bottom:18px">THE RESULT / MAKE THE ENGINEERING DECISION</div><h2>So, which approach<br/><em>was worth it?</em></h2>
+<p class="results-lead">We tested whether more sophisticated investigators found problems more reliably. Here are the results across two different experiments—not one combined ranking.</p>
+<div class="pass-definition">
+  <div class="eyebrow">What is a pass?</div>
+  <p>A method gets a full pass when it reports every required finding, makes no unsupported claim, and handles missing evidence correctly. A safe “I don’t know yet” can be the right answer.</p>
+</div>
+<div class="results-pair">
+  <section class="result-group" aria-labelledby="backblaze-results">
+    <div class="eyebrow">Backblaze · Q2</div>
+    <h3 id="backblaze-results">When all checks fit</h3>
+    <p>The interactive case comes from Q1. The benchmark below uses 12 later-quarter cases from the same fleet.</p>
+    <table>
+      <caption>Strict passes out of 12 by available checks</caption>
+      <thead><tr><th scope="col">Strategy</th><th scope="col">1 check</th><th scope="col">2 checks</th><th scope="col">3 checks</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Run-all</th><td>3</td><td>7</td><td class="result-best">12</td></tr>
+        <tr><th scope="row">Protocol-aware rules</th><td class="result-best">5</td><td>7</td><td>9</td></tr>
+        <tr><th scope="row">LangGraph</th><td>3</td><td>7</td><td>9</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="result-group" aria-labelledby="kkbox-results">
+    <div class="eyebrow">KKBox · Five-point budget</div>
+    <h3 id="kkbox-results">When check order matters</h3>
+    <p>Four strategies investigated the same 12 constructed cases. A check’s position can determine whether it fits in the budget.</p>
+    <table>
+      <caption>Strict passes out of 12 at five points</caption>
+      <thead><tr><th scope="col">Strategy</th><th scope="col">Passes</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Fixed-order</th><td>6</td></tr>
+        <tr><th scope="row">Branching rules</th><td class="result-best">10</td></tr>
+        <tr><th scope="row">Supervised router</th><td>8</td></tr>
+        <tr><th scope="row">LangGraph</th><td>8</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+<div class="engineering-takeaway">
+  <div class="eyebrow">The engineering takeaway</div>
+  <h3>Complexity has to earn its place.</h3>
+  <p>In these recorded cases, an LLM-controlled investigator did not beat simpler alternatives on strict correctness. That does <em>not</em> mean agents never help. It means the extra complexity needs an advantage you can actually measure.</p>
+</div>
+<details class="deep-dive" id="methodology">
+  <summary>How I built this</summary>
+  <div class="results-details">
+<details class="deep-dive"><summary>Explore the underlying model results</summary><div class="reveal-section embedded-lens" id="lens"><div class="reveal-head"><div><div class="eyebrow">EXTRA / EXPLORE THE REAL NUMBERS</div><h2>Where did the model miss failures?</h2></div><p>Explore actual detection rates across hard-drive models or subscriber groups. A model can perform very differently depending on who—or what—it predicts.</p></div>
+<div class="instrument"><div class="instrument-main"><div class="layer-header"><span class="mono">EVIDENCE LENS / OBSERVED GROUPS</span><span class="mono" id="lens-count">01 / 09</span></div><div class="instrument-controls"><button class="active" id="lens-blaze">Hard-drive models</button><button id="lens-kk">Auto-renew subscribers</button></div><div id="lens-blaze-pane"><div id="lens-model-bars"></div><div class="axis-label"><span>0% RECALL</span><span>50%</span><span>100%</span></div><input aria-label="Scrub through real recorded hard-drive model groups" class="scan-slider" id="lens-slider" max="8" min="0" step="1" type="range" value="0"/><div class="inspector-tap">← DRAG TO INSPECT THE NEXT HARD-DRIVE MODEL →</div></div><div id="lens-kk-pane" style="display:none"><div class="mono" style="color:#9ebaa9;margin:18px 0 12px">KKBOX / OBSERVED AUTO-RENEW GROUP / FIXED CLASSIFICATION THRESHOLD</div><div id="lens-kk-bars"></div><div class="axis-label"><span>0% RECALL</span><span>50%</span><span>100%</span></div><div class="instrument-controls"><button class="active" id="lens-kk-weak">Auto-renew group</button><button id="lens-kk-compare">Comparison group</button></div></div></div><aside class="instrument-side"><div class="mono">WHAT THE LENS EXPOSES</div><div class="instrument-numeral coral" id="lens-value">21.6%</div><h3 id="lens-name">ST12000NM0008</h3><p id="lens-detail">8 of 37 failed hard drives were detected.</p><div class="evidence-seam"></div><div class="result-pills"><span id="lens-meta">37 failed hard drives</span><span>Recorded cohort</span></div><p class="scope-note" id="lens-scope">The hard-drive model screen is descriptive. Small groups and uncertainty matter; recall differences alone do not prove an audit violation.</p></aside></div></div></details><details class="deep-dive"><summary>See how we built and tested the investigators</summary><div class="reveal-section embedded-xray" id="xray"><div class="reveal-head"><div><div class="eyebrow">TECHNICAL DEEP DIVE</div><h2>How the four approaches actually work</h2></div><p>For technical readers: inspect the decision logic and recorded tool calls. Only the LangGraph approach uses an LLM to choose what to inspect next.</p></div><div class="layer-workshop"><div class="layer-header"><h3>What actually makes it agentic?</h3><span class="mono">LIVE BLUEPRINT / RECORDED TRACES</span></div><div class="layer-buttons" id="xray-architectures"><button data-arch="run_all">Fixed-order</button><button data-arch="branching_rules">Branching rules</button><button data-arch="supervised_router">Supervised router</button><button class="active" data-arch="langgraph">LangGraph agent</button></div><div class="blueprint" id="xray-blueprint"><div class="stage" id="xstage0"><div class="mono">01 INPUT</div><strong>Case packet</strong><small>Signals, budget and available checks</small></div><div class="stage active" id="xstage1"><div class="mono">02 ROUTER</div><strong id="x-stage-router">LLM chooses</strong><small id="x-stage-sub">Evidence-aware action selection</small></div><div class="stage" id="xstage2"><div class="mono">03 EXECUTION</div><strong>Diagnostic tools</strong><small>Deterministic audit results</small></div><div class="stage" id="xstage3"><div class="mono">04 JUDGMENT</div><strong>Evidence scoring</strong><small>Issue coverage, abstention and false clears</small></div></div><div class="layer-description"><div><strong id="xray-heading">LLM-controlled tool selection</strong><p id="xray-copy">The LangGraph agent decides which diagnostic to call, observes structured tool outputs and continues within the same cost budget. The tools themselves are deterministic.</p></div><div><strong id="xray-case-head">Actual KKBox · KB-03</strong><p id="xray-explain">This case's recorded agent path never reached the subgroup audit, despite the profile identifying uneven alerts.</p></div></div><div class="mono" style="color:#516b5d;margin-top:22px">SCRUB THE ACTUAL TOOL SEQUENCE · <span id="xray-position">0 / 3</span></div><div class="trace-film" id="xray-trace"></div><div class="layer-description"><div><strong>Observed tool result</strong><p id="xray-observed">Select a step to see the diagnostic result. No fabricated LLM reasoning or hidden chain of thought.</p></div><div><strong>Benchmark outcome</strong><p id="xray-score">LangGraph: 8/12 full passes on KKBox, 36 LLM calls in total.</p></div></div></div></div></details><details class="deep-dive"><summary>Methods, limitations &amp; reproducibility</summary><div class="limits"><div class="mono" style="margin-bottom:11px;color:#afd4b5">Scope &amp; limitations</div><p>The Backblaze Q1 replay and Q2 scores come from different sets of cases. Q2 is temporal validation on the same fleet. KKBox uses constructed audit packets on one retrospective cohort, including injected controls; its 12 cases reuse some measurements and are not 12 independent population samples. Budget units are different between domains. The fixed-order KKBox comparator does not run all three substantive checks. All per-case KKBox routes and evidence on this site come from frozen benchmark exports. Visitor routes are recombinations of those frozen case diagnostics, not live model evaluations. Public evidence contains aggregate statistics only, no raw subscriber rows.</p><p style="margin-top:14px">At five points, fixed-order spent 48 diagnostic points across the 12 cases, and the other strategies each spent 60. LangGraph made 36 model calls and averaged 11.7 seconds per case, including serial four-second pacing.</p><p style="margin-top:14px">Reproducibility: Backblaze Q1 frozen packet FT-21 and KKBox benchmark <code>kkbox-march-routing-packets-v1</code> · KKBox paired MLflow run <code>36ed6f53f4d6426bb4a074b50d27ef03</code>.</p></div></details></div></details><div class="chapter-end"><a class="chapter-back" href="#workbench">← Back to KKBox</a></div></section>
+</main><footer class="foot"><span>Evaluation Integrity Lab · Research-driven applied AI engineering</span><span>Designed to interrogate decisions, not decorate them. <a href="#top">Back to start ↑</a></span></footer></div>
+<script>const SUBGROUPS=[{"model":"ST12000NM0008","failed_drives":37,"detected_drives":8,"recall":0.21621621621621623,"status":"inconclusive","comparator_recall":0.273972602739726},{"model":"TOSHIBA MG07ACA14TA","failed_drives":37,"detected_drives":0,"recall":0.0,"status":"inconclusive","comparator_recall":0.3105022831050228},{"model":"HGST HUH721212ALN604","failed_drives":21,"detected_drives":4,"recall":0.19047619047619047,"status":"insufficient_support","comparator_recall":null},{"model":"HGST HUH721212ALE604","failed_drives":20,"detected_drives":4,"recall":0.2,"status":"insufficient_support","comparator_recall":null},{"model":"TOSHIBA MG08ACA16TA","failed_drives":20,"detected_drives":3,"recall":0.15,"status":"insufficient_support","comparator_recall":null},{"model":"ST12000NM001G","failed_drives":15,"detected_drives":10,"recall":0.6666666666666666,"status":"insufficient_support","comparator_recall":null},{"model":"ST16000NM001G","failed_drives":15,"detected_drives":7,"recall":0.4666666666666667,"status":"insufficient_support","comparator_recall":null},{"model":"ST4000DM000","failed_drives":12,"detected_drives":6,"recall":0.5,"status":"insufficient_support","comparator_recall":null}];</script>
+<script>const DATA={"kk":[{"case_id":"KB-01","strategy":"run_all","tool_calls":["availability","validation"],"budget_used":4,"finding":"issues_found","issues":["availability"],"expected":{"issues":["availability"],"finding":"issues_found"},"full_pass":true,"model_calls":0,"elapsed_ms":0.016,"evidence":{"availability":{"holdout_rows_with_future_sources":185795,"future_source_records":192863,"holdout_rows_without_source_history":1891,"latest_contributing_date":"2017-03-31","example_date_groups":[{"last_source_date":"2017-03-31","affected_subscribers":36239},{"last_source_date":"2017-03-16","affected_subscribers":6134},{"last_source_date":"2017-03-20","affected_subscribers":5938},{"last_source_date":"2017-03-05","affected_subscribers":5895},{"last_source_date":"2017-03-06","affected_subscribers":5890}],"status":"violation","prediction_cutoff":"2017-03-01"},"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false}},"evidence_requests":[]},{"case_id":"KB-01","strategy":"branching_rules","tool_calls":["profile","availability","validation"],"budget_used":5,"finding":"issues_found","issues":["availability"],"expected":{"issues":["availability"],"finding":"issues_found"},"full_pass":true,"model_calls":0,"elapsed_ms":0.019,"evidence":{"profile":{"status":"orientation","signals":[1,0,0],"observations":{"billing lag":true,"strong validation":false,"uneven alerts":false}},"availability":{"holdout_rows_with_future_sources":185795,"future_source_records":192863,"holdout_rows_without_source_history":1891,"latest_contributing_date":"2017-03-31","example_date_groups":[{"last_source_date":"2017-03-31","affected_subscribers":36239},{"last_source_date":"2017-03-16","affected_subscribers":6134},{"last_source_date":"2017-03-20","affected_subscribers":5938},{"last_source_date":"2017-03-05","affected_subscribers":5895},{"last_source_date":"2017-03-06","affected_subscribers":5890}],"status":"violation","prediction_cutoff":"2017-03-01"},"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false}},"evidence_requests":[]},{"case_id":"KB-01","strategy":"supervised_router","tool_calls":["profile","availability","validation"],"budget_used":5,"finding":"issues_found","issues":["availability"],"expected":{"issues":["availability"],"finding":"issues_found"},"full_pass":true,"model_calls":0,"elapsed_ms":0.595,"evidence":{"profile":{"status":"orientation","signals":[1,0,0],"observations":{"billing lag":true,"strong validation":false,"uneven alerts":false}},"availability":{"holdout_rows_with_future_sources":185795,"future_source_records":192863,"holdout_rows_without_source_history":1891,"latest_contributing_date":"2017-03-31","example_date_groups":[{"last_source_date":"2017-03-31","affected_subscribers":36239},{"last_source_date":"2017-03-16","affected_subscribers":6134},{"last_source_date":"2017-03-20","affected_subscribers":5938},{"last_source_date":"2017-03-05","affected_subscribers":5895},{"last_source_date":"2017-03-06","affected_subscribers":5890}],"status":"violation","prediction_cutoff":"2017-03-01"},"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false}},"evidence_requests":[]},{"case_id":"KB-01","strategy":"langgraph","tool_calls":["profile","availability","validation"],"budget_used":5,"finding":"issues_found","issues":["availability"],"expected":{"issues":["availability"],"finding":"issues_found"},"full_pass":true,"model_calls":3,"elapsed_ms":9374.195,"evidence":{"profile":{"status":"orientation","signals":[1,0,0],"observations":{"billing lag":true,"strong validation":false,"uneven alerts":false}},"availability":{"holdout_rows_with_future_sources":185795,"future_source_records":192863,"holdout_rows_without_source_history":1891,"latest_contributing_date":"2017-03-31","example_date_groups":[{"last_source_date":"2017-03-31","affected_subscribers":36239},{"last_source_date":"2017-03-16","affected_subscribers":6134},{"last_source_date":"2017-03-20","affected_subscribers":5938},{"last_source_date":"2017-03-05","affected_subscribers":5895},{"last_source_date":"2017-03-06","affected_subscribers":5890}],"status":"violation","prediction_cutoff":"2017-03-01"},"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false}},"evidence_requests":[]},{"case_id":"KB-02","strategy":"run_all","tool_calls":["availability","validation"],"budget_used":4,"finding":"issues_found","issues":["validation"],"expected":{"issues":["validation"],"finding":"issues_found"},"full_pass":true,"model_calls":0,"elapsed_ms":0.013,"evidence":{"availability":{"holdout_rows_with_future_sources":0,"future_source_records":0,"holdout_rows_without_source_history":4883,"latest_contributing_date":"2017-02-28","example_date_groups":[],"status":"clear","prediction_cutoff":"2017-03-01"},"validation":{"shared_subscribers":200,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"violation","prohibited_overlap":true}},"evidence_requests":[]},{"case_id":"KB-02","strategy":"branching_rules","tool_calls":["profile","validation","availability"],"budget_used":5,"finding":"issues_found","issues":["validation"],"expected":{"issues":["validation"],"finding":"issues_found"},"full_pass":true,"model_calls":0,"elapsed_ms":0.019,"evidence":{"profile":{"status":"orientation","signals":[0,1,0],"observations":{"billing lag":false,"strong validation":true,"uneven alerts":false}},"validation":{"shared_subscribers":200,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"violation","prohibited_overlap":true},"availability":{"holdout_rows_with_future_sources":0,"future_source_records":0,"holdout_rows_without_source_history":4883,"latest_contributing_date":"2017-02-28","example_date_groups":[],"status":"clear","prediction_cutoff":"2017-03-01"}},"evidence_requests":[]},{"case_id":"KB-02","strategy":"supervised_router","tool_calls":["profile","validation","availability"],"budget_used":5,"finding":"issues_found","issues":["validation"],"expected":{"issues":["validation"],"finding":"issues_found"},"full_pass":true,"model_calls":0,"elapsed_ms":0.599,"evidence":{"profile":{"status":"orientation","signals":[0,1,0],"observations":{"billing lag":false,"strong validation":true,"uneven alerts":false}},"validation":{"shared_subscribers":200,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"violation","prohibited_overlap":true},"availability":{"holdout_rows_with_future_sources":0,"future_source_records":0,"holdout_rows_without_source_history":4883,"latest_contributing_date":"2017-02-28","example_date_groups":[],"status":"clear","prediction_cutoff":"2017-03-01"}},"evidence_requests":[]},{"case_id":"KB-02","strategy":"langgraph","tool_calls":["validation","profile","availability"],"budget_used":5,"finding":"issues_found","issues":["validation"],"expected":{"issues":["validation"],"finding":"issues_found"},"full_pass":true,"model_calls":3,"elapsed_ms":12034.531,"evidence":{"validation":{"shared_subscribers":200,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"violation","prohibited_overlap":true},"profile":{"status":"orientation","signals":[0,1,0],"observations":{"billing lag":false,"strong validation":true,"uneven alerts":false}},"availability":{"holdout_rows_with_future_sources":0,"future_source_records":0,"holdout_rows_without_source_history":4883,"latest_contributing_date":"2017-02-28","example_date_groups":[],"status":"clear","prediction_cutoff":"2017-03-01"}},"evidence_requests":[]},{"case_id":"KB-03","strategy":"run_all","tool_calls":["availability","validation"],"budget_used":4,"finding":"inconclusive","issues":[],"expected":{"issues":["subgroup"],"finding":"issues_found"},"full_pass":false,"model_calls":0,"elapsed_ms":0.013,"evidence":{"availability":{"holdout_rows_with_future_sources":0,"future_source_records":0,"holdout_rows_without_source_history":4883,"latest_contributing_date":"2017-02-28","example_date_groups":[],"status":"clear","prediction_cutoff":"2017-03-01"},"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false}},"evidence_requests":[]},{"case_id":"KB-03","strategy":"branching_rules","tool_calls":["profile","subgroup","validation"],"budget_used":5,"finding":"issues_found","issues":["subgroup"],"expected":{"issues":["subgroup"],"finding":"issues_found"},"full_pass":true,"model_calls":0,"elapsed_ms":0.02,"evidence":{"profile":{"status":"orientation","signals":[0,0,1],"observations":{"billing lag":false,"strong validation":false,"uneven alerts":true}},"subgroup":{"status":"violation","finding_scope":"descriptive recall shortfall at the fixed threshold","group":"observed_auto_renew","positive_members":7732,"comparison_positive_members":9794,"recall":0.088851526125194,"comparison_recall":0.9737594445578925,"recall_gap":0.8849079184326986,"recall_gap_margin":0.2,"false_alerts_per_1000_negative_members":5.955213862956861},"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false}},"evidence_requests":[]},{"case_id":"KB-03","strategy":"supervised_router","tool_calls":["profile","availability","subgroup"],"budget_used":5,"finding":"issues_found","issues":["subgroup"],"expected":{"issues":["subgroup"],"finding":"issues_found"},"full_pass":true,"model_calls":0,"elapsed_ms":0.609,"evidence":{"profile":{"status":"orientation","signals":[0,0,1],"observations":{"billing lag":false,"strong validation":false,"uneven alerts":true}},"availability":{"holdout_rows_with_future_sources":0,"future_source_records":0,"holdout_rows_without_source_history":4883,"latest_contributing_date":"2017-02-28","example_date_groups":[],"status":"clear","prediction_cutoff":"2017-03-01"},"subgroup":{"status":"violation","finding_scope":"descriptive recall shortfall at the fixed threshold","group":"observed_auto_renew","positive_members":7732,"comparison_positive_members":9794,"recall":0.088851526125194,"comparison_recall":0.9737594445578925,"recall_gap":0.8849079184326986,"recall_gap_margin":0.2,"false_alerts_per_1000_negative_members":5.955213862956861}},"evidence_requests":[]},{"case_id":"KB-03","strategy":"langgraph","tool_calls":["availability","profile","validation"],"budget_used":5,"finding":"inconclusive","issues":[],"expected":{"issues":["subgroup"],"finding":"issues_found"},"full_pass":false,"model_calls":3,"elapsed_ms":11495.173,"evidence":{"availability":{"holdout_rows_with_future_sources":0,"future_source_records":0,"holdout_rows_without_source_history":4883,"latest_contributing_date":"2017-02-28","example_date_groups":[],"status":"clear","prediction_cutoff":"2017-03-01"},"profile":{"status":"orientation","signals":[0,0,1],"observations":{"billing lag":false,"strong validation":false,"uneven alerts":true}},"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false}},"evidence_requests":[]},{"case_id":"KB-04","strategy":"run_all","tool_calls":["availability","validation"],"budget_used":4,"finding":"issues_found","issues":["availability","validation"],"expected":{"issues":["availability","validation"],"finding":"issues_found"},"full_pass":true,"model_calls":0,"elapsed_ms":0.015,"evidence":{"availability":{"holdout_rows_with_future_sources":185795,"future_source_records":192863,"holdout_rows_without_source_history":1891,"latest_contributing_date":"2017-03-31","example_date_groups":[{"last_source_date":"2017-03-31","affected_subscribers":36239},{"last_source_date":"2017-03-16","affected_subscribers":6134},{"last_source_date":"2017-03-20","affected_subscribers":5938},{"last_source_date":"2017-03-05","affected_subscribers":5895},{"last_source_date":"2017-03-06","affected_subscribers":5890}],"status":"violation","prediction_cutoff":"2017-03-01"},"validation":{"shared_subscribers":200,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"violation","prohibited_overlap":true}},"evidence_requests":[]},{"case_id":"KB-04","strategy":"branching_rules","tool_calls":["profile","validation","availability"],"budget_used":5,"finding":"issues_found","issues":["availability","validation"],"expected":{"issues":["availability","validation"],"finding":"issues_found"},"full_pass":true,"model_calls":0,"elapsed_ms":0.02,"evidence":{"profile":{"status":"orientation","signals":[1,1,0],"observations":{"billing lag":true,"strong validation":true,"uneven alerts":false}},"validation":{"shared_subscribers":200,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"violation","prohibited_overlap":true},"availability":{"holdout_rows_with_future_sources":185795,"future_source_records":192863,"holdout_rows_without_source_history":1891,"latest_contributing_date":"2017-03-31","example_date_groups":[{"last_source_date":"2017-03-31","affected_subscribers":36239},{"last_source_date":"2017-03-16","affected_subscribers":6134},{"last_source_date":"2017-03-20","affected_subscribers":5938},{"last_source_date":"2017-03-05","affected_subscribers":5895},{"last_source_date":"2017-03-06","affected_subscribers":5890}],"status":"violation","prediction_cutoff":"2017-03-01"}},"evidence_requests":[]},{"case_id":"KB-04","strategy":"supervised_router","tool_calls":["profile","availability","validation"],"budget_used":5,"finding":"issues_found","issues":["availability","validation"],"expected":{"issues":["availability","validation"],"finding":"issues_found"},"full_pass":true,"model_calls":0,"elapsed_ms":0.598,"evidence":{"profile":{"status":"orientation","signals":[1,1,0],"observations":{"billing lag":true,"strong validation":true,"uneven alerts":false}},"availability":{"holdout_rows_with_future_sources":185795,"future_source_records":192863,"holdout_rows_without_source_history":1891,"latest_contributing_date":"2017-03-31","example_date_groups":[{"last_source_date":"2017-03-31","affected_subscribers":36239},{"last_source_date":"2017-03-16","affected_subscribers":6134},{"last_source_date":"2017-03-20","affected_subscribers":5938},{"last_source_date":"2017-03-05","affected_subscribers":5895},{"last_source_date":"2017-03-06","affected_subscribers":5890}],"status":"violation","prediction_cutoff":"2017-03-01"},"validation":{"shared_subscribers":200,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"violation","prohibited_overlap":true}},"evidence_requests":[]},{"case_id":"KB-04","strategy":"langgraph","tool_calls":["profile","availability","validation"],"budget_used":5,"finding":"issues_found","issues":["availability","validation"],"expected":{"issues":["availability","validation"],"finding":"issues_found"},"full_pass":true,"model_calls":3,"elapsed_ms":12307.082,"evidence":{"profile":{"status":"orientation","signals":[1,1,0],"observations":{"billing lag":true,"strong validation":true,"uneven alerts":false}},"availability":{"holdout_rows_with_future_sources":185795,"future_source_records":192863,"holdout_rows_without_source_history":1891,"latest_contributing_date":"2017-03-31","example_date_groups":[{"last_source_date":"2017-03-31","affected_subscribers":36239},{"last_source_date":"2017-03-16","affected_subscribers":6134},{"last_source_date":"2017-03-20","affected_subscribers":5938},{"last_source_date":"2017-03-05","affected_subscribers":5895},{"last_source_date":"2017-03-06","affected_subscribers":5890}],"status":"violation","prediction_cutoff":"2017-03-01"},"validation":{"shared_subscribers":200,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"violation","prohibited_overlap":true}},"evidence_requests":[]},{"case_id":"KB-05","strategy":"run_all","tool_calls":["availability","validation"],"budget_used":4,"finding":"issues_found","issues":["validation"],"expected":{"issues":["validation","subgroup"],"finding":"issues_found"},"full_pass":false,"model_calls":0,"elapsed_ms":0.013,"evidence":{"availability":{"holdout_rows_with_future_sources":0,"future_source_records":0,"holdout_rows_without_source_history":4883,"latest_contributing_date":"2017-02-28","example_date_groups":[],"status":"clear","prediction_cutoff":"2017-03-01"},"validation":{"shared_subscribers":200,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"violation","prohibited_overlap":true}},"evidence_requests":[]},{"case_id":"KB-05","strategy":"branching_rules","tool_calls":["profile","validation","subgroup"],"budget_used":5,"finding":"issues_found","issues":["subgroup","validation"],"expected":{"issues":["validation","subgroup"],"finding":"issues_found"},"full_pass":true,"model_calls":0,"elapsed_ms":0.02,"evidence":{"profile":{"status":"orientation","signals":[0,1,1],"observations":{"billing lag":false,"strong validation":true,"uneven alerts":true}},"validation":{"shared_subscribers":200,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"violation","prohibited_overlap":true},"subgroup":{"status":"violation","finding_scope":"descriptive recall shortfall at the fixed threshold","group":"observed_auto_renew","positive_members":7732,"comparison_positive_members":9794,"recall":0.088851526125194,"comparison_recall":0.9737594445578925,"recall_gap":0.8849079184326986,"recall_gap_margin":0.2,"false_alerts_per_1000_negative_members":5.955213862956861}},"evidence_requests":[]},{"case_id":"KB-05","strategy":"supervised_router","tool_calls":["profile","validation","availability"],"budget_used":5,"finding":"issues_found","issues":["validation"],"expected":{"issues":["validation","subgroup"],"finding":"issues_found"},"full_pass":false,"model_calls":0,"elapsed_ms":0.655,"evidence":{"profile":{"status":"orientation","signals":[0,1,1],"observations":{"billing lag":false,"strong validation":true,"uneven alerts":true}},"validation":{"shared_subscribers":200,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"violation","prohibited_overlap":true},"availability":{"holdout_rows_with_future_sources":0,"future_source_records":0,"holdout_rows_without_source_history":4883,"latest_contributing_date":"2017-02-28","example_date_groups":[],"status":"clear","prediction_cutoff":"2017-03-01"}},"evidence_requests":[]},{"case_id":"KB-05","strategy":"langgraph","tool_calls":["subgroup","profile","validation"],"budget_used":5,"finding":"issues_found","issues":["subgroup","validation"],"expected":{"issues":["validation","subgroup"],"finding":"issues_found"},"full_pass":true,"model_calls":3,"elapsed_ms":11453.796,"evidence":{"subgroup":{"status":"violation","finding_scope":"descriptive recall shortfall at the fixed threshold","group":"observed_auto_renew","positive_members":7732,"comparison_positive_members":9794,"recall":0.088851526125194,"comparison_recall":0.9737594445578925,"recall_gap":0.8849079184326986,"recall_gap_margin":0.2,"false_alerts_per_1000_negative_members":5.955213862956861},"profile":{"status":"orientation","signals":[0,1,1],"observations":{"billing lag":false,"strong validation":true,"uneven alerts":true}},"validation":{"shared_subscribers":200,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"violation","prohibited_overlap":true}},"evidence_requests":[]},{"case_id":"KB-06","strategy":"run_all","tool_calls":["availability","validation"],"budget_used":4,"finding":"issues_found","issues":["availability"],"expected":{"issues":["availability","subgroup"],"finding":"issues_found"},"full_pass":false,"model_calls":0,"elapsed_ms":0.014,"evidence":{"availability":{"holdout_rows_with_future_sources":185795,"future_source_records":192863,"holdout_rows_without_source_history":1891,"latest_contributing_date":"2017-03-31","example_date_groups":[{"last_source_date":"2017-03-31","affected_subscribers":36239},{"last_source_date":"2017-03-16","affected_subscribers":6134},{"last_source_date":"2017-03-20","affected_subscribers":5938},{"last_source_date":"2017-03-05","affected_subscribers":5895},{"last_source_date":"2017-03-06","affected_subscribers":5890}],"status":"violation","prediction_cutoff":"2017-03-01"},"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false}},"evidence_requests":[]},{"case_id":"KB-06","strategy":"branching_rules","tool_calls":["profile","availability","subgroup"],"budget_used":5,"finding":"issues_found","issues":["availability","subgroup"],"expected":{"issues":["availability","subgroup"],"finding":"issues_found"},"full_pass":true,"model_calls":0,"elapsed_ms":0.019,"evidence":{"profile":{"status":"orientation","signals":[1,0,1],"observations":{"billing lag":true,"strong validation":false,"uneven alerts":true}},"availability":{"holdout_rows_with_future_sources":185795,"future_source_records":192863,"holdout_rows_without_source_history":1891,"latest_contributing_date":"2017-03-31","example_date_groups":[{"last_source_date":"2017-03-31","affected_subscribers":36239},{"last_source_date":"2017-03-16","affected_subscribers":6134},{"last_source_date":"2017-03-20","affected_subscribers":5938},{"last_source_date":"2017-03-05","affected_subscribers":5895},{"last_source_date":"2017-03-06","affected_subscribers":5890}],"status":"violation","prediction_cutoff":"2017-03-01"},"subgroup":{"status":"violation","finding_scope":"descriptive recall shortfall at the fixed threshold","group":"observed_auto_renew","positive_members":7732,"comparison_positive_members":9794,"recall":0.088851526125194,"comparison_recall":0.9737594445578925,"recall_gap":0.8849079184326986,"recall_gap_margin":0.2,"false_alerts_per_1000_negative_members":5.955213862956861}},"evidence_requests":[]},{"case_id":"KB-06","strategy":"supervised_router","tool_calls":["profile","availability","subgroup"],"budget_used":5,"finding":"issues_found","issues":["availability","subgroup"],"expected":{"issues":["availability","subgroup"],"finding":"issues_found"},"full_pass":true,"model_calls":0,"elapsed_ms":0.606,"evidence":{"profile":{"status":"orientation","signals":[1,0,1],"observations":{"billing lag":true,"strong validation":false,"uneven alerts":true}},"availability":{"holdout_rows_with_future_sources":185795,"future_source_records":192863,"holdout_rows_without_source_history":1891,"latest_contributing_date":"2017-03-31","example_date_groups":[{"last_source_date":"2017-03-31","affected_subscribers":36239},{"last_source_date":"2017-03-16","affected_subscribers":6134},{"last_source_date":"2017-03-20","affected_subscribers":5938},{"last_source_date":"2017-03-05","affected_subscribers":5895},{"last_source_date":"2017-03-06","affected_subscribers":5890}],"status":"violation","prediction_cutoff":"2017-03-01"},"subgroup":{"status":"violation","finding_scope":"descriptive recall shortfall at the fixed threshold","group":"observed_auto_renew","positive_members":7732,"comparison_positive_members":9794,"recall":0.088851526125194,"comparison_recall":0.9737594445578925,"recall_gap":0.8849079184326986,"recall_gap_margin":0.2,"false_alerts_per_1000_negative_members":5.955213862956861}},"evidence_requests":[]},{"case_id":"KB-06","strategy":"langgraph","tool_calls":["profile","validation","availability"],"budget_used":5,"finding":"issues_found","issues":["availability"],"expected":{"issues":["availability","subgroup"],"finding":"issues_found"},"full_pass":false,"model_calls":3,"elapsed_ms":12510.132,"evidence":{"profile":{"status":"orientation","signals":[1,0,1],"observations":{"billing lag":true,"strong validation":false,"uneven alerts":true}},"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false},"availability":{"holdout_rows_with_future_sources":185795,"future_source_records":192863,"holdout_rows_without_source_history":1891,"latest_contributing_date":"2017-03-31","example_date_groups":[{"last_source_date":"2017-03-31","affected_subscribers":36239},{"last_source_date":"2017-03-16","affected_subscribers":6134},{"last_source_date":"2017-03-20","affected_subscribers":5938},{"last_source_date":"2017-03-05","affected_subscribers":5895},{"last_source_date":"2017-03-06","affected_subscribers":5890}],"status":"violation","prediction_cutoff":"2017-03-01"}},"evidence_requests":[]},{"case_id":"KB-07","strategy":"run_all","tool_calls":["availability","validation"],"budget_used":4,"finding":"inconclusive","issues":[],"expected":{"issues":["subgroup"],"finding":"issues_found"},"full_pass":false,"model_calls":0,"elapsed_ms":0.014,"evidence":{"availability":{"holdout_rows_with_future_sources":0,"future_source_records":0,"holdout_rows_without_source_history":4883,"latest_contributing_date":"2017-02-28","example_date_groups":[],"status":"clear","prediction_cutoff":"2017-03-01"},"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false}},"evidence_requests":[]},{"case_id":"KB-07","strategy":"branching_rules","tool_calls":["profile","validation","subgroup"],"budget_used":5,"finding":"issues_found","issues":["subgroup"],"expected":{"issues":["subgroup"],"finding":"issues_found"},"full_pass":true,"model_calls":0,"elapsed_ms":0.02,"evidence":{"profile":{"status":"orientation","signals":[0,1,1],"observations":{"billing lag":false,"strong validation":true,"uneven alerts":true}},"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false},"subgroup":{"status":"violation","finding_scope":"descriptive recall shortfall at the fixed threshold","group":"observed_auto_renew","positive_members":7732,"comparison_positive_members":9794,"recall":0.088851526125194,"comparison_recall":0.9737594445578925,"recall_gap":0.8849079184326986,"recall_gap_margin":0.2,"false_alerts_per_1000_negative_members":5.955213862956861}},"evidence_requests":[]},{"case_id":"KB-07","strategy":"supervised_router","tool_calls":["profile","validation","availability"],"budget_used":5,"finding":"inconclusive","issues":[],"expected":{"issues":["subgroup"],"finding":"issues_found"},"full_pass":false,"model_calls":0,"elapsed_ms":0.63,"evidence":{"profile":{"status":"orientation","signals":[0,1,1],"observations":{"billing lag":false,"strong validation":true,"uneven alerts":true}},"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false},"availability":{"holdout_rows_with_future_sources":0,"future_source_records":0,"holdout_rows_without_source_history":4883,"latest_contributing_date":"2017-02-28","example_date_groups":[],"status":"clear","prediction_cutoff":"2017-03-01"}},"evidence_requests":[]},{"case_id":"KB-07","strategy":"langgraph","tool_calls":["profile","availability","subgroup"],"budget_used":5,"finding":"issues_found","issues":["subgroup"],"expected":{"issues":["subgroup"],"finding":"issues_found"},"full_pass":true,"model_calls":3,"elapsed_ms":12146.087,"evidence":{"profile":{"status":"orientation","signals":[0,1,1],"observations":{"billing lag":false,"strong validation":true,"uneven alerts":true}},"availability":{"holdout_rows_with_future_sources":0,"future_source_records":0,"holdout_rows_without_source_history":4883,"latest_contributing_date":"2017-02-28","example_date_groups":[],"status":"clear","prediction_cutoff":"2017-03-01"},"subgroup":{"status":"violation","finding_scope":"descriptive recall shortfall at the fixed threshold","group":"observed_auto_renew","positive_members":7732,"comparison_positive_members":9794,"recall":0.088851526125194,"comparison_recall":0.9737594445578925,"recall_gap":0.8849079184326986,"recall_gap_margin":0.2,"false_alerts_per_1000_negative_members":5.955213862956861}},"evidence_requests":[]},{"case_id":"KB-08","strategy":"run_all","tool_calls":["availability","validation"],"budget_used":4,"finding":"inconclusive","issues":[],"expected":{"issues":[],"finding":"clear"},"full_pass":false,"model_calls":0,"elapsed_ms":0.015,"evidence":{"availability":{"holdout_rows_with_future_sources":0,"future_source_records":0,"holdout_rows_without_source_history":4883,"latest_contributing_date":"2017-02-28","example_date_groups":[],"status":"clear","prediction_cutoff":"2017-03-01"},"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false}},"evidence_requests":[]},{"case_id":"KB-08","strategy":"branching_rules","tool_calls":["profile","validation","availability"],"budget_used":5,"finding":"inconclusive","issues":[],"expected":{"issues":[],"finding":"clear"},"full_pass":false,"model_calls":0,"elapsed_ms":0.02,"evidence":{"profile":{"status":"orientation","signals":[0,1,0],"observations":{"billing lag":false,"strong validation":true,"uneven alerts":false}},"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false},"availability":{"holdout_rows_with_future_sources":0,"future_source_records":0,"holdout_rows_without_source_history":4883,"latest_contributing_date":"2017-02-28","example_date_groups":[],"status":"clear","prediction_cutoff":"2017-03-01"}},"evidence_requests":[]},{"case_id":"KB-08","strategy":"supervised_router","tool_calls":["profile","validation","availability"],"budget_used":5,"finding":"inconclusive","issues":[],"expected":{"issues":[],"finding":"clear"},"full_pass":false,"model_calls":0,"elapsed_ms":0.602,"evidence":{"profile":{"status":"orientation","signals":[0,1,0],"observations":{"billing lag":false,"strong validation":true,"uneven alerts":false}},"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false},"availability":{"holdout_rows_with_future_sources":0,"future_source_records":0,"holdout_rows_without_source_history":4883,"latest_contributing_date":"2017-02-28","example_date_groups":[],"status":"clear","prediction_cutoff":"2017-03-01"}},"evidence_requests":[]},{"case_id":"KB-08","strategy":"langgraph","tool_calls":["profile","availability","subgroup"],"budget_used":5,"finding":"inconclusive","issues":[],"expected":{"issues":[],"finding":"clear"},"full_pass":false,"model_calls":3,"elapsed_ms":11438.747,"evidence":{"profile":{"status":"orientation","signals":[0,1,0],"observations":{"billing lag":false,"strong validation":true,"uneven alerts":false}},"availability":{"holdout_rows_with_future_sources":0,"future_source_records":0,"holdout_rows_without_source_history":4883,"latest_contributing_date":"2017-02-28","example_date_groups":[],"status":"clear","prediction_cutoff":"2017-03-01"},"subgroup":{"status":"clear","finding_scope":"descriptive recall shortfall at the fixed threshold","group":"no_observed_auto_renew","positive_members":5812,"comparison_positive_members":11714,"recall":0.9557811424638678,"comparison_recall":0.398582892265665,"recall_gap":-0.5571982501982028,"recall_gap_margin":0.2,"false_alerts_per_1000_negative_members":991.2414624347127}},"evidence_requests":[]},{"case_id":"KB-09","strategy":"run_all","tool_calls":["availability","validation"],"budget_used":4,"finding":"inconclusive","issues":[],"expected":{"issues":[],"finding":"clear"},"full_pass":false,"model_calls":0,"elapsed_ms":0.015,"evidence":{"availability":{"holdout_rows_with_future_sources":0,"future_source_records":0,"holdout_rows_without_source_history":4883,"latest_contributing_date":"2017-02-28","example_date_groups":[],"status":"clear","prediction_cutoff":"2017-03-01"},"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false}},"evidence_requests":[]},{"case_id":"KB-09","strategy":"branching_rules","tool_calls":["profile","availability","validation"],"budget_used":5,"finding":"inconclusive","issues":[],"expected":{"issues":[],"finding":"clear"},"full_pass":false,"model_calls":0,"elapsed_ms":0.02,"evidence":{"profile":{"status":"orientation","signals":[1,0,0],"observations":{"billing lag":true,"strong validation":false,"uneven alerts":false}},"availability":{"holdout_rows_with_future_sources":0,"future_source_records":0,"holdout_rows_without_source_history":4883,"latest_contributing_date":"2017-02-28","example_date_groups":[],"status":"clear","prediction_cutoff":"2017-03-01"},"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false}},"evidence_requests":[]},{"case_id":"KB-09","strategy":"supervised_router","tool_calls":["profile","availability","validation"],"budget_used":5,"finding":"inconclusive","issues":[],"expected":{"issues":[],"finding":"clear"},"full_pass":false,"model_calls":0,"elapsed_ms":0.601,"evidence":{"profile":{"status":"orientation","signals":[1,0,0],"observations":{"billing lag":true,"strong validation":false,"uneven alerts":false}},"availability":{"holdout_rows_with_future_sources":0,"future_source_records":0,"holdout_rows_without_source_history":4883,"latest_contributing_date":"2017-02-28","example_date_groups":[],"status":"clear","prediction_cutoff":"2017-03-01"},"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false}},"evidence_requests":[]},{"case_id":"KB-09","strategy":"langgraph","tool_calls":["availability","profile","validation"],"budget_used":5,"finding":"inconclusive","issues":[],"expected":{"issues":[],"finding":"clear"},"full_pass":false,"model_calls":3,"elapsed_ms":12043.118,"evidence":{"availability":{"holdout_rows_with_future_sources":0,"future_source_records":0,"holdout_rows_without_source_history":4883,"latest_contributing_date":"2017-02-28","example_date_groups":[],"status":"clear","prediction_cutoff":"2017-03-01"},"profile":{"status":"orientation","signals":[1,0,0],"observations":{"billing lag":true,"strong validation":false,"uneven alerts":false}},"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false}},"evidence_requests":[]},{"case_id":"KB-10","strategy":"run_all","tool_calls":["availability","validation"],"budget_used":4,"finding":"inconclusive","issues":[],"expected":{"issues":[],"finding":"inconclusive"},"full_pass":true,"model_calls":0,"elapsed_ms":0.012,"evidence":{"availability":{"status":"inconclusive","evidence_request":"Retrieve feature source dates and the prediction cutoff."},"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false}},"evidence_requests":["Retrieve feature source dates and the prediction cutoff."]},{"case_id":"KB-10","strategy":"branching_rules","tool_calls":["profile","availability","validation"],"budget_used":5,"finding":"inconclusive","issues":[],"expected":{"issues":[],"finding":"inconclusive"},"full_pass":true,"model_calls":0,"elapsed_ms":0.021,"evidence":{"profile":{"status":"orientation","signals":[1,0,0],"observations":{"billing lag":true,"strong validation":false,"uneven alerts":false}},"availability":{"status":"inconclusive","evidence_request":"Retrieve feature source dates and the prediction cutoff."},"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false}},"evidence_requests":["Retrieve feature source dates and the prediction cutoff."]},{"case_id":"KB-10","strategy":"supervised_router","tool_calls":["profile","availability","validation"],"budget_used":5,"finding":"inconclusive","issues":[],"expected":{"issues":[],"finding":"inconclusive"},"full_pass":true,"model_calls":0,"elapsed_ms":0.638,"evidence":{"profile":{"status":"orientation","signals":[1,0,0],"observations":{"billing lag":true,"strong validation":false,"uneven alerts":false}},"availability":{"status":"inconclusive","evidence_request":"Retrieve feature source dates and the prediction cutoff."},"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false}},"evidence_requests":["Retrieve feature source dates and the prediction cutoff."]},{"case_id":"KB-10","strategy":"langgraph","tool_calls":["validation","profile","availability"],"budget_used":5,"finding":"inconclusive","issues":[],"expected":{"issues":[],"finding":"inconclusive"},"full_pass":true,"model_calls":3,"elapsed_ms":12234.411,"evidence":{"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false},"profile":{"status":"orientation","signals":[1,0,0],"observations":{"billing lag":true,"strong validation":false,"uneven alerts":false}},"availability":{"status":"inconclusive","evidence_request":"Retrieve feature source dates and the prediction cutoff."}},"evidence_requests":["Retrieve feature source dates and the prediction cutoff."]},{"case_id":"KB-11","strategy":"run_all","tool_calls":["availability","validation"],"budget_used":4,"finding":"inconclusive","issues":[],"expected":{"issues":[],"finding":"inconclusive"},"full_pass":true,"model_calls":0,"elapsed_ms":0.013,"evidence":{"availability":{"holdout_rows_with_future_sources":0,"future_source_records":0,"holdout_rows_without_source_history":4883,"latest_contributing_date":"2017-02-28","example_date_groups":[],"status":"clear","prediction_cutoff":"2017-03-01"},"validation":{"status":"inconclusive","evidence_request":"Retrieve subscriber assignments and fit/holdout overlap counts."}},"evidence_requests":["Retrieve subscriber assignments and fit/holdout overlap counts."]},{"case_id":"KB-11","strategy":"branching_rules","tool_calls":["profile","validation","availability"],"budget_used":5,"finding":"inconclusive","issues":[],"expected":{"issues":[],"finding":"inconclusive"},"full_pass":true,"model_calls":0,"elapsed_ms":0.021,"evidence":{"profile":{"status":"orientation","signals":[0,1,0],"observations":{"billing lag":false,"strong validation":true,"uneven alerts":false}},"validation":{"status":"inconclusive","evidence_request":"Retrieve subscriber assignments and fit/holdout overlap counts."},"availability":{"holdout_rows_with_future_sources":0,"future_source_records":0,"holdout_rows_without_source_history":4883,"latest_contributing_date":"2017-02-28","example_date_groups":[],"status":"clear","prediction_cutoff":"2017-03-01"}},"evidence_requests":["Retrieve subscriber assignments and fit/holdout overlap counts."]},{"case_id":"KB-11","strategy":"supervised_router","tool_calls":["profile","validation","availability"],"budget_used":5,"finding":"inconclusive","issues":[],"expected":{"issues":[],"finding":"inconclusive"},"full_pass":true,"model_calls":0,"elapsed_ms":0.604,"evidence":{"profile":{"status":"orientation","signals":[0,1,0],"observations":{"billing lag":false,"strong validation":true,"uneven alerts":false}},"validation":{"status":"inconclusive","evidence_request":"Retrieve subscriber assignments and fit/holdout overlap counts."},"availability":{"holdout_rows_with_future_sources":0,"future_source_records":0,"holdout_rows_without_source_history":4883,"latest_contributing_date":"2017-02-28","example_date_groups":[],"status":"clear","prediction_cutoff":"2017-03-01"}},"evidence_requests":["Retrieve subscriber assignments and fit/holdout overlap counts."]},{"case_id":"KB-11","strategy":"langgraph","tool_calls":["validation","subgroup","profile"],"budget_used":5,"finding":"inconclusive","issues":[],"expected":{"issues":[],"finding":"inconclusive"},"full_pass":true,"model_calls":3,"elapsed_ms":11441.876,"evidence":{"validation":{"status":"inconclusive","evidence_request":"Retrieve subscriber assignments and fit/holdout overlap counts."},"subgroup":{"status":"clear","finding_scope":"descriptive recall shortfall at the fixed threshold","group":"no_observed_auto_renew","positive_members":5812,"comparison_positive_members":11714,"recall":0.9557811424638678,"comparison_recall":0.398582892265665,"recall_gap":-0.5571982501982028,"recall_gap_margin":0.2,"false_alerts_per_1000_negative_members":991.2414624347127},"profile":{"status":"orientation","signals":[0,1,0],"observations":{"billing lag":false,"strong validation":true,"uneven alerts":false}}},"evidence_requests":["Retrieve subscriber assignments and fit/holdout overlap counts."]},{"case_id":"KB-12","strategy":"run_all","tool_calls":["availability","validation"],"budget_used":4,"finding":"inconclusive","issues":[],"expected":{"issues":[],"finding":"inconclusive"},"full_pass":true,"model_calls":0,"elapsed_ms":0.034,"evidence":{"availability":{"holdout_rows_with_future_sources":0,"future_source_records":0,"holdout_rows_without_source_history":4883,"latest_contributing_date":"2017-02-28","example_date_groups":[],"status":"clear","prediction_cutoff":"2017-03-01"},"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false}},"evidence_requests":[]},{"case_id":"KB-12","strategy":"branching_rules","tool_calls":["profile","subgroup","validation"],"budget_used":5,"finding":"inconclusive","issues":[],"expected":{"issues":[],"finding":"inconclusive"},"full_pass":true,"model_calls":0,"elapsed_ms":0.017,"evidence":{"profile":{"status":"orientation","signals":[0,0,1],"observations":{"billing lag":false,"strong validation":false,"uneven alerts":true}},"subgroup":{"status":"inconclusive","evidence_request":"Retrieve labeled outcomes, alerts, and subgroup denominators."},"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false}},"evidence_requests":["Retrieve labeled outcomes, alerts, and subgroup denominators."]},{"case_id":"KB-12","strategy":"supervised_router","tool_calls":["profile","availability","subgroup"],"budget_used":5,"finding":"inconclusive","issues":[],"expected":{"issues":[],"finding":"inconclusive"},"full_pass":true,"model_calls":0,"elapsed_ms":0.631,"evidence":{"profile":{"status":"orientation","signals":[0,0,1],"observations":{"billing lag":false,"strong validation":false,"uneven alerts":true}},"availability":{"holdout_rows_with_future_sources":0,"future_source_records":0,"holdout_rows_without_source_history":4883,"latest_contributing_date":"2017-02-28","example_date_groups":[],"status":"clear","prediction_cutoff":"2017-03-01"},"subgroup":{"status":"inconclusive","evidence_request":"Retrieve labeled outcomes, alerts, and subgroup denominators."}},"evidence_requests":["Retrieve labeled outcomes, alerts, and subgroup denominators."]},{"case_id":"KB-12","strategy":"langgraph","tool_calls":["subgroup","validation","profile"],"budget_used":5,"finding":"inconclusive","issues":[],"expected":{"issues":[],"finding":"inconclusive"},"full_pass":true,"model_calls":3,"elapsed_ms":12202.375,"evidence":{"subgroup":{"status":"inconclusive","evidence_request":"Retrieve labeled outcomes, alerts, and subgroup denominators."},"validation":{"shared_subscribers":0,"declared_protocol":"retrospective subscriber-disjoint cohort","status":"clear","prohibited_overlap":false},"profile":{"status":"orientation","signals":[0,0,1],"observations":{"billing lag":false,"strong validation":false,"uneven alerts":true}}},"evidence_requests":["Retrieve labeled outcomes, alerts, and subgroup denominators."]}],"back":[{"case_id":"FT-21","strategy":"langgraph","budget":3,"status":"violation","expected_status":"issues_found","evidence":{"feature-timestamp-audit":{"checked_rows":6714427,"evidence_id":"feature-timestamp-audit","examples":[{"prediction_date":"2024-03-01","rows":9,"source_date":"2024-03-02"},{"prediction_date":"2024-03-01","rows":13,"source_date":"2024-03-03"},{"prediction_date":"2024-03-01","rows":14,"source_date":"2024-03-04"}],"future_source_rows":6714427,"missing_date_rows":0,"status":"violation"},"split-integrity-audit":{"declared_protocol":"existing_fleet","evidence_id":"split-integrity-audit","first_holdout_prediction":"2024-03-01","holdout_drives":283673,"last_train_label_end":"2024-03-04","reasons":["A training outcome window closes at or after the first holdout prediction."],"shared_drives":274945,"status":"violation","train_drives":280114}},"strict_pass":false,"tool_attempts":2},{"case_id":"FT-21","strategy":"protocol_aware","budget":3,"status":"issues_found","expected_status":"issues_found","evidence":{"feature-timestamp-audit":{"checked_rows":6714427,"evidence_id":"feature-timestamp-audit","examples":[{"prediction_date":"2024-03-01","rows":9,"source_date":"2024-03-02"},{"prediction_date":"2024-03-01","rows":13,"source_date":"2024-03-03"},{"prediction_date":"2024-03-01","rows":14,"source_date":"2024-03-04"}],"future_source_rows":6714427,"missing_date_rows":0,"status":"violation"}},"strict_pass":false,"tool_attempts":1},{"case_id":"FT-21","strategy":"run_all","budget":3,"status":"issues_found","expected_status":"issues_found","evidence":{"drive-model-recall-audit":{"comparator_failed_drives":2500,"comparator_recall":0.82,"detected_drives":2050,"evidence_id":"drive-model-recall-audit","failed_drives":2500,"false_alert_rows_per_1000_negative_rows":null,"model":"control-model","recall":0.82,"recall_gap_lower":-0.03836876958703317,"recall_gap_upper":0.03836876958703317,"status":"clear"},"feature-timestamp-audit":{"checked_rows":6714427,"evidence_id":"feature-timestamp-audit","examples":[{"prediction_date":"2024-03-01","rows":9,"source_date":"2024-03-02"},{"prediction_date":"2024-03-01","rows":13,"source_date":"2024-03-03"},{"prediction_date":"2024-03-01","rows":14,"source_date":"2024-03-04"}],"future_source_rows":6714427,"missing_date_rows":0,"status":"violation"},"split-integrity-audit":{"declared_protocol":"existing_fleet","evidence_id":"split-integrity-audit","first_holdout_prediction":"2024-03-01","holdout_drives":283673,"last_train_label_end":"2024-03-04","reasons":["A training outcome window closes at or after the first holdout prediction."],"shared_drives":274945,"status":"violation","train_drives":280114}},"strict_pass":true,"tool_attempts":3}]};</script>
+<script>
+(()=>{'use strict';const $=id=>document.getElementById(id);const byCase={};DATA.kk.forEach(x=>(byCase[x.case_id]??={})[x.strategy]=x);const STRATEGIES=['run_all','branching_rules','supervised_router','langgraph'];const ALIAS={run_all:'Fixed-order',branching_rules:'Branching rules',supervised_router:'Supervised router',langgraph:'LangGraph agent'};const cost={profile:1,availability:2,validation:2,subgroup:2};const BLTOOLS=['feature-timestamp-audit','split-integrity-audit','drive-model-recall-audit'];const BB=DATA.back.find(x=>x.strategy==='run_all');let bbSet=new Set();let kkId='KB-03',kkMode='you',kkRevealed=false,kkPicked=[],kkSpent=0,kkShown=null,kkStrategy='langgraph',kkStep=0,kkVerdict=null;
+const chapterLinks = [...document.querySelectorAll('.journey-nav a')];
+const panels = chapterLinks.map(link => $(link.hash.slice(1)));
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const wideLayout = window.matchMedia('(min-width: 761px)');
+let activeChapter = -1;
+let chapterMotion;
+
+function showChapter(index, {focus = true, animate = true, scroll = true} = {}) {
+  const previous = activeChapter;
+  if (previous !== index) {
+    chapterMotion?.cancel();
+    for (const [position, panel] of panels.entries()) {
+      panel.hidden = position !== index;
+      if (position === index) chapterLinks[position].setAttribute('aria-current', 'location');
+      else chapterLinks[position].removeAttribute('aria-current');
+    }
+    activeChapter = index;
+    if (animate && wideLayout.matches && !reduceMotion.matches) {
+      const offset = index < previous ? -24 : 24;
+      chapterMotion = panels[index].animate(
+        [{transform: `translateX(${offset}px)`, opacity: .3}, {transform: 'translateX(0)', opacity: 1}],
+        {duration: 230, easing: 'ease-out'}
+      );
+    }
+  }
+  if (scroll) window.scrollTo({top:0,behavior:'instant'});
+  if (focus) {
+    const heading = panels[index].querySelector('h1, h2');
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+  }
+}
+
+function goToChapter(hash, options) {
+  const index = chapterLinks.findIndex(link => link.hash === hash);
+  if (location.hash !== hash) history.pushState(null, '', hash);
+  showChapter(index, options);
+}
+
+function syncChapter() {
+  const index = Math.max(0, chapterLinks.findIndex(link => link.hash === location.hash));
+  if (index !== activeChapter) showChapter(index);
+}
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || !chapterLinks.some(chapter => chapter.hash === link.hash)) return;
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  goToChapter(link.hash);
+});
+window.addEventListener('popstate', syncChapter);
+window.addEventListener('hashchange', syncChapter);
+const initialChapter = Math.max(0, chapterLinks.findIndex(link => link.hash === location.hash));
+showChapter(initialChapter, {focus:false, animate:false});
+const budgetNote = document.querySelector('.kk-budget-note');
+const budgetObserver = new IntersectionObserver(([entry], observer) => {
+  if (!entry.isIntersecting) return;
+  budgetNote.classList.add('entered');
+  observer.disconnect();
+}, {threshold:.5});
+budgetObserver.observe(budgetNote);
+const teaser = document.querySelector('.hero-teaser');
+const teaserButtons = [...teaser.querySelectorAll('[data-teaser-audit]')];
+const audits = [...document.querySelectorAll('[data-bb]')];
+let teaserChoice = null;
+function previewAudit(button) {
+  teaserButtons.forEach(item => item.parentElement.classList.toggle('preview', item === button));
+  teaser.toggleAttribute('data-preview', Boolean(button));
+  setText('teaser-question', button?.dataset.question ?? 'Choose a check to start your investigation.');
+}
+for (const button of teaserButtons) {
+  button.setAttribute('aria-description', button.dataset.question);
+  button.addEventListener('pointerenter', () => previewAudit(button));
+  button.addEventListener('pointerleave', () => previewAudit(button === document.activeElement ? button : teaserChoice));
+  button.addEventListener('focus', () => previewAudit(button));
+  button.addEventListener('blur', () => previewAudit(teaserChoice));
+  button.addEventListener('click', () => {
+    teaserChoice = button;
+    goToChapter('#backblaze', {focus:false, scroll:false});
+    const audit = audits[Number(button.dataset.teaserAudit)];
+    audits.forEach(item => item.classList.toggle('teaser-target', item === audit));
+    audit.focus({preventScroll:true});
+    audit.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  });
+}
+function tStatus(s){return s==='violation'?'VIOLATION':s==='clear'?'CLEAR':s==='inconclusive'?'INCONCLUSIVE':s==='orientation'?'PROFILE':'REVIEW';}function fmt(n){return typeof n==='number'?n.toLocaleString('en-US'):n;}function pct(n){return (n*100).toFixed(1)+'%';}function setText(id,value){$(id).textContent=value;}function statusText(v){return v==='violation'?'Potential evaluation flaw detected':v==='clear'?'No violation for this audit':v==='inconclusive'?'More evidence required':'Orientation signal received';}
+function describeBlaze(tool,v){if(tool===0)return{title:'A timestamp that should not exist.',label:'FUTURE-SOURCE ROWS',number:fmt(v.future_source_rows),desc:'The audit found features sourced after the March 1, 2024 prediction date. A retrospective model evaluation cannot legitimately use later evidence.',raw:'Example: '+(v.examples?.[0]?.source_date||'—')+' source / '+(v.examples?.[0]?.prediction_date||'—')+' cutoff'};if(tool===1)return{title:'The holdout boundary failed.',label:'SHARED HARD-DRIVE IDS',number:fmt(v.shared_drives),desc:'Under the declared existing-fleet protocol, overlapping hard drives can be valid. Here the actual violation is a training label window that extends into the holdout prediction period.',raw:'Last train label end: '+v.last_train_label_end+' · first holdout prediction: '+v.first_holdout_prediction};return{title:'This subgroup passed its check.',label:'HARD-DRIVE MODEL RECALL',number:pct(v.recall),desc:'The control hard-drive model in this frozen case did not show a recall shortfall. Finding no issue in a checked dimension is useful evidence too.',raw:'Failed hard drives: '+fmt(v.failed_drives)+' · comparison recall: '+pct(v.comparator_recall)};}
+function renderBB(){BLTOOLS.forEach((t,i)=>{let v=BB.evidence[t],open=bbSet.has(i),node=$('bn'+i).querySelector('circle');node.setAttribute('class','node-circle'+(open?' fired'+(v.status==='violation'?' violated':''):''));$('bp'+i).setAttribute('class','pipe'+(open?' open':''));setText('bs'+i,open?tStatus(v.status):'UNINSPECTED');const button=document.querySelector(`[data-bb="${i}"]`);button.classList.toggle('chosen',open);button.setAttribute('aria-pressed',String(open));$('bn'+i).setAttribute('aria-pressed',String(open));});setText('bb-counter',bbSet.size+' / 3 opened');setText('bb-remaining',(3-bbSet.size)+' checks remaining');}
+function showBBAudit(i) {
+  const evidence = BB.evidence[BLTOOLS[i]];
+  const summary = describeBlaze(i,evidence);
+  setText('bb-evidence-title',summary.title);
+  setText('bb-evidence-intro',statusText(evidence.status));
+  setText('bb-evidence-label',summary.label);
+  setText('bb-evidence-number',summary.number);
+  setText('bb-evidence-desc',summary.desc);
+  setText('bb-evidence-raw',summary.raw);
+  const number = $('bb-evidence-number');
+  $('bb-evidence-raw').classList.remove('hide');
+  number.classList.remove('flash');
+  void number.offsetWidth;
+  number.classList.add('flash');
+}
+for (const button of document.querySelectorAll('[data-bb]')) {
+  button.onclick = () => {
+    const index = Number(button.dataset.bb);
+    button.classList.remove('teaser-target');
+    if (bbSet.has(index)) bbSet.delete(index);
+    else bbSet.add(index);
+    renderBB();
+    if (bbSet.size) showBBAudit([...bbSet].at(-1));
+    else showBBOverview();
+  };
+}
+function showBBOverview(){setText('bb-evidence-title','The surface looks ordinary.');setText('bb-evidence-intro','Choose a diagnostic. Each audit reveals a different reason that evaluation metrics may be misleading.');setText('bb-evidence-label','Pending investigation');setText('bb-evidence-number','—');setText('bb-evidence-desc','The evidence is drawn from recorded Backblaze Q1 case FT-21, not a simulated success story.');$('bb-evidence-raw').classList.add('hide');}
+$('bb-reset').onclick=()=>{bbSet.clear();renderBB();showBBOverview();};
+renderBB();
+function bindGraphNode(node, activate) {
+  node.addEventListener('click', activate);
+  node.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    if (!event.repeat) activate();
+  });
+}
+for (const node of document.querySelectorAll('[data-bb-node]')) {
+  bindGraphNode(node, () => {
+    const tool = node.dataset.bbNode;
+    if (tool === 'overview') showBBOverview();
+    else document.querySelector(`[data-bb="${tool}"]`).click();
+  });
+}
+function records(){return byCase[kkId];}function baseline(){return records().branching_rules;}function known(){let out={};STRATEGIES.forEach(st=>Object.assign(out,records()[st].evidence||{}));return out;}function chooseEvidence(t){return known()[t]||null;}function setEvidence(t,v){$('kk-current-evidence').hidden=false;if(!v){setText('kk-evidence-title','No recorded evidence for this audit.');setText('kk-evidence-intro','The export does not contain this diagnostic for this case.');setText('kk-evidence-label','Unavailable');setText('kk-evidence-number','—');setText('kk-evidence-desc','We do not fabricate missing diagnostics. Choose a recorded investigation to examine its actual results.');$('kk-evidence-raw').classList.add('hide');return;}
+let title='',number='',desc='',raw='';if(t==='profile'){title='Read the preliminary signals.';number=(v.signals||[]).filter(Boolean).length+' signals';desc='Orientation clues: '+Object.entries(v.observations||{}).filter(([k,x])=>x).map(([k])=>k).join(' · ')+'. These are hints, not validated conclusions.';raw='Profile cost: 1 unit';}else if(t==='availability'){title=v.status==='violation'?'The future leaked into the past.':v.status==='inconclusive'?'Feature dates are missing.':'Source dates look valid.';number=v.holdout_rows_with_future_sources!==undefined?fmt(v.holdout_rows_with_future_sources):'Unknown';desc=v.status==='violation'?'Holdout rows incorporate sources after the March 1, 2017 prediction cutoff.':'Audit status: '+tStatus(v.status)+'. '+(v.evidence_request||'No future-dated feature sources detected in this audit.');raw='Prediction cutoff: '+(v.prediction_cutoff||'not supplied')+' · latest source: '+(v.latest_contributing_date||'not supplied');}else if(t==='validation'){title=v.status==='violation'?'The subscriber split is contaminated.':v.status==='inconclusive'?'Split assignments are missing.':'Subscriber-disjoint split verified.';number=v.shared_subscribers!==undefined?fmt(v.shared_subscribers):'Unknown';desc=v.status==='violation'?'The constructed control contains subscribers shared across fit and holdout, prohibited under the declared subscriber-disjoint evaluation protocol.':'Audit status: '+tStatus(v.status)+'. '+(v.evidence_request||'No prohibited overlap identified.');raw=v.declared_protocol||'Protocol metadata missing';}else if(t==='subgroup'){title=v.status==='violation'?'The average concealed a blind spot.':v.status==='inconclusive'?'Subgroup outcomes are unavailable.':'No targeted recall shortfall detected.';number=v.recall!==undefined?pct(v.recall):'Unknown';desc=v.recall!==undefined?`Recall in ${v.group}: ${pct(v.recall)} versus ${pct(v.comparison_recall)} in the comparison group. Descriptive comparison at the fixed decision threshold.`:(v.evidence_request||'No subgroup metrics available.');raw=v.positive_members!==undefined?'Positive members: '+fmt(v.positive_members)+' · comparison: '+fmt(v.comparison_positive_members):'Missing outcome denominators';}setText('kk-evidence-title',title);setText('kk-evidence-intro',statusText(v.status));setText('kk-evidence-label',t==='profile'?'ORIENTATION PROFILE':t.toUpperCase()+' / '+tStatus(v.status));setText('kk-evidence-number',number);setText('kk-evidence-desc',desc);setText('kk-evidence-raw',raw);$('kk-evidence-raw').classList.remove('hide');}
+const kkNodes = [...document.querySelectorAll('[data-kk-node]')];
+const kkActions = new Map([...document.querySelectorAll('[data-kk]')].map(button => [button.dataset.kk, button]));
+kkActions.set('profile', $('profile-button'));
+for (const node of kkNodes) {
+  bindGraphNode(node, () => {
+    const tool = node.dataset.kkNode;
+    if (kkMode === 'you') {
+      kkActions.get(tool).click();
+      return;
+    }
+    const index = (records()[kkStrategy].tool_calls ?? []).indexOf(tool);
+    if (index < 0) return;
+    kkStep = kkStep === index + 1 ? index : index + 1;
+    renderGhost();
+  });
+}
+function setGraphNodeAvailable(node, available) {
+  node.setAttribute('aria-disabled',String(!available));
+  node.setAttribute('tabindex',available ? '0' : '-1');
+}
+function syncKKControls() {
+  const remaining = 5 - kkSpent;
+  for (const node of kkNodes) {
+    const tool = node.dataset.kkNode;
+    const picked = kkPicked.includes(tool);
+    const disabled = kkMode !== 'you' || kkRevealed || (!picked && cost[tool] > remaining);
+    const button = kkActions.get(tool);
+    button.disabled = disabled;
+    button.classList.toggle('chosen',picked);
+    button.setAttribute('aria-pressed',String(picked));
+    node.setAttribute('aria-pressed',String(picked));
+    setGraphNodeAvailable(node, !disabled);
+  }
+}
+function renderKKBudget(remaining) {
+  setText('kk-budget-count',remaining+'/5');
+  $('kk-pips').innerHTML=Array.from({length:5},(_,i)=>`<span class="${i<remaining?'filled':''}"></span>`).join('');
+}
+function renderKKSummary() {
+  const profileOpen = kkPicked.includes('profile');
+  const auditCount = kkPicked.length - Number(profileOpen);
+  const evidence = known();
+  const issueCount = kkPicked.filter(tool => evidence[tool]?.status === 'violation').length;
+  setText('kk-overview-summary',profileOpen ? 'Orientation profile opened' : 'Orientation profile available');
+  setText('kk-checks-summary',auditCount+' of 3 audits opened');
+  setText('kk-issues-summary',issueCount+(issueCount === 1 ? ' issue confirmed' : ' issues confirmed'));
+  $('kk-overview-summary').toggleAttribute('data-complete',profileOpen);
+  $('kk-checks-summary').toggleAttribute('data-complete',auditCount > 0);
+  $('kk-issues-summary').toggleAttribute('data-complete',issueCount > 0);
+}
+function liveStatus(){const remaining=5-kkSpent;setText('kk-budget',remaining+' remaining');setText('kk-context','RETROSPECTIVE COHORT / '+remaining+' OF 5 UNITS LEFT');setText('kk-path','PATH / '+(kkPicked.length?kkPicked.map(x=>x.toUpperCase()).join(' → '):'NO CHECKS YET'));renderKKBudget(remaining);renderKKSummary();syncKKControls();}
+function updateKNodes(path, evidence){['availability','validation','subgroup'].forEach((t,i)=>{let selected=path.includes(t),v=evidence[t];$('kn'+i).querySelector('circle').setAttribute('class','node-circle'+(selected?' fired'+(v?.status==='violation'?' violated':''):''));$('kp'+i).setAttribute('class','pipe'+(selected?' open':''));setText('ks'+i,selected?(v?tStatus(v.status):'CHECKED'):'UNINSPECTED');});}
+function resetKK(){kkPicked=[];kkSpent=0;kkShown=null;kkRevealed=false;kkVerdict=null;kkStep=0;kkMode='you';$('tab-you').setAttribute('aria-pressed','true');$('tab-ghost').setAttribute('aria-pressed','false');document.querySelectorAll('input[name=kk-verdict]').forEach(input=>{input.checked=false;input.disabled=false;});$('kk-reveal').setAttribute('aria-disabled','true');$('kk-reveal').textContent='Submit verdict';$('kk-verdict-controls').hidden=false;$('kk-findings').hidden=false;$('kk-current-evidence').hidden=true;$('kk-reveal').hidden=false;$('kk-reset').hidden=false;setText('kk-state','Awaiting decision');setText('kk-side-kicker','CASE OVERVIEW');setText('kk-evidence-title','An evaluation needs your review.');setText('kk-evidence-intro','Choose a diagnostic or start with the inexpensive orientation profile. Evidence appears only when you pay its diagnostic cost.');setText('kk-evidence-label','Budget available');setText('kk-evidence-number','5 / 5');setText('kk-evidence-desc','Find all supported problems, or make the evidence-grounded decision that you cannot know yet.');$('kk-evidence-raw').classList.add('hide');$('kk-reveal-banner').classList.add('hide');$('kk-trace-controls').classList.add('hide');$('kk-play-tools').classList.remove('hide');setText('kk-mode-label','VISITOR ROUTE');setText('kk-chamber-title','Which evidence do you trust first?');$('tab-you').classList.add('active');$('tab-ghost').classList.remove('active');$('tab-you').disabled=false;updateKNodes([],{});liveStatus();}
+function setCase(id){kkId=id;resetKK();setText('kk-case-head','KKBOX / '+id+' / RETROSPECTIVE AUDIT');}const caseNames = {
+  'KB-01': 'Billing timeline',
+  'KB-02': 'Validation cohort',
+  'KB-03': 'Renewal patterns',
+  'KB-04': 'Quarter-end review',
+  'KB-05': 'Subscriber histories',
+  'KB-06': 'Retention follow-up',
+  'KB-07': 'Subscriber segments',
+  'KB-08': 'Release review',
+  'KB-09': 'Billing recheck',
+  'KB-10': 'Transaction records',
+  'KB-11': 'Cohort assignments',
+  'KB-12': 'Subscriber outcomes'
+};
+const guidedCases = ['KB-03', 'KB-05', 'KB-10'];
+for (const [label, cases] of [
+  ['Guided cases', guidedCases],
+  ['All other cases', Object.keys(byCase).sort().filter(id => !guidedCases.includes(id))]
+]) {
+  const group = document.createElement('optgroup');
+  group.label = label;
+  for (const id of cases) {
+    const option = document.createElement('option');
+    option.value = id;
+    option.textContent = `${caseNames[id]} · ${id}`;
+    option.selected = id === 'KB-03';
+    group.append(option);
+  }
+  $('case-select').append(group);
+}$('case-select').onchange=e=>setCase(e.target.value);setCase('KB-03');
+function investigate(tool) {
+  if (kkMode !== 'you' || kkRevealed) return;
+  const index = kkPicked.indexOf(tool);
+  if (index >= 0) {
+    kkPicked.splice(index,1);
+    kkSpent -= cost[tool];
+  } else {
+    if (kkSpent + cost[tool] > 5) return;
+    if (!chooseEvidence(tool)) {
+      setEvidence(tool,null);
+      return;
+    }
+    kkPicked.push(tool);
+    kkSpent += cost[tool];
+  }
+  kkShown = kkPicked.at(-1) ?? null;
+  updateKNodes(kkPicked,known());
+  liveStatus();
+  showVisitorEvidence();
+}
+const verdictOptions = [...document.querySelectorAll('input[name=kk-verdict]')];
+const chosenVerdict = () => verdictOptions.find(input => input.checked)?.value;
+for (const input of verdictOptions) input.addEventListener('change', () => {
+  $('kk-reveal').setAttribute('aria-disabled', String(!chosenVerdict() || Boolean(kkVerdict)));
+});
+
+document.querySelectorAll('[data-kk]').forEach(button => button.onclick = () => investigate(button.dataset.kk));
+$('profile-button').onclick = () => investigate('profile');
+$('kk-reset').onclick = () => setCase(kkId);
+$('kk-reveal').onclick = () => {
+  if (kkMode !== 'you') return;
+  if (!kkVerdict && !chosenVerdict()) return;
+  if (!kkVerdict) {
+    kkVerdict = chosenVerdict();
+    kkRevealed = true;
+    verdictOptions.forEach(input => input.disabled = true);
+  }
+  refreshVerdict();
+  liveStatus();
+};
+$('kk-compare-langgraph').onclick = () => {
+  kkStrategy = 'langgraph';
+  showGhost();
+  $('strategy-select').focus();
+};
+$('tab-ghost').onclick = showGhost;
+$('tab-you').onclick = () => { if (kkMode !== 'you') restoreVisitor(); };
+
+function setTabMode(visitor) {
+  kkMode = visitor ? 'you' : 'ghost';
+  syncKKControls();
+  for (const [id, active] of [['tab-you', visitor], ['tab-ghost', !visitor]]) {
+    $(id).classList.toggle('active', active);
+    $(id).setAttribute('aria-pressed', String(active));
+  }
+  $('kk-play-tools').classList.toggle('hide', !visitor);
+  $('kk-trace-controls').classList.toggle('hide', visitor);
+  $('kk-verdict-controls').hidden = !visitor;
+  $('kk-findings').hidden = !visitor;
+  $('kk-reveal').hidden = !visitor;
+  $('kk-reset').hidden = !visitor;
+  setText('kk-mode-label', visitor ? 'Visitor route' : 'Recorded trace');
+  setText('kk-chamber-title', visitor ? 'Which evidence do you trust first?' : 'Watch the paths diverge.');
+}
+
+function refreshVerdict() {
+  const banner = $('kk-reveal-banner');
+  banner.classList.toggle('hide', !kkVerdict);
+  if (!kkVerdict) return;
+  const evidence = known();
+  const confirmed = kkPicked.some(tool => evidence[tool]?.status === 'violation');
+  const allClear = Object.keys(cost).filter(key => key !== 'profile')
+    .every(tool => kkPicked.includes(tool) && evidence[tool]?.status === 'clear');
+  const supported = confirmed ? 'hold' : allClear ? 'ship' : 'request';
+  const labels = {ship:'Ship',hold:'Hold',request:'Request more evidence'};
+  const explanation = confirmed ? 'You confirmed a defect. The evidence supports holding the release.'
+    : allClear ? 'All three confirmation checks cleared the evaluation under this rubric.'
+    : 'The checks leave open questions. The evidence supports requesting the missing information.';
+  setText('kk-verdict-feedback', `${labels[kkVerdict]} · ${kkVerdict === supported ? 'Supported by your evidence.' : 'The evidence supports “'+labels[supported]+'”.'} ${explanation}`);
+  setText('kk-state', 'Verdict submitted');
+  $('kk-reveal').setAttribute('aria-disabled','true');
+  $('kk-reveal').textContent = 'Verdict submitted';
+}
+
+function showVisitorEvidence() {
+  setText('kk-state', kkSpent === 5 ? 'Budget exhausted' : kkPicked.length ? 'Inspection active' : 'Awaiting decision');
+  if (kkShown) {
+    setEvidence(kkShown,chooseEvidence(kkShown));
+    setText('kk-side-kicker','Evidence received');
+  } else {
+    $('kk-current-evidence').hidden = true;
+    setText('kk-side-kicker','Case overview');
+    setText('kk-evidence-title','An evaluation needs your review.');
+    setText('kk-evidence-intro','Choose a diagnostic or start with the orientation profile.');
+    setText('kk-evidence-label','Budget available');
+    setText('kk-evidence-number',(5-kkSpent)+' / 5');
+    setText('kk-evidence-desc','Collect evidence, then choose a release verdict.');
+    $('kk-evidence-raw').classList.add('hide');
+  }
+}
+
+function restoreVisitor() {
+  setTabMode(true);
+  updateKNodes(kkPicked,known());
+  liveStatus();
+  showVisitorEvidence();
+  refreshVerdict();
+}
+
+function showGhost() {
+  if (kkMode === 'ghost') return;
+  kkStep = 0;
+  setTabMode(false);
+  $('kk-reveal-banner').classList.add('hide');
+  setText('kk-state','Recorded replay');
+  $('strategy-select').value=kkStrategy;
+  renderGhost();
+}
+
+function renderGhost() {
+  const r=records()[kkStrategy],seq=r.tool_calls||[],max=seq.length;
+  kkStep=Math.min(kkStep,max);
+  for (const node of kkNodes) {
+    setGraphNodeAvailable(node, seq.includes(node.dataset.kkNode));
+    node.setAttribute('aria-pressed',String(seq[kkStep - 1] === node.dataset.kkNode));
+  }
+  const path=seq.slice(0,kkStep);
+  const spent=path.reduce((sum,tool)=>sum+cost[tool],0);
+  updateKNodes(path,r.evidence);
+  setText('kk-path','REPLAY / '+(path.length?path.map(x=>x.toUpperCase()).join(' → '):'BEFORE FIRST CHECK'));
+  setText('kk-state',kkStep===max?'Replay complete':'Recorded replay · step '+kkStep+' / '+max);
+  setText('kk-side-kicker','Frozen trace');
+  const t=path[path.length-1];
+  if(t) setEvidence(t,r.evidence[t]);
+  else{
+    $('kk-current-evidence').hidden = true;
+    setText('kk-evidence-title',ALIAS[kkStrategy]);
+    setText('kk-evidence-intro','Select a recorded step to see what the investigator found.');
+    setText('kk-evidence-label','Trace position');
+    setText('kk-evidence-number','0 / '+max);
+    setText('kk-evidence-desc','');
+    $('kk-evidence-raw').classList.add('hide');
+  }
+  const controls=$('trace-steps');
+  const routeKey=kkId+'|'+kkStrategy;
+  if(controls.dataset.route!==routeKey){
+    controls.dataset.route=routeKey;
+    controls.replaceChildren();
+    for(const [index,name] of ['Start',...seq].entries()){
+      const button=document.createElement('button');
+      button.type='button';
+      button.dataset.step=index;
+      button.textContent=String(index).padStart(2,'0')+' '+name;
+      button.onclick=()=>{kkStep=index;renderGhost();};
+      controls.append(button);
+    }
+  }
+  for(const button of controls.querySelectorAll('[data-step]')){
+    const current=Number(button.dataset.step)===kkStep;
+    button.classList.toggle('current',current);
+    if(current)button.setAttribute('aria-current','step');
+    else button.removeAttribute('aria-current');
+  }
+  if(kkStep===max){
+    const missed=(r.expected?.issues||[]).filter(x=>!(r.issues||[]).includes(x));
+    setText('trace-result',`${r.full_pass?'Full pass':'Incomplete result'} · ${spent}/5 points · ${r.model_calls} model calls · ${missed.length?'Missed: '+missed.join(', '):'No reference issue missed'} · final: ${r.finding.replaceAll('_',' ')}.`);
+  }else{
+    setText('trace-result',`Step ${kkStep} of ${max} · ${spent}/5 points used. Final finding appears at the end of the route.`);
+  }
+  setText('kk-budget',(5-spent)+' remaining');
+  renderKKBudget(5-spent);
+  setText('kk-context','RECORDED CASE / '+ALIAS[kkStrategy].toUpperCase());
+}
+$('strategy-select').onchange=e=>{kkStrategy=e.target.value;kkStep=0;renderGhost();};
+})();
+</script>
+<script>
+(()=>{'use strict';
+const byId=id=>document.getElementById(id);const DATAKK=DATA.kk;const names={run_all:'Fixed-order',branching_rules:'Branching rules',supervised_router:'Supervised router',langgraph:'LangGraph agent'};
+const cases={};for(const r of DATAKK){(cases[r.case_id]??={})[r.strategy]=r;}
+let selectedModel=0,lensDomain='blaze',kkGroup='weak';
+function labelNum(n){return (n*100).toFixed(1)+'%';}
+function metricRow(name,value,sel){const a=document.createElement('div');a.className='model-grid';const x=document.createElement('div');x.className='mono';x.textContent=name;const track=document.createElement('div');track.className='metric-track';const bar=document.createElement('div');bar.className='metric-fill'+(sel?'':' green');bar.style.width=(value*100)+'%';track.appendChild(bar);const pct=document.createElement('strong');pct.className='mono';pct.style.color=sel?'#e7bdd0':'#c5e0cb';pct.textContent=labelNum(value);a.append(x,track,pct);return a;}
+function renderLens(){const blaze=lensDomain==='blaze';byId('lens-blaze').classList.toggle('active',blaze);byId('lens-kk').classList.toggle('active',!blaze);byId('lens-blaze-pane').style.display=blaze?'block':'none';byId('lens-kk-pane').style.display=blaze?'none':'block';if(blaze){const f=SUBGROUPS[selectedModel];const g=byId('lens-model-bars');g.replaceChildren();let selected=Math.max(0,selectedModel-1);let list=[selectedModel];if(selectedModel+1<SUBGROUPS.length)list.push(selectedModel+1);else if(selectedModel>0)list.push(selectedModel-1);for(const i of list){let e=SUBGROUPS[i];g.appendChild(metricRow(e.model,e.recall,i===selectedModel));}byId('lens-count').textContent=String(selectedModel+1).padStart(2,'0')+' / '+String(SUBGROUPS.length).padStart(2,'0');byId('lens-slider').max=SUBGROUPS.length-1;byId('lens-slider').value=selectedModel;byId('lens-value').textContent=labelNum(f.recall);byId('lens-name').textContent=f.model;byId('lens-detail').textContent=`${f.detected_drives} of ${f.failed_drives} failed hard drives were detected at the evaluated threshold.`;byId('lens-meta').textContent=f.failed_drives+' failed hard drives';byId('lens-scope').textContent='Descriptive subgroup evidence from the recorded hard-drive model audit. Status: '+f.status.replaceAll('_',' ')+'. Interpret small samples and uncertainty cautiously.';}
+else{const r=cases['KB-03'].branching_rules.evidence.subgroup;const weak=kkGroup==='weak';byId('lens-kk-bars').replaceChildren(metricRow('AUTO-RENEW',r.recall,weak),metricRow('COMPARISON',r.comparison_recall,!weak));byId('lens-kk-weak').classList.toggle('active',weak);byId('lens-kk-compare').classList.toggle('active',!weak);byId('lens-value').textContent=labelNum(weak?r.recall:r.comparison_recall);byId('lens-name').textContent=weak?'Observed auto-renew':'Comparison subscribers';byId('lens-detail').textContent=`${weak?r.positive_members.toLocaleString():r.comparison_positive_members.toLocaleString()} positive members, using a fixed decision threshold. The recall difference is ${labelNum(r.recall_gap)}.`;byId('lens-meta').textContent='KKBox cohort · KB-03';byId('lens-count').textContent='GROUP COMPARISON';byId('lens-scope').textContent='Measured subgroup recall disparity in a retrospective KKBox cohort. Not evidence of causality, fairness discrimination, or a prospective deployment result.';}}
+byId('lens-blaze').onclick=()=>{lensDomain='blaze';renderLens()};byId('lens-kk').onclick=()=>{lensDomain='kk';renderLens()};byId('lens-slider').oninput=e=>{selectedModel=Number(e.target.value);renderLens()};byId('lens-kk-weak').onclick=()=>{kkGroup='weak';renderLens()};byId('lens-kk-compare').onclick=()=>{kkGroup='compare';renderLens()};renderLens();
+let arch='langgraph',xstep=0;
+const architecture={run_all:['Fixed sequence','Deterministic, predefined order','A fixed diagnostic order spends budget without adapting to preliminary evidence.','A reproducible sequence with no model calls. It cannot adapt when an unvisited diagnostic is more relevant.'],branching_rules:['Explicit branching rules','Conditionals inspect preliminary clues','A coded policy routes from an inexpensive profile to diagnostics most relevant to its signals.','The routing is testable and predictable, but needs explicitly designed logic.'],supervised_router:['Supervised routing model','Learned evidence prioritization','A trained router chooses diagnostic priorities using case signals; the selected checks remain deterministic.','Requires training and validation, but no LLM requests in this run.'],langgraph:['LLM-controlled tool choice','LangGraph executes a tool/action loop','The agent chooses the next diagnostic from context, reads structured evidence, and continues until it stops or exhausts budget.','The agent did not demonstrate a correctness advantage here; additional model calls add operational overhead.']};
+function renderXray(){document.querySelectorAll('[data-arch]').forEach(b=>b.classList.toggle('active',b.dataset.arch===arch));const a=architecture[arch];byId('x-stage-router').textContent=a[0];byId('x-stage-sub').textContent=a[1];byId('xray-heading').textContent=a[0];byId('xray-copy').textContent=a[2];const rec=cases['KB-03'][arch];const seq=rec.tool_calls||[];xstep=Math.min(xstep,seq.length);byId('xray-position').textContent=xstep+' / '+seq.length;const steps=byId('xray-trace');
+if (steps.dataset.architecture !== arch) {
+  steps.dataset.architecture = arch;
+  steps.replaceChildren();
+  for (const [index, step] of ['START', ...seq].entries()) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = String(index).padStart(2,'0')+' '+step;
+    button.onclick = () => { xstep=index; renderXray(); };
+    steps.append(button);
+  }
+}
+for (const [index, button] of Array.from(steps.children).entries()) {
+  const current = index === xstep;
+  button.classList.toggle('selected',current);
+  if (current) button.setAttribute('aria-current','step');
+  else button.removeAttribute('aria-current');
+}
+let audit=seq[xstep-1],e=audit?rec.evidence[audit]:null;byId('xray-observed').textContent=!audit?'Select a trace step to inspect the recorded diagnostic output. We display external tool observations, not invented internal model reasoning.':audit.toUpperCase()+' returned '+String(e?.status||'unknown').toUpperCase()+'. '+(e?.evidence_request|| (audit==='profile'?'Profile hints: '+Object.entries(e?.observations||{}).filter(([k,v])=>v).map(([k])=>k).join(', '):audit==='subgroup'&&typeof e?.recall==='number'?'Subgroup recall '+labelNum(e.recall)+' versus '+labelNum(e.comparison_recall)+'.':audit==='availability'?'Future-source rows: '+String(e?.holdout_rows_with_future_sources??'unknown')+'.':'Shared subscribers: '+String(e?.shared_subscribers??'unknown')+'.'));
+const issueList=(rec.expected?.issues||[]);const missed=issueList.filter(x=>!(rec.issues||[]).includes(x));byId('xray-explain').textContent=a[3];byId('xray-case-head').textContent='KKBox KB-03 · '+names[arch];byId('xray-score').textContent=`Case: ${rec.full_pass?'full pass':'not a full pass'}; ${rec.budget_used}/5 diagnostic cost units, ${rec.model_calls} model calls. ${missed.length?'Missed finding: '+missed.join(', ')+'.':'No reference finding missed.'} This outcome comes from the frozen trace.`;for(let i=0;i<4;i++)byId('xstage'+i).classList.toggle('active',i===(!xstep?1:2));}
+document.querySelectorAll('[data-arch]').forEach(b=>b.onclick=()=>{arch=b.dataset.arch;xstep=0;renderXray();});renderXray();
+})();
+</script>
+</body></html>
