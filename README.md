@@ -4,7 +4,7 @@ An interactive case study from Evaluation Integrity Lab. Explore a recorded Back
 
 ## Run locally
 
-Open `index.html` in a browser or run `python3 -m http.server 8000` from this directory and open `http://localhost:8000`.
+Etiher access [here](https://kendallh78.github.io/worth-the-agent/), or ppen `index.html` in a browser or run `python3 -m http.server 8000` from this directory and open `http://localhost:8000`. 
 
 The site uses recorded aggregate evidence and runs as a static page. The Findings chapter presents the two benchmarks separately and includes methodology and limitations.
 
