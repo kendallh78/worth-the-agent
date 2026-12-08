@@ -39,7 +39,7 @@ Use run-all for the full audit. Under a two-call budget, use protocol-aware rule
 
 1. Build the Backblaze raw and seven-day cohort tables, then run the paired temporal leakage comparison and subgroup audit. [Lab setup](README.md)
 2. Use the frozen evaluation cell with the existing audit helpers and the Databricks Unity Gateway model `system.ai.gpt-oss-120b`. Keep the packet definitions, routing rules, and rubric fixed when comparing future runs. [Frozen evaluation cell](backblaze-frozen-evaluation-cell.py)
-3. Compare against the recorded 90 case rows and examine the failed LangGraph responses. [Case-level export](backblaze-frozen-case-results.tsv), [LangGraph failure evidence](backblaze-frozen-langgraph-failures.tsv)
+3. Compare against the recorded 90 case rows, which include raw LangGraph responses and grader results. [Case-level export](frozen-evaluation-json/frozen_evaluation_cases.json)
 
 The Databricks JSON export was checked against the recorded scoring rows. It preserves the tool evidence and raw model answers alongside each case. [Case JSON](frozen-evaluation-json/frozen_evaluation_cases.json), [Summary JSON](frozen-evaluation-json/frozen_evaluation_summary.json), [Subgroup JSON](frozen-evaluation-json/clean_model_subgroups.json), [Export manifest](frozen-evaluation-json/manifest.json)
 

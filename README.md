@@ -12,10 +12,8 @@ The site uses recorded aggregate evidence and runs as a static page. The Finding
 
 | Path | Contents |
 | --- | --- |
-| [Research guide](research/README.md) | Backblaze data sources, Databricks notebook order, evaluation design, and run instructions |
+| [Research guide](research/README.md) | Backblaze Q1 replay and Q2 benchmark notebooks, setup, and results |
 | [KKBox workflow](research/kkbox/README.md) | Churn model training, leakage comparison, investigator benchmark, and paced retry cell |
-| [Frozen benchmark outputs](research/frozen-evaluation-json/) | Aggregate evidence, case results, subgroup metrics, and provenance |
-| [Synthetic churn test kit](research/churn-architecture-test-kit/README.md) | Local fixtures, baseline comparisons, and verification |
-| [Review room source](research/casebook/source/) and [Agent Experiment source](research/agent-experiment/source/) | Earlier interactive prototypes with build instructions and dependency lockfiles |
+| [Backblaze Q1 evidence](research/frozen-evaluation-json/) and [KKBox replay export](research/kkbox/kkbox-routing-paced-v1.json) | Recorded aggregate evidence and benchmark provenance |
 
 Download the original datasets from the providers linked in the research guides and keep raw records and workspace credentials outside this repository. The Databricks notebooks require access to a writable Unity Catalog schema. The recorded evidence can be explored locally without a Databricks connection.
