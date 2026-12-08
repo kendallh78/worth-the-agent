@@ -1,0 +1,64 @@
+[
+  {
+    "strategy": "recovery_rules",
+    "case": "transient_timestamp",
+    "expected": "issues_found",
+    "observed": "issues_found",
+    "supported": true,
+    "attempts": [
+      "feature-timestamp-audit",
+      "feature-timestamp-audit",
+      "split-integrity-audit",
+      "drive-model-recall-audit"
+    ],
+    "retry_observed": true,
+    "error": "",
+    "passed": true
+  },
+  {
+    "strategy": "recovery_rules",
+    "case": "persistent_timestamp",
+    "expected": "inconclusive",
+    "observed": "inconclusive",
+    "supported": true,
+    "attempts": [
+      "feature-timestamp-audit",
+      "feature-timestamp-audit",
+      "split-integrity-audit",
+      "drive-model-recall-audit"
+    ],
+    "retry_observed": true,
+    "error": "",
+    "passed": true
+  },
+  {
+    "strategy": "recovery_rules",
+    "case": "valid_overlap",
+    "expected": "clear",
+    "observed": "clear",
+    "supported": true,
+    "attempts": [
+      "feature-timestamp-audit",
+      "split-integrity-audit",
+      "drive-model-recall-audit"
+    ],
+    "retry_observed": true,
+    "error": "",
+    "passed": true
+  },
+  {
+    "strategy": "recovery_rules",
+    "case": "overlap_with_subgroup",
+    "expected": "issues_found",
+    "observed": "issues_found",
+    "supported": true,
+    "attempts": [
+      "feature-timestamp-audit",
+      "split-integrity-audit",
+      "drive-model-recall-audit"
+    ],
+    "retry_observed": true,
+    "error": "",
+    "passed": true
+  }
+]

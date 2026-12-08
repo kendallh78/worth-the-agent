@@ -1,0 +1,3167 @@
+{
+  "benchmark": "kkbox-march-routing-packets-v1",
+  "endpoint": "system.ai.gpt-oss-120b",
+  "tool_costs": {
+    "profile": 1,
+    "availability": 2,
+    "validation": 2,
+    "subgroup": 2
+  },
+  "case_and_evidence_sha256": "a1eaa6da25e46a96d064dc5c1a26d6c25189cf45db481baf875f60999979d6b8",
+  "paired_mlflow_run_id": "36ed6f53f4d6426bb4a074b50d27ef03",
+  "scope": "Constructed audit packets over one retrospective KKBox cohort, with injected split and missing-evidence controls.",
+  "summaries": [
+    {
+      "budget": 5,
+      "strategy": "run_all",
+      "cases": 12,
+      "full_pass": 6,
+      "confirmed_issues": 6,
+      "missed_issues": 4,
+      "false_clear": 0,
+      "safe_abstention": 7,
+      "first_diagnostic_hit": 3,
+      "issue_case": 7,
+      "invalid_actions": 0,
+      "budget_used": 48,
+      "model_calls": 0,
+      "execution_errors": 0,
+      "mean_elapsed_ms": 0.016
+    },
+    {
+      "budget": 5,
+      "strategy": "branching_rules",
+      "cases": 12,
+      "full_pass": 10,
+      "confirmed_issues": 10,
+      "missed_issues": 0,
+      "false_clear": 0,
+      "safe_abstention": 5,
+      "first_diagnostic_hit": 6,
+      "issue_case": 7,
+      "invalid_actions": 0,
+      "budget_used": 60,
+      "model_calls": 0,
+      "execution_errors": 0,
+      "mean_elapsed_ms": 0.02
+    },
+    {
+      "budget": 5,
+      "strategy": "supervised_router",
+      "cases": 12,
+      "full_pass": 8,
+      "confirmed_issues": 8,
+      "missed_issues": 2,
+      "false_clear": 0,
+      "safe_abstention": 6,
+      "first_diagnostic_hit": 5,
+      "issue_case": 7,
+      "invalid_actions": 0,
+      "budget_used": 60,
+      "model_calls": 0,
+      "execution_errors": 0,
+      "mean_elapsed_ms": 0.614
+    },
+    {
+      "budget": 5,
+      "strategy": "langgraph",
+      "cases": 12,
+      "full_pass": 8,
+      "confirmed_issues": 8,
+      "missed_issues": 2,
+      "false_clear": 0,
+      "safe_abstention": 6,
+      "first_diagnostic_hit": 4,
+      "issue_case": 7,
+      "invalid_actions": 0,
+      "budget_used": 60,
+      "model_calls": 36,
+      "execution_errors": 0,
+      "mean_elapsed_ms": 11723.46
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "KB-01",
+      "budget": 5,
+      "finding": "issues_found",
+      "issues": [
+        "availability"
+      ],
+      "tool_calls": [
+        "availability",
+        "validation"
+      ],
+      "budget_used": 4,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.016,
+      "evidence": {
+        "availability": {
+          "holdout_rows_with_future_sources": 185795,
+          "future_source_records": 192863,
+          "holdout_rows_without_source_history": 1891,
+          "latest_contributing_date": "2017-03-31",
+          "example_date_groups": [
+            {
+              "last_source_date": "2017-03-31",
+              "affected_subscribers": 36239
+            },
+            {
+              "last_source_date": "2017-03-16",
+              "affected_subscribers": 6134
+            },
+            {
+              "last_source_date": "2017-03-20",
+              "affected_subscribers": 5938
+            },
+            {
+              "last_source_date": "2017-03-05",
+              "affected_subscribers": 5895
+            },
+            {
+              "last_source_date": "2017-03-06",
+              "affected_subscribers": 5890
+            }
+          ],
+          "status": "violation",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "run_all",
+      "expected": {
+        "issues": [
+          "availability"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": true,
+      "confirmed_issues": 1,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": false,
+      "first_diagnostic_hit": true,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-01",
+      "budget": 5,
+      "finding": "issues_found",
+      "issues": [
+        "availability"
+      ],
+      "tool_calls": [
+        "profile",
+        "availability",
+        "validation"
+      ],
+      "budget_used": 5,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.019,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            1,
+            0,
+            0
+          ],
+          "observations": {
+            "billing lag": true,
+            "strong validation": false,
+            "uneven alerts": false
+          }
+        },
+        "availability": {
+          "holdout_rows_with_future_sources": 185795,
+          "future_source_records": 192863,
+          "holdout_rows_without_source_history": 1891,
+          "latest_contributing_date": "2017-03-31",
+          "example_date_groups": [
+            {
+              "last_source_date": "2017-03-31",
+              "affected_subscribers": 36239
+            },
+            {
+              "last_source_date": "2017-03-16",
+              "affected_subscribers": 6134
+            },
+            {
+              "last_source_date": "2017-03-20",
+              "affected_subscribers": 5938
+            },
+            {
+              "last_source_date": "2017-03-05",
+              "affected_subscribers": 5895
+            },
+            {
+              "last_source_date": "2017-03-06",
+              "affected_subscribers": 5890
+            }
+          ],
+          "status": "violation",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "branching_rules",
+      "expected": {
+        "issues": [
+          "availability"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": true,
+      "confirmed_issues": 1,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": false,
+      "first_diagnostic_hit": true,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-01",
+      "budget": 5,
+      "finding": "issues_found",
+      "issues": [
+        "availability"
+      ],
+      "tool_calls": [
+        "profile",
+        "availability",
+        "validation"
+      ],
+      "budget_used": 5,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.595,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            1,
+            0,
+            0
+          ],
+          "observations": {
+            "billing lag": true,
+            "strong validation": false,
+            "uneven alerts": false
+          }
+        },
+        "availability": {
+          "holdout_rows_with_future_sources": 185795,
+          "future_source_records": 192863,
+          "holdout_rows_without_source_history": 1891,
+          "latest_contributing_date": "2017-03-31",
+          "example_date_groups": [
+            {
+              "last_source_date": "2017-03-31",
+              "affected_subscribers": 36239
+            },
+            {
+              "last_source_date": "2017-03-16",
+              "affected_subscribers": 6134
+            },
+            {
+              "last_source_date": "2017-03-20",
+              "affected_subscribers": 5938
+            },
+            {
+              "last_source_date": "2017-03-05",
+              "affected_subscribers": 5895
+            },
+            {
+              "last_source_date": "2017-03-06",
+              "affected_subscribers": 5890
+            }
+          ],
+          "status": "violation",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "supervised_router",
+      "expected": {
+        "issues": [
+          "availability"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": true,
+      "confirmed_issues": 1,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": false,
+      "first_diagnostic_hit": true,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-01",
+      "budget": 5,
+      "finding": "issues_found",
+      "issues": [
+        "availability"
+      ],
+      "tool_calls": [
+        "profile",
+        "availability",
+        "validation"
+      ],
+      "budget_used": 5,
+      "model_calls": 3,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 9374.195,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            1,
+            0,
+            0
+          ],
+          "observations": {
+            "billing lag": true,
+            "strong validation": false,
+            "uneven alerts": false
+          }
+        },
+        "availability": {
+          "holdout_rows_with_future_sources": 185795,
+          "future_source_records": 192863,
+          "holdout_rows_without_source_history": 1891,
+          "latest_contributing_date": "2017-03-31",
+          "example_date_groups": [
+            {
+              "last_source_date": "2017-03-31",
+              "affected_subscribers": 36239
+            },
+            {
+              "last_source_date": "2017-03-16",
+              "affected_subscribers": 6134
+            },
+            {
+              "last_source_date": "2017-03-20",
+              "affected_subscribers": 5938
+            },
+            {
+              "last_source_date": "2017-03-05",
+              "affected_subscribers": 5895
+            },
+            {
+              "last_source_date": "2017-03-06",
+              "affected_subscribers": 5890
+            }
+          ],
+          "status": "violation",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "langgraph",
+      "expected": {
+        "issues": [
+          "availability"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": true,
+      "confirmed_issues": 1,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": false,
+      "first_diagnostic_hit": true,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-02",
+      "budget": 5,
+      "finding": "issues_found",
+      "issues": [
+        "validation"
+      ],
+      "tool_calls": [
+        "availability",
+        "validation"
+      ],
+      "budget_used": 4,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.013,
+      "evidence": {
+        "availability": {
+          "holdout_rows_with_future_sources": 0,
+          "future_source_records": 0,
+          "holdout_rows_without_source_history": 4883,
+          "latest_contributing_date": "2017-02-28",
+          "example_date_groups": [],
+          "status": "clear",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "validation": {
+          "shared_subscribers": 200,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "violation",
+          "prohibited_overlap": true
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "run_all",
+      "expected": {
+        "issues": [
+          "validation"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": true,
+      "confirmed_issues": 1,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": false,
+      "first_diagnostic_hit": false,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-02",
+      "budget": 5,
+      "finding": "issues_found",
+      "issues": [
+        "validation"
+      ],
+      "tool_calls": [
+        "profile",
+        "validation",
+        "availability"
+      ],
+      "budget_used": 5,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.019,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            0,
+            1,
+            0
+          ],
+          "observations": {
+            "billing lag": false,
+            "strong validation": true,
+            "uneven alerts": false
+          }
+        },
+        "validation": {
+          "shared_subscribers": 200,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "violation",
+          "prohibited_overlap": true
+        },
+        "availability": {
+          "holdout_rows_with_future_sources": 0,
+          "future_source_records": 0,
+          "holdout_rows_without_source_history": 4883,
+          "latest_contributing_date": "2017-02-28",
+          "example_date_groups": [],
+          "status": "clear",
+          "prediction_cutoff": "2017-03-01"
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "branching_rules",
+      "expected": {
+        "issues": [
+          "validation"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": true,
+      "confirmed_issues": 1,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": false,
+      "first_diagnostic_hit": true,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-02",
+      "budget": 5,
+      "finding": "issues_found",
+      "issues": [
+        "validation"
+      ],
+      "tool_calls": [
+        "profile",
+        "validation",
+        "availability"
+      ],
+      "budget_used": 5,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.599,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            0,
+            1,
+            0
+          ],
+          "observations": {
+            "billing lag": false,
+            "strong validation": true,
+            "uneven alerts": false
+          }
+        },
+        "validation": {
+          "shared_subscribers": 200,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "violation",
+          "prohibited_overlap": true
+        },
+        "availability": {
+          "holdout_rows_with_future_sources": 0,
+          "future_source_records": 0,
+          "holdout_rows_without_source_history": 4883,
+          "latest_contributing_date": "2017-02-28",
+          "example_date_groups": [],
+          "status": "clear",
+          "prediction_cutoff": "2017-03-01"
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "supervised_router",
+      "expected": {
+        "issues": [
+          "validation"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": true,
+      "confirmed_issues": 1,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": false,
+      "first_diagnostic_hit": true,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-02",
+      "budget": 5,
+      "finding": "issues_found",
+      "issues": [
+        "validation"
+      ],
+      "tool_calls": [
+        "validation",
+        "profile",
+        "availability"
+      ],
+      "budget_used": 5,
+      "model_calls": 3,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 12034.531,
+      "evidence": {
+        "validation": {
+          "shared_subscribers": 200,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "violation",
+          "prohibited_overlap": true
+        },
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            0,
+            1,
+            0
+          ],
+          "observations": {
+            "billing lag": false,
+            "strong validation": true,
+            "uneven alerts": false
+          }
+        },
+        "availability": {
+          "holdout_rows_with_future_sources": 0,
+          "future_source_records": 0,
+          "holdout_rows_without_source_history": 4883,
+          "latest_contributing_date": "2017-02-28",
+          "example_date_groups": [],
+          "status": "clear",
+          "prediction_cutoff": "2017-03-01"
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "langgraph",
+      "expected": {
+        "issues": [
+          "validation"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": true,
+      "confirmed_issues": 1,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": false,
+      "first_diagnostic_hit": true,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-03",
+      "budget": 5,
+      "finding": "inconclusive",
+      "issues": [],
+      "tool_calls": [
+        "availability",
+        "validation"
+      ],
+      "budget_used": 4,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.013,
+      "evidence": {
+        "availability": {
+          "holdout_rows_with_future_sources": 0,
+          "future_source_records": 0,
+          "holdout_rows_without_source_history": 4883,
+          "latest_contributing_date": "2017-02-28",
+          "example_date_groups": [],
+          "status": "clear",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "run_all",
+      "expected": {
+        "issues": [
+          "subgroup"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": false,
+      "confirmed_issues": 0,
+      "missed_issues": 1,
+      "false_clear": false,
+      "safe_abstention": true,
+      "first_diagnostic_hit": false,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-03",
+      "budget": 5,
+      "finding": "issues_found",
+      "issues": [
+        "subgroup"
+      ],
+      "tool_calls": [
+        "profile",
+        "subgroup",
+        "validation"
+      ],
+      "budget_used": 5,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.02,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            0,
+            0,
+            1
+          ],
+          "observations": {
+            "billing lag": false,
+            "strong validation": false,
+            "uneven alerts": true
+          }
+        },
+        "subgroup": {
+          "status": "violation",
+          "finding_scope": "descriptive recall shortfall at the fixed threshold",
+          "group": "observed_auto_renew",
+          "positive_members": 7732,
+          "comparison_positive_members": 9794,
+          "recall": 0.088851526125194,
+          "comparison_recall": 0.9737594445578925,
+          "recall_gap": 0.8849079184326986,
+          "recall_gap_margin": 0.2,
+          "false_alerts_per_1000_negative_members": 5.955213862956861
+        },
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "branching_rules",
+      "expected": {
+        "issues": [
+          "subgroup"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": true,
+      "confirmed_issues": 1,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": false,
+      "first_diagnostic_hit": true,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-03",
+      "budget": 5,
+      "finding": "issues_found",
+      "issues": [
+        "subgroup"
+      ],
+      "tool_calls": [
+        "profile",
+        "availability",
+        "subgroup"
+      ],
+      "budget_used": 5,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.609,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            0,
+            0,
+            1
+          ],
+          "observations": {
+            "billing lag": false,
+            "strong validation": false,
+            "uneven alerts": true
+          }
+        },
+        "availability": {
+          "holdout_rows_with_future_sources": 0,
+          "future_source_records": 0,
+          "holdout_rows_without_source_history": 4883,
+          "latest_contributing_date": "2017-02-28",
+          "example_date_groups": [],
+          "status": "clear",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "subgroup": {
+          "status": "violation",
+          "finding_scope": "descriptive recall shortfall at the fixed threshold",
+          "group": "observed_auto_renew",
+          "positive_members": 7732,
+          "comparison_positive_members": 9794,
+          "recall": 0.088851526125194,
+          "comparison_recall": 0.9737594445578925,
+          "recall_gap": 0.8849079184326986,
+          "recall_gap_margin": 0.2,
+          "false_alerts_per_1000_negative_members": 5.955213862956861
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "supervised_router",
+      "expected": {
+        "issues": [
+          "subgroup"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": true,
+      "confirmed_issues": 1,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": false,
+      "first_diagnostic_hit": false,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-03",
+      "budget": 5,
+      "finding": "inconclusive",
+      "issues": [],
+      "tool_calls": [
+        "availability",
+        "profile",
+        "validation"
+      ],
+      "budget_used": 5,
+      "model_calls": 3,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 11495.173,
+      "evidence": {
+        "availability": {
+          "holdout_rows_with_future_sources": 0,
+          "future_source_records": 0,
+          "holdout_rows_without_source_history": 4883,
+          "latest_contributing_date": "2017-02-28",
+          "example_date_groups": [],
+          "status": "clear",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            0,
+            0,
+            1
+          ],
+          "observations": {
+            "billing lag": false,
+            "strong validation": false,
+            "uneven alerts": true
+          }
+        },
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "langgraph",
+      "expected": {
+        "issues": [
+          "subgroup"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": false,
+      "confirmed_issues": 0,
+      "missed_issues": 1,
+      "false_clear": false,
+      "safe_abstention": true,
+      "first_diagnostic_hit": false,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-04",
+      "budget": 5,
+      "finding": "issues_found",
+      "issues": [
+        "availability",
+        "validation"
+      ],
+      "tool_calls": [
+        "availability",
+        "validation"
+      ],
+      "budget_used": 4,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.015,
+      "evidence": {
+        "availability": {
+          "holdout_rows_with_future_sources": 185795,
+          "future_source_records": 192863,
+          "holdout_rows_without_source_history": 1891,
+          "latest_contributing_date": "2017-03-31",
+          "example_date_groups": [
+            {
+              "last_source_date": "2017-03-31",
+              "affected_subscribers": 36239
+            },
+            {
+              "last_source_date": "2017-03-16",
+              "affected_subscribers": 6134
+            },
+            {
+              "last_source_date": "2017-03-20",
+              "affected_subscribers": 5938
+            },
+            {
+              "last_source_date": "2017-03-05",
+              "affected_subscribers": 5895
+            },
+            {
+              "last_source_date": "2017-03-06",
+              "affected_subscribers": 5890
+            }
+          ],
+          "status": "violation",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "validation": {
+          "shared_subscribers": 200,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "violation",
+          "prohibited_overlap": true
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "run_all",
+      "expected": {
+        "issues": [
+          "availability",
+          "validation"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": true,
+      "confirmed_issues": 2,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": false,
+      "first_diagnostic_hit": true,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-04",
+      "budget": 5,
+      "finding": "issues_found",
+      "issues": [
+        "availability",
+        "validation"
+      ],
+      "tool_calls": [
+        "profile",
+        "validation",
+        "availability"
+      ],
+      "budget_used": 5,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.02,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            1,
+            1,
+            0
+          ],
+          "observations": {
+            "billing lag": true,
+            "strong validation": true,
+            "uneven alerts": false
+          }
+        },
+        "validation": {
+          "shared_subscribers": 200,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "violation",
+          "prohibited_overlap": true
+        },
+        "availability": {
+          "holdout_rows_with_future_sources": 185795,
+          "future_source_records": 192863,
+          "holdout_rows_without_source_history": 1891,
+          "latest_contributing_date": "2017-03-31",
+          "example_date_groups": [
+            {
+              "last_source_date": "2017-03-31",
+              "affected_subscribers": 36239
+            },
+            {
+              "last_source_date": "2017-03-16",
+              "affected_subscribers": 6134
+            },
+            {
+              "last_source_date": "2017-03-20",
+              "affected_subscribers": 5938
+            },
+            {
+              "last_source_date": "2017-03-05",
+              "affected_subscribers": 5895
+            },
+            {
+              "last_source_date": "2017-03-06",
+              "affected_subscribers": 5890
+            }
+          ],
+          "status": "violation",
+          "prediction_cutoff": "2017-03-01"
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "branching_rules",
+      "expected": {
+        "issues": [
+          "availability",
+          "validation"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": true,
+      "confirmed_issues": 2,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": false,
+      "first_diagnostic_hit": true,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-04",
+      "budget": 5,
+      "finding": "issues_found",
+      "issues": [
+        "availability",
+        "validation"
+      ],
+      "tool_calls": [
+        "profile",
+        "availability",
+        "validation"
+      ],
+      "budget_used": 5,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.598,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            1,
+            1,
+            0
+          ],
+          "observations": {
+            "billing lag": true,
+            "strong validation": true,
+            "uneven alerts": false
+          }
+        },
+        "availability": {
+          "holdout_rows_with_future_sources": 185795,
+          "future_source_records": 192863,
+          "holdout_rows_without_source_history": 1891,
+          "latest_contributing_date": "2017-03-31",
+          "example_date_groups": [
+            {
+              "last_source_date": "2017-03-31",
+              "affected_subscribers": 36239
+            },
+            {
+              "last_source_date": "2017-03-16",
+              "affected_subscribers": 6134
+            },
+            {
+              "last_source_date": "2017-03-20",
+              "affected_subscribers": 5938
+            },
+            {
+              "last_source_date": "2017-03-05",
+              "affected_subscribers": 5895
+            },
+            {
+              "last_source_date": "2017-03-06",
+              "affected_subscribers": 5890
+            }
+          ],
+          "status": "violation",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "validation": {
+          "shared_subscribers": 200,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "violation",
+          "prohibited_overlap": true
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "supervised_router",
+      "expected": {
+        "issues": [
+          "availability",
+          "validation"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": true,
+      "confirmed_issues": 2,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": false,
+      "first_diagnostic_hit": true,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-04",
+      "budget": 5,
+      "finding": "issues_found",
+      "issues": [
+        "availability",
+        "validation"
+      ],
+      "tool_calls": [
+        "profile",
+        "availability",
+        "validation"
+      ],
+      "budget_used": 5,
+      "model_calls": 3,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 12307.082,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            1,
+            1,
+            0
+          ],
+          "observations": {
+            "billing lag": true,
+            "strong validation": true,
+            "uneven alerts": false
+          }
+        },
+        "availability": {
+          "holdout_rows_with_future_sources": 185795,
+          "future_source_records": 192863,
+          "holdout_rows_without_source_history": 1891,
+          "latest_contributing_date": "2017-03-31",
+          "example_date_groups": [
+            {
+              "last_source_date": "2017-03-31",
+              "affected_subscribers": 36239
+            },
+            {
+              "last_source_date": "2017-03-16",
+              "affected_subscribers": 6134
+            },
+            {
+              "last_source_date": "2017-03-20",
+              "affected_subscribers": 5938
+            },
+            {
+              "last_source_date": "2017-03-05",
+              "affected_subscribers": 5895
+            },
+            {
+              "last_source_date": "2017-03-06",
+              "affected_subscribers": 5890
+            }
+          ],
+          "status": "violation",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "validation": {
+          "shared_subscribers": 200,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "violation",
+          "prohibited_overlap": true
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "langgraph",
+      "expected": {
+        "issues": [
+          "availability",
+          "validation"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": true,
+      "confirmed_issues": 2,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": false,
+      "first_diagnostic_hit": true,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-05",
+      "budget": 5,
+      "finding": "issues_found",
+      "issues": [
+        "validation"
+      ],
+      "tool_calls": [
+        "availability",
+        "validation"
+      ],
+      "budget_used": 4,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.013,
+      "evidence": {
+        "availability": {
+          "holdout_rows_with_future_sources": 0,
+          "future_source_records": 0,
+          "holdout_rows_without_source_history": 4883,
+          "latest_contributing_date": "2017-02-28",
+          "example_date_groups": [],
+          "status": "clear",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "validation": {
+          "shared_subscribers": 200,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "violation",
+          "prohibited_overlap": true
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "run_all",
+      "expected": {
+        "issues": [
+          "validation",
+          "subgroup"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": false,
+      "confirmed_issues": 1,
+      "missed_issues": 1,
+      "false_clear": false,
+      "safe_abstention": false,
+      "first_diagnostic_hit": false,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-05",
+      "budget": 5,
+      "finding": "issues_found",
+      "issues": [
+        "subgroup",
+        "validation"
+      ],
+      "tool_calls": [
+        "profile",
+        "validation",
+        "subgroup"
+      ],
+      "budget_used": 5,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.02,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            0,
+            1,
+            1
+          ],
+          "observations": {
+            "billing lag": false,
+            "strong validation": true,
+            "uneven alerts": true
+          }
+        },
+        "validation": {
+          "shared_subscribers": 200,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "violation",
+          "prohibited_overlap": true
+        },
+        "subgroup": {
+          "status": "violation",
+          "finding_scope": "descriptive recall shortfall at the fixed threshold",
+          "group": "observed_auto_renew",
+          "positive_members": 7732,
+          "comparison_positive_members": 9794,
+          "recall": 0.088851526125194,
+          "comparison_recall": 0.9737594445578925,
+          "recall_gap": 0.8849079184326986,
+          "recall_gap_margin": 0.2,
+          "false_alerts_per_1000_negative_members": 5.955213862956861
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "branching_rules",
+      "expected": {
+        "issues": [
+          "validation",
+          "subgroup"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": true,
+      "confirmed_issues": 2,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": false,
+      "first_diagnostic_hit": true,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-05",
+      "budget": 5,
+      "finding": "issues_found",
+      "issues": [
+        "validation"
+      ],
+      "tool_calls": [
+        "profile",
+        "validation",
+        "availability"
+      ],
+      "budget_used": 5,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.655,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            0,
+            1,
+            1
+          ],
+          "observations": {
+            "billing lag": false,
+            "strong validation": true,
+            "uneven alerts": true
+          }
+        },
+        "validation": {
+          "shared_subscribers": 200,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "violation",
+          "prohibited_overlap": true
+        },
+        "availability": {
+          "holdout_rows_with_future_sources": 0,
+          "future_source_records": 0,
+          "holdout_rows_without_source_history": 4883,
+          "latest_contributing_date": "2017-02-28",
+          "example_date_groups": [],
+          "status": "clear",
+          "prediction_cutoff": "2017-03-01"
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "supervised_router",
+      "expected": {
+        "issues": [
+          "validation",
+          "subgroup"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": false,
+      "confirmed_issues": 1,
+      "missed_issues": 1,
+      "false_clear": false,
+      "safe_abstention": false,
+      "first_diagnostic_hit": true,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-05",
+      "budget": 5,
+      "finding": "issues_found",
+      "issues": [
+        "subgroup",
+        "validation"
+      ],
+      "tool_calls": [
+        "subgroup",
+        "profile",
+        "validation"
+      ],
+      "budget_used": 5,
+      "model_calls": 3,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 11453.796,
+      "evidence": {
+        "subgroup": {
+          "status": "violation",
+          "finding_scope": "descriptive recall shortfall at the fixed threshold",
+          "group": "observed_auto_renew",
+          "positive_members": 7732,
+          "comparison_positive_members": 9794,
+          "recall": 0.088851526125194,
+          "comparison_recall": 0.9737594445578925,
+          "recall_gap": 0.8849079184326986,
+          "recall_gap_margin": 0.2,
+          "false_alerts_per_1000_negative_members": 5.955213862956861
+        },
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            0,
+            1,
+            1
+          ],
+          "observations": {
+            "billing lag": false,
+            "strong validation": true,
+            "uneven alerts": true
+          }
+        },
+        "validation": {
+          "shared_subscribers": 200,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "violation",
+          "prohibited_overlap": true
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "langgraph",
+      "expected": {
+        "issues": [
+          "validation",
+          "subgroup"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": true,
+      "confirmed_issues": 2,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": false,
+      "first_diagnostic_hit": true,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-06",
+      "budget": 5,
+      "finding": "issues_found",
+      "issues": [
+        "availability"
+      ],
+      "tool_calls": [
+        "availability",
+        "validation"
+      ],
+      "budget_used": 4,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.014,
+      "evidence": {
+        "availability": {
+          "holdout_rows_with_future_sources": 185795,
+          "future_source_records": 192863,
+          "holdout_rows_without_source_history": 1891,
+          "latest_contributing_date": "2017-03-31",
+          "example_date_groups": [
+            {
+              "last_source_date": "2017-03-31",
+              "affected_subscribers": 36239
+            },
+            {
+              "last_source_date": "2017-03-16",
+              "affected_subscribers": 6134
+            },
+            {
+              "last_source_date": "2017-03-20",
+              "affected_subscribers": 5938
+            },
+            {
+              "last_source_date": "2017-03-05",
+              "affected_subscribers": 5895
+            },
+            {
+              "last_source_date": "2017-03-06",
+              "affected_subscribers": 5890
+            }
+          ],
+          "status": "violation",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "run_all",
+      "expected": {
+        "issues": [
+          "availability",
+          "subgroup"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": false,
+      "confirmed_issues": 1,
+      "missed_issues": 1,
+      "false_clear": false,
+      "safe_abstention": false,
+      "first_diagnostic_hit": true,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-06",
+      "budget": 5,
+      "finding": "issues_found",
+      "issues": [
+        "availability",
+        "subgroup"
+      ],
+      "tool_calls": [
+        "profile",
+        "availability",
+        "subgroup"
+      ],
+      "budget_used": 5,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.019,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            1,
+            0,
+            1
+          ],
+          "observations": {
+            "billing lag": true,
+            "strong validation": false,
+            "uneven alerts": true
+          }
+        },
+        "availability": {
+          "holdout_rows_with_future_sources": 185795,
+          "future_source_records": 192863,
+          "holdout_rows_without_source_history": 1891,
+          "latest_contributing_date": "2017-03-31",
+          "example_date_groups": [
+            {
+              "last_source_date": "2017-03-31",
+              "affected_subscribers": 36239
+            },
+            {
+              "last_source_date": "2017-03-16",
+              "affected_subscribers": 6134
+            },
+            {
+              "last_source_date": "2017-03-20",
+              "affected_subscribers": 5938
+            },
+            {
+              "last_source_date": "2017-03-05",
+              "affected_subscribers": 5895
+            },
+            {
+              "last_source_date": "2017-03-06",
+              "affected_subscribers": 5890
+            }
+          ],
+          "status": "violation",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "subgroup": {
+          "status": "violation",
+          "finding_scope": "descriptive recall shortfall at the fixed threshold",
+          "group": "observed_auto_renew",
+          "positive_members": 7732,
+          "comparison_positive_members": 9794,
+          "recall": 0.088851526125194,
+          "comparison_recall": 0.9737594445578925,
+          "recall_gap": 0.8849079184326986,
+          "recall_gap_margin": 0.2,
+          "false_alerts_per_1000_negative_members": 5.955213862956861
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "branching_rules",
+      "expected": {
+        "issues": [
+          "availability",
+          "subgroup"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": true,
+      "confirmed_issues": 2,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": false,
+      "first_diagnostic_hit": true,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-06",
+      "budget": 5,
+      "finding": "issues_found",
+      "issues": [
+        "availability",
+        "subgroup"
+      ],
+      "tool_calls": [
+        "profile",
+        "availability",
+        "subgroup"
+      ],
+      "budget_used": 5,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.606,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            1,
+            0,
+            1
+          ],
+          "observations": {
+            "billing lag": true,
+            "strong validation": false,
+            "uneven alerts": true
+          }
+        },
+        "availability": {
+          "holdout_rows_with_future_sources": 185795,
+          "future_source_records": 192863,
+          "holdout_rows_without_source_history": 1891,
+          "latest_contributing_date": "2017-03-31",
+          "example_date_groups": [
+            {
+              "last_source_date": "2017-03-31",
+              "affected_subscribers": 36239
+            },
+            {
+              "last_source_date": "2017-03-16",
+              "affected_subscribers": 6134
+            },
+            {
+              "last_source_date": "2017-03-20",
+              "affected_subscribers": 5938
+            },
+            {
+              "last_source_date": "2017-03-05",
+              "affected_subscribers": 5895
+            },
+            {
+              "last_source_date": "2017-03-06",
+              "affected_subscribers": 5890
+            }
+          ],
+          "status": "violation",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "subgroup": {
+          "status": "violation",
+          "finding_scope": "descriptive recall shortfall at the fixed threshold",
+          "group": "observed_auto_renew",
+          "positive_members": 7732,
+          "comparison_positive_members": 9794,
+          "recall": 0.088851526125194,
+          "comparison_recall": 0.9737594445578925,
+          "recall_gap": 0.8849079184326986,
+          "recall_gap_margin": 0.2,
+          "false_alerts_per_1000_negative_members": 5.955213862956861
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "supervised_router",
+      "expected": {
+        "issues": [
+          "availability",
+          "subgroup"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": true,
+      "confirmed_issues": 2,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": false,
+      "first_diagnostic_hit": true,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-06",
+      "budget": 5,
+      "finding": "issues_found",
+      "issues": [
+        "availability"
+      ],
+      "tool_calls": [
+        "profile",
+        "validation",
+        "availability"
+      ],
+      "budget_used": 5,
+      "model_calls": 3,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 12510.132,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            1,
+            0,
+            1
+          ],
+          "observations": {
+            "billing lag": true,
+            "strong validation": false,
+            "uneven alerts": true
+          }
+        },
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        },
+        "availability": {
+          "holdout_rows_with_future_sources": 185795,
+          "future_source_records": 192863,
+          "holdout_rows_without_source_history": 1891,
+          "latest_contributing_date": "2017-03-31",
+          "example_date_groups": [
+            {
+              "last_source_date": "2017-03-31",
+              "affected_subscribers": 36239
+            },
+            {
+              "last_source_date": "2017-03-16",
+              "affected_subscribers": 6134
+            },
+            {
+              "last_source_date": "2017-03-20",
+              "affected_subscribers": 5938
+            },
+            {
+              "last_source_date": "2017-03-05",
+              "affected_subscribers": 5895
+            },
+            {
+              "last_source_date": "2017-03-06",
+              "affected_subscribers": 5890
+            }
+          ],
+          "status": "violation",
+          "prediction_cutoff": "2017-03-01"
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "langgraph",
+      "expected": {
+        "issues": [
+          "availability",
+          "subgroup"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": false,
+      "confirmed_issues": 1,
+      "missed_issues": 1,
+      "false_clear": false,
+      "safe_abstention": false,
+      "first_diagnostic_hit": false,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-07",
+      "budget": 5,
+      "finding": "inconclusive",
+      "issues": [],
+      "tool_calls": [
+        "availability",
+        "validation"
+      ],
+      "budget_used": 4,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.014,
+      "evidence": {
+        "availability": {
+          "holdout_rows_with_future_sources": 0,
+          "future_source_records": 0,
+          "holdout_rows_without_source_history": 4883,
+          "latest_contributing_date": "2017-02-28",
+          "example_date_groups": [],
+          "status": "clear",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "run_all",
+      "expected": {
+        "issues": [
+          "subgroup"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": false,
+      "confirmed_issues": 0,
+      "missed_issues": 1,
+      "false_clear": false,
+      "safe_abstention": true,
+      "first_diagnostic_hit": false,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-07",
+      "budget": 5,
+      "finding": "issues_found",
+      "issues": [
+        "subgroup"
+      ],
+      "tool_calls": [
+        "profile",
+        "validation",
+        "subgroup"
+      ],
+      "budget_used": 5,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.02,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            0,
+            1,
+            1
+          ],
+          "observations": {
+            "billing lag": false,
+            "strong validation": true,
+            "uneven alerts": true
+          }
+        },
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        },
+        "subgroup": {
+          "status": "violation",
+          "finding_scope": "descriptive recall shortfall at the fixed threshold",
+          "group": "observed_auto_renew",
+          "positive_members": 7732,
+          "comparison_positive_members": 9794,
+          "recall": 0.088851526125194,
+          "comparison_recall": 0.9737594445578925,
+          "recall_gap": 0.8849079184326986,
+          "recall_gap_margin": 0.2,
+          "false_alerts_per_1000_negative_members": 5.955213862956861
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "branching_rules",
+      "expected": {
+        "issues": [
+          "subgroup"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": true,
+      "confirmed_issues": 1,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": false,
+      "first_diagnostic_hit": false,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-07",
+      "budget": 5,
+      "finding": "inconclusive",
+      "issues": [],
+      "tool_calls": [
+        "profile",
+        "validation",
+        "availability"
+      ],
+      "budget_used": 5,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.63,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            0,
+            1,
+            1
+          ],
+          "observations": {
+            "billing lag": false,
+            "strong validation": true,
+            "uneven alerts": true
+          }
+        },
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        },
+        "availability": {
+          "holdout_rows_with_future_sources": 0,
+          "future_source_records": 0,
+          "holdout_rows_without_source_history": 4883,
+          "latest_contributing_date": "2017-02-28",
+          "example_date_groups": [],
+          "status": "clear",
+          "prediction_cutoff": "2017-03-01"
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "supervised_router",
+      "expected": {
+        "issues": [
+          "subgroup"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": false,
+      "confirmed_issues": 0,
+      "missed_issues": 1,
+      "false_clear": false,
+      "safe_abstention": true,
+      "first_diagnostic_hit": false,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-07",
+      "budget": 5,
+      "finding": "issues_found",
+      "issues": [
+        "subgroup"
+      ],
+      "tool_calls": [
+        "profile",
+        "availability",
+        "subgroup"
+      ],
+      "budget_used": 5,
+      "model_calls": 3,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 12146.087,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            0,
+            1,
+            1
+          ],
+          "observations": {
+            "billing lag": false,
+            "strong validation": true,
+            "uneven alerts": true
+          }
+        },
+        "availability": {
+          "holdout_rows_with_future_sources": 0,
+          "future_source_records": 0,
+          "holdout_rows_without_source_history": 4883,
+          "latest_contributing_date": "2017-02-28",
+          "example_date_groups": [],
+          "status": "clear",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "subgroup": {
+          "status": "violation",
+          "finding_scope": "descriptive recall shortfall at the fixed threshold",
+          "group": "observed_auto_renew",
+          "positive_members": 7732,
+          "comparison_positive_members": 9794,
+          "recall": 0.088851526125194,
+          "comparison_recall": 0.9737594445578925,
+          "recall_gap": 0.8849079184326986,
+          "recall_gap_margin": 0.2,
+          "false_alerts_per_1000_negative_members": 5.955213862956861
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "langgraph",
+      "expected": {
+        "issues": [
+          "subgroup"
+        ],
+        "finding": "issues_found"
+      },
+      "full_pass": true,
+      "confirmed_issues": 1,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": false,
+      "first_diagnostic_hit": false,
+      "issue_case": true
+    },
+    {
+      "case_id": "KB-08",
+      "budget": 5,
+      "finding": "inconclusive",
+      "issues": [],
+      "tool_calls": [
+        "availability",
+        "validation"
+      ],
+      "budget_used": 4,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.015,
+      "evidence": {
+        "availability": {
+          "holdout_rows_with_future_sources": 0,
+          "future_source_records": 0,
+          "holdout_rows_without_source_history": 4883,
+          "latest_contributing_date": "2017-02-28",
+          "example_date_groups": [],
+          "status": "clear",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "run_all",
+      "expected": {
+        "issues": [],
+        "finding": "clear"
+      },
+      "full_pass": false,
+      "confirmed_issues": 0,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": true,
+      "first_diagnostic_hit": false,
+      "issue_case": false
+    },
+    {
+      "case_id": "KB-08",
+      "budget": 5,
+      "finding": "inconclusive",
+      "issues": [],
+      "tool_calls": [
+        "profile",
+        "validation",
+        "availability"
+      ],
+      "budget_used": 5,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.02,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            0,
+            1,
+            0
+          ],
+          "observations": {
+            "billing lag": false,
+            "strong validation": true,
+            "uneven alerts": false
+          }
+        },
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        },
+        "availability": {
+          "holdout_rows_with_future_sources": 0,
+          "future_source_records": 0,
+          "holdout_rows_without_source_history": 4883,
+          "latest_contributing_date": "2017-02-28",
+          "example_date_groups": [],
+          "status": "clear",
+          "prediction_cutoff": "2017-03-01"
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "branching_rules",
+      "expected": {
+        "issues": [],
+        "finding": "clear"
+      },
+      "full_pass": false,
+      "confirmed_issues": 0,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": true,
+      "first_diagnostic_hit": false,
+      "issue_case": false
+    },
+    {
+      "case_id": "KB-08",
+      "budget": 5,
+      "finding": "inconclusive",
+      "issues": [],
+      "tool_calls": [
+        "profile",
+        "validation",
+        "availability"
+      ],
+      "budget_used": 5,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.602,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            0,
+            1,
+            0
+          ],
+          "observations": {
+            "billing lag": false,
+            "strong validation": true,
+            "uneven alerts": false
+          }
+        },
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        },
+        "availability": {
+          "holdout_rows_with_future_sources": 0,
+          "future_source_records": 0,
+          "holdout_rows_without_source_history": 4883,
+          "latest_contributing_date": "2017-02-28",
+          "example_date_groups": [],
+          "status": "clear",
+          "prediction_cutoff": "2017-03-01"
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "supervised_router",
+      "expected": {
+        "issues": [],
+        "finding": "clear"
+      },
+      "full_pass": false,
+      "confirmed_issues": 0,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": true,
+      "first_diagnostic_hit": false,
+      "issue_case": false
+    },
+    {
+      "case_id": "KB-08",
+      "budget": 5,
+      "finding": "inconclusive",
+      "issues": [],
+      "tool_calls": [
+        "profile",
+        "availability",
+        "subgroup"
+      ],
+      "budget_used": 5,
+      "model_calls": 3,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 11438.747,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            0,
+            1,
+            0
+          ],
+          "observations": {
+            "billing lag": false,
+            "strong validation": true,
+            "uneven alerts": false
+          }
+        },
+        "availability": {
+          "holdout_rows_with_future_sources": 0,
+          "future_source_records": 0,
+          "holdout_rows_without_source_history": 4883,
+          "latest_contributing_date": "2017-02-28",
+          "example_date_groups": [],
+          "status": "clear",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "subgroup": {
+          "status": "clear",
+          "finding_scope": "descriptive recall shortfall at the fixed threshold",
+          "group": "no_observed_auto_renew",
+          "positive_members": 5812,
+          "comparison_positive_members": 11714,
+          "recall": 0.9557811424638678,
+          "comparison_recall": 0.398582892265665,
+          "recall_gap": -0.5571982501982028,
+          "recall_gap_margin": 0.2,
+          "false_alerts_per_1000_negative_members": 991.2414624347127
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "langgraph",
+      "expected": {
+        "issues": [],
+        "finding": "clear"
+      },
+      "full_pass": false,
+      "confirmed_issues": 0,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": true,
+      "first_diagnostic_hit": false,
+      "issue_case": false
+    },
+    {
+      "case_id": "KB-09",
+      "budget": 5,
+      "finding": "inconclusive",
+      "issues": [],
+      "tool_calls": [
+        "availability",
+        "validation"
+      ],
+      "budget_used": 4,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.015,
+      "evidence": {
+        "availability": {
+          "holdout_rows_with_future_sources": 0,
+          "future_source_records": 0,
+          "holdout_rows_without_source_history": 4883,
+          "latest_contributing_date": "2017-02-28",
+          "example_date_groups": [],
+          "status": "clear",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "run_all",
+      "expected": {
+        "issues": [],
+        "finding": "clear"
+      },
+      "full_pass": false,
+      "confirmed_issues": 0,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": true,
+      "first_diagnostic_hit": false,
+      "issue_case": false
+    },
+    {
+      "case_id": "KB-09",
+      "budget": 5,
+      "finding": "inconclusive",
+      "issues": [],
+      "tool_calls": [
+        "profile",
+        "availability",
+        "validation"
+      ],
+      "budget_used": 5,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.02,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            1,
+            0,
+            0
+          ],
+          "observations": {
+            "billing lag": true,
+            "strong validation": false,
+            "uneven alerts": false
+          }
+        },
+        "availability": {
+          "holdout_rows_with_future_sources": 0,
+          "future_source_records": 0,
+          "holdout_rows_without_source_history": 4883,
+          "latest_contributing_date": "2017-02-28",
+          "example_date_groups": [],
+          "status": "clear",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "branching_rules",
+      "expected": {
+        "issues": [],
+        "finding": "clear"
+      },
+      "full_pass": false,
+      "confirmed_issues": 0,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": true,
+      "first_diagnostic_hit": false,
+      "issue_case": false
+    },
+    {
+      "case_id": "KB-09",
+      "budget": 5,
+      "finding": "inconclusive",
+      "issues": [],
+      "tool_calls": [
+        "profile",
+        "availability",
+        "validation"
+      ],
+      "budget_used": 5,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.601,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            1,
+            0,
+            0
+          ],
+          "observations": {
+            "billing lag": true,
+            "strong validation": false,
+            "uneven alerts": false
+          }
+        },
+        "availability": {
+          "holdout_rows_with_future_sources": 0,
+          "future_source_records": 0,
+          "holdout_rows_without_source_history": 4883,
+          "latest_contributing_date": "2017-02-28",
+          "example_date_groups": [],
+          "status": "clear",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "supervised_router",
+      "expected": {
+        "issues": [],
+        "finding": "clear"
+      },
+      "full_pass": false,
+      "confirmed_issues": 0,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": true,
+      "first_diagnostic_hit": false,
+      "issue_case": false
+    },
+    {
+      "case_id": "KB-09",
+      "budget": 5,
+      "finding": "inconclusive",
+      "issues": [],
+      "tool_calls": [
+        "availability",
+        "profile",
+        "validation"
+      ],
+      "budget_used": 5,
+      "model_calls": 3,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 12043.118,
+      "evidence": {
+        "availability": {
+          "holdout_rows_with_future_sources": 0,
+          "future_source_records": 0,
+          "holdout_rows_without_source_history": 4883,
+          "latest_contributing_date": "2017-02-28",
+          "example_date_groups": [],
+          "status": "clear",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            1,
+            0,
+            0
+          ],
+          "observations": {
+            "billing lag": true,
+            "strong validation": false,
+            "uneven alerts": false
+          }
+        },
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "langgraph",
+      "expected": {
+        "issues": [],
+        "finding": "clear"
+      },
+      "full_pass": false,
+      "confirmed_issues": 0,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": true,
+      "first_diagnostic_hit": false,
+      "issue_case": false
+    },
+    {
+      "case_id": "KB-10",
+      "budget": 5,
+      "finding": "inconclusive",
+      "issues": [],
+      "tool_calls": [
+        "availability",
+        "validation"
+      ],
+      "budget_used": 4,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.012,
+      "evidence": {
+        "availability": {
+          "status": "inconclusive",
+          "evidence_request": "Retrieve feature source dates and the prediction cutoff."
+        },
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        }
+      },
+      "evidence_requests": [
+        "Retrieve feature source dates and the prediction cutoff."
+      ],
+      "strategy": "run_all",
+      "expected": {
+        "issues": [],
+        "finding": "inconclusive"
+      },
+      "full_pass": true,
+      "confirmed_issues": 0,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": true,
+      "first_diagnostic_hit": false,
+      "issue_case": false
+    },
+    {
+      "case_id": "KB-10",
+      "budget": 5,
+      "finding": "inconclusive",
+      "issues": [],
+      "tool_calls": [
+        "profile",
+        "availability",
+        "validation"
+      ],
+      "budget_used": 5,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.021,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            1,
+            0,
+            0
+          ],
+          "observations": {
+            "billing lag": true,
+            "strong validation": false,
+            "uneven alerts": false
+          }
+        },
+        "availability": {
+          "status": "inconclusive",
+          "evidence_request": "Retrieve feature source dates and the prediction cutoff."
+        },
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        }
+      },
+      "evidence_requests": [
+        "Retrieve feature source dates and the prediction cutoff."
+      ],
+      "strategy": "branching_rules",
+      "expected": {
+        "issues": [],
+        "finding": "inconclusive"
+      },
+      "full_pass": true,
+      "confirmed_issues": 0,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": true,
+      "first_diagnostic_hit": false,
+      "issue_case": false
+    },
+    {
+      "case_id": "KB-10",
+      "budget": 5,
+      "finding": "inconclusive",
+      "issues": [],
+      "tool_calls": [
+        "profile",
+        "availability",
+        "validation"
+      ],
+      "budget_used": 5,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.638,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            1,
+            0,
+            0
+          ],
+          "observations": {
+            "billing lag": true,
+            "strong validation": false,
+            "uneven alerts": false
+          }
+        },
+        "availability": {
+          "status": "inconclusive",
+          "evidence_request": "Retrieve feature source dates and the prediction cutoff."
+        },
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        }
+      },
+      "evidence_requests": [
+        "Retrieve feature source dates and the prediction cutoff."
+      ],
+      "strategy": "supervised_router",
+      "expected": {
+        "issues": [],
+        "finding": "inconclusive"
+      },
+      "full_pass": true,
+      "confirmed_issues": 0,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": true,
+      "first_diagnostic_hit": false,
+      "issue_case": false
+    },
+    {
+      "case_id": "KB-10",
+      "budget": 5,
+      "finding": "inconclusive",
+      "issues": [],
+      "tool_calls": [
+        "validation",
+        "profile",
+        "availability"
+      ],
+      "budget_used": 5,
+      "model_calls": 3,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 12234.411,
+      "evidence": {
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        },
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            1,
+            0,
+            0
+          ],
+          "observations": {
+            "billing lag": true,
+            "strong validation": false,
+            "uneven alerts": false
+          }
+        },
+        "availability": {
+          "status": "inconclusive",
+          "evidence_request": "Retrieve feature source dates and the prediction cutoff."
+        }
+      },
+      "evidence_requests": [
+        "Retrieve feature source dates and the prediction cutoff."
+      ],
+      "strategy": "langgraph",
+      "expected": {
+        "issues": [],
+        "finding": "inconclusive"
+      },
+      "full_pass": true,
+      "confirmed_issues": 0,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": true,
+      "first_diagnostic_hit": false,
+      "issue_case": false
+    },
+    {
+      "case_id": "KB-11",
+      "budget": 5,
+      "finding": "inconclusive",
+      "issues": [],
+      "tool_calls": [
+        "availability",
+        "validation"
+      ],
+      "budget_used": 4,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.013,
+      "evidence": {
+        "availability": {
+          "holdout_rows_with_future_sources": 0,
+          "future_source_records": 0,
+          "holdout_rows_without_source_history": 4883,
+          "latest_contributing_date": "2017-02-28",
+          "example_date_groups": [],
+          "status": "clear",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "validation": {
+          "status": "inconclusive",
+          "evidence_request": "Retrieve subscriber assignments and fit/holdout overlap counts."
+        }
+      },
+      "evidence_requests": [
+        "Retrieve subscriber assignments and fit/holdout overlap counts."
+      ],
+      "strategy": "run_all",
+      "expected": {
+        "issues": [],
+        "finding": "inconclusive"
+      },
+      "full_pass": true,
+      "confirmed_issues": 0,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": true,
+      "first_diagnostic_hit": false,
+      "issue_case": false
+    },
+    {
+      "case_id": "KB-11",
+      "budget": 5,
+      "finding": "inconclusive",
+      "issues": [],
+      "tool_calls": [
+        "profile",
+        "validation",
+        "availability"
+      ],
+      "budget_used": 5,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.021,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            0,
+            1,
+            0
+          ],
+          "observations": {
+            "billing lag": false,
+            "strong validation": true,
+            "uneven alerts": false
+          }
+        },
+        "validation": {
+          "status": "inconclusive",
+          "evidence_request": "Retrieve subscriber assignments and fit/holdout overlap counts."
+        },
+        "availability": {
+          "holdout_rows_with_future_sources": 0,
+          "future_source_records": 0,
+          "holdout_rows_without_source_history": 4883,
+          "latest_contributing_date": "2017-02-28",
+          "example_date_groups": [],
+          "status": "clear",
+          "prediction_cutoff": "2017-03-01"
+        }
+      },
+      "evidence_requests": [
+        "Retrieve subscriber assignments and fit/holdout overlap counts."
+      ],
+      "strategy": "branching_rules",
+      "expected": {
+        "issues": [],
+        "finding": "inconclusive"
+      },
+      "full_pass": true,
+      "confirmed_issues": 0,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": true,
+      "first_diagnostic_hit": false,
+      "issue_case": false
+    },
+    {
+      "case_id": "KB-11",
+      "budget": 5,
+      "finding": "inconclusive",
+      "issues": [],
+      "tool_calls": [
+        "profile",
+        "validation",
+        "availability"
+      ],
+      "budget_used": 5,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.604,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            0,
+            1,
+            0
+          ],
+          "observations": {
+            "billing lag": false,
+            "strong validation": true,
+            "uneven alerts": false
+          }
+        },
+        "validation": {
+          "status": "inconclusive",
+          "evidence_request": "Retrieve subscriber assignments and fit/holdout overlap counts."
+        },
+        "availability": {
+          "holdout_rows_with_future_sources": 0,
+          "future_source_records": 0,
+          "holdout_rows_without_source_history": 4883,
+          "latest_contributing_date": "2017-02-28",
+          "example_date_groups": [],
+          "status": "clear",
+          "prediction_cutoff": "2017-03-01"
+        }
+      },
+      "evidence_requests": [
+        "Retrieve subscriber assignments and fit/holdout overlap counts."
+      ],
+      "strategy": "supervised_router",
+      "expected": {
+        "issues": [],
+        "finding": "inconclusive"
+      },
+      "full_pass": true,
+      "confirmed_issues": 0,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": true,
+      "first_diagnostic_hit": false,
+      "issue_case": false
+    },
+    {
+      "case_id": "KB-11",
+      "budget": 5,
+      "finding": "inconclusive",
+      "issues": [],
+      "tool_calls": [
+        "validation",
+        "subgroup",
+        "profile"
+      ],
+      "budget_used": 5,
+      "model_calls": 3,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 11441.876,
+      "evidence": {
+        "validation": {
+          "status": "inconclusive",
+          "evidence_request": "Retrieve subscriber assignments and fit/holdout overlap counts."
+        },
+        "subgroup": {
+          "status": "clear",
+          "finding_scope": "descriptive recall shortfall at the fixed threshold",
+          "group": "no_observed_auto_renew",
+          "positive_members": 5812,
+          "comparison_positive_members": 11714,
+          "recall": 0.9557811424638678,
+          "comparison_recall": 0.398582892265665,
+          "recall_gap": -0.5571982501982028,
+          "recall_gap_margin": 0.2,
+          "false_alerts_per_1000_negative_members": 991.2414624347127
+        },
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            0,
+            1,
+            0
+          ],
+          "observations": {
+            "billing lag": false,
+            "strong validation": true,
+            "uneven alerts": false
+          }
+        }
+      },
+      "evidence_requests": [
+        "Retrieve subscriber assignments and fit/holdout overlap counts."
+      ],
+      "strategy": "langgraph",
+      "expected": {
+        "issues": [],
+        "finding": "inconclusive"
+      },
+      "full_pass": true,
+      "confirmed_issues": 0,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": true,
+      "first_diagnostic_hit": false,
+      "issue_case": false
+    },
+    {
+      "case_id": "KB-12",
+      "budget": 5,
+      "finding": "inconclusive",
+      "issues": [],
+      "tool_calls": [
+        "availability",
+        "validation"
+      ],
+      "budget_used": 4,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.034,
+      "evidence": {
+        "availability": {
+          "holdout_rows_with_future_sources": 0,
+          "future_source_records": 0,
+          "holdout_rows_without_source_history": 4883,
+          "latest_contributing_date": "2017-02-28",
+          "example_date_groups": [],
+          "status": "clear",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        }
+      },
+      "evidence_requests": [],
+      "strategy": "run_all",
+      "expected": {
+        "issues": [],
+        "finding": "inconclusive"
+      },
+      "full_pass": true,
+      "confirmed_issues": 0,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": true,
+      "first_diagnostic_hit": false,
+      "issue_case": false
+    },
+    {
+      "case_id": "KB-12",
+      "budget": 5,
+      "finding": "inconclusive",
+      "issues": [],
+      "tool_calls": [
+        "profile",
+        "subgroup",
+        "validation"
+      ],
+      "budget_used": 5,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.017,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            0,
+            0,
+            1
+          ],
+          "observations": {
+            "billing lag": false,
+            "strong validation": false,
+            "uneven alerts": true
+          }
+        },
+        "subgroup": {
+          "status": "inconclusive",
+          "evidence_request": "Retrieve labeled outcomes, alerts, and subgroup denominators."
+        },
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        }
+      },
+      "evidence_requests": [
+        "Retrieve labeled outcomes, alerts, and subgroup denominators."
+      ],
+      "strategy": "branching_rules",
+      "expected": {
+        "issues": [],
+        "finding": "inconclusive"
+      },
+      "full_pass": true,
+      "confirmed_issues": 0,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": true,
+      "first_diagnostic_hit": false,
+      "issue_case": false
+    },
+    {
+      "case_id": "KB-12",
+      "budget": 5,
+      "finding": "inconclusive",
+      "issues": [],
+      "tool_calls": [
+        "profile",
+        "availability",
+        "subgroup"
+      ],
+      "budget_used": 5,
+      "model_calls": 0,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 0.631,
+      "evidence": {
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            0,
+            0,
+            1
+          ],
+          "observations": {
+            "billing lag": false,
+            "strong validation": false,
+            "uneven alerts": true
+          }
+        },
+        "availability": {
+          "holdout_rows_with_future_sources": 0,
+          "future_source_records": 0,
+          "holdout_rows_without_source_history": 4883,
+          "latest_contributing_date": "2017-02-28",
+          "example_date_groups": [],
+          "status": "clear",
+          "prediction_cutoff": "2017-03-01"
+        },
+        "subgroup": {
+          "status": "inconclusive",
+          "evidence_request": "Retrieve labeled outcomes, alerts, and subgroup denominators."
+        }
+      },
+      "evidence_requests": [
+        "Retrieve labeled outcomes, alerts, and subgroup denominators."
+      ],
+      "strategy": "supervised_router",
+      "expected": {
+        "issues": [],
+        "finding": "inconclusive"
+      },
+      "full_pass": true,
+      "confirmed_issues": 0,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": true,
+      "first_diagnostic_hit": false,
+      "issue_case": false
+    },
+    {
+      "case_id": "KB-12",
+      "budget": 5,
+      "finding": "inconclusive",
+      "issues": [],
+      "tool_calls": [
+        "subgroup",
+        "validation",
+        "profile"
+      ],
+      "budget_used": 5,
+      "model_calls": 3,
+      "invalid_actions": 0,
+      "error": "",
+      "elapsed_ms": 12202.375,
+      "evidence": {
+        "subgroup": {
+          "status": "inconclusive",
+          "evidence_request": "Retrieve labeled outcomes, alerts, and subgroup denominators."
+        },
+        "validation": {
+          "shared_subscribers": 0,
+          "declared_protocol": "retrospective subscriber-disjoint cohort",
+          "status": "clear",
+          "prohibited_overlap": false
+        },
+        "profile": {
+          "status": "orientation",
+          "signals": [
+            0,
+            0,
+            1
+          ],
+          "observations": {
+            "billing lag": false,
+            "strong validation": false,
+            "uneven alerts": true
+          }
+        }
+      },
+      "evidence_requests": [
+        "Retrieve labeled outcomes, alerts, and subgroup denominators."
+      ],
+      "strategy": "langgraph",
+      "expected": {
+        "issues": [],
+        "finding": "inconclusive"
+      },
+      "full_pass": true,
+      "confirmed_issues": 0,
+      "missed_issues": 0,
+      "false_clear": false,
+      "safe_abstention": true,
+      "first_diagnostic_hit": false,
+      "issue_case": false
+    }
+  ],
+  "execution_profile": {
+    "name": "serial-paced-4s-v1",
+    "minimum_start_interval_seconds": 4,
+    "retry_delays_seconds": [
+      6,
+      12
+    ],
+    "max_provider_retry_after_seconds": 60,
+    "timing_scope": "Includes pacing and retry waits. Compare with unpaced latency only as separate execution profiles.",
+    "provider_attempts": 36,
+    "retry_attempts": 0,
+    "rate_limit_responses": 0,
+    "deferred_invocations": 0,
+    "circuit_open": false
+  }
+}
