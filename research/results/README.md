@@ -85,11 +85,11 @@ Use run-all for the full audit. Under a two-call budget, use protocol-aware rule
 
 ### Reproduce and inspect
 
-1. Build the Backblaze raw and seven-day cohort tables, then run the paired temporal leakage comparison and subgroup audit. [Lab setup](../README.md)
-2. Use the frozen evaluation cell with the existing audit helpers and the Databricks Unity Gateway model `system.ai.gpt-oss-120b`. Keep the packet definitions, routing rules, and rubric fixed when comparing future runs. [Frozen evaluation cell](backblaze_q1.py)
+1. Build the Backblaze raw and seven-day cohort tables, then run the paired temporal leakage comparison and subgroup audit. [Lab setup](../../README.md)
+2. Use the frozen evaluation cell with the existing audit helpers and the Databricks Unity Gateway model `system.ai.gpt-oss-120b`. Keep the packet definitions, routing rules, and rubric fixed when comparing future runs. [Frozen evaluation cell](../backblaze/q1.py)
 3. Compare against the recorded 90 case rows, which include raw LangGraph responses and grader results. [Case-level export](backblaze-evidence.json)
 
-The Databricks JSON export was checked against the recorded scoring rows. It preserves the tool evidence and raw model answers alongside each case. [Case JSON](backblaze-evidence.json), [Summary JSON](backblaze-evidence.json), [Subgroup JSON](backblaze-evidence.json), [Export manifest](backblaze-evidence.json)
+The Databricks JSON export was checked against the recorded scoring rows. It preserves the tool evidence and raw model answers alongside each case. [Backblaze evidence bundle](backblaze-evidence.json)
 
 The casebook is the remaining portfolio deliverable. This report completes the core benchmark.
 
@@ -120,7 +120,7 @@ Run-all remained the strongest full-budget investigator. Protocol-aware rules ti
 
 The Q2 source archive has 26,022,269 drive-day records and 1,230 recorded failures. The clean model scored 6,547,446 labeled holdout rows, including 2,210 positive rows, with approximate average precision 0.02947. No matched Q2 leakage-model performance comparison was part of this run. The 12 audit packets use a later quarter of the same fleet and combine observed evidence with explicitly injected split and subgroup controls. Drive identities can recur across quarters.
 
-The run used benchmark `backblaze-q2-temporal-packets-v1`, contract `hybrid-bare-json-v1`, and endpoint alias `system.ai.gpt-oss-120b`. The response schema and budget-specific prompt fingerprints match Q1. The case-spec fingerprint was `e5fbd8cee793c5adffd6803efe3063d2c80475aed7d7e14243556126fda3e4d4`. The expected-answer fingerprint was `7175a21d7b6e2d8724e8ac3a7154d831f7f693d51441a2fa2ac6aee3e254355f`. [Archive profile](backblaze-evidence.json), [Validation notebook](backblaze_q2.py), [Failed LangGraph traces](backblaze-evidence.json), [Q1 benchmark](#backblaze-q1-frozen-evaluation)
+The run used benchmark `backblaze-q2-temporal-packets-v1`, contract `hybrid-bare-json-v1`, and endpoint alias `system.ai.gpt-oss-120b`. The response schema and budget-specific prompt fingerprints match Q1. The case-spec fingerprint was `e5fbd8cee793c5adffd6803efe3063d2c80475aed7d7e14243556126fda3e4d4`. The expected-answer fingerprint was `7175a21d7b6e2d8724e8ac3a7154d831f7f693d51441a2fa2ac6aee3e254355f`. [Archive profile and failed traces](backblaze-evidence.json), [Validation notebook](../backblaze/q2.py), [Q1 benchmark](#backblaze-q1-frozen-evaluation)
 
 ### Decision
 
@@ -155,7 +155,7 @@ At the chosen threshold, the clean model missed most positive subscribers with o
 
 ### Provenance and scope
 
-MLflow run `36ed6f53f4d6426bb4a074b50d27ef03`. Recorded from the Databricks JSON shared by the user. This is a retrospective subscriber-disjoint comparison within a single labeled cohort. It establishes the effect of the injected future-transaction window in this experiment. Prospective performance, actual ingestion availability, and the advantage of an investigator architecture were outside this run. [Notebook](kkbox.py), [Setup](../README.md)
+MLflow run `36ed6f53f4d6426bb4a074b50d27ef03`. Recorded from the Databricks JSON shared by the user. This is a retrospective subscriber-disjoint comparison within a single labeled cohort. It establishes the effect of the injected future-transaction window in this experiment. Prospective performance, actual ingestion availability, and the advantage of an investigator architecture were outside this run. [Notebook](../kkbox/churn-audit.py), [Setup](../../README.md)
 
 ## KKBox routing benchmark
 
@@ -175,7 +175,7 @@ The first run evaluated three routing policies on 12 constructed audit packets. 
 
 Branching rules found all ten issues at five points. Their two incomplete cases are consistent with the two healthy controls, where a full clear requires all three confirmation checks. With enough budget, run-all matched both adaptive policies and saved the orientation point on each case. The supervised router, fit on synthetic development cases, improved on fixed-order run-all under tighter constraints and scored below branching rules.
 
-All runs stayed within budget and produced zero false clears, invalid actions, or execution errors. Costs are simulated diagnostic points, not charges or equal-spend comparisons. The initial baseline run used no model calls. The first live comparison below uses the same packets, point budgets, and shared scorer. [Paired KKBox evidence](#kkbox-paired-model-results), [Routing cell](kkbox.py)
+All runs stayed within budget and produced zero false clears, invalid actions, or execution errors. Costs are simulated diagnostic points, not charges or equal-spend comparisons. The initial baseline run used no model calls. The first live comparison below uses the same packets, point budgets, and shared scorer. [Paired KKBox evidence](#kkbox-paired-model-results), [Routing cell](../kkbox/churn-audit.py)
 
 ### First live LangGraph run
 
@@ -190,7 +190,7 @@ These are end-to-end pass counts, with execution errors scored as failures. The 
 
 #### Rate-limit diagnosis
 
-All 11 execution failures were `OpenAIRateLimitError`, including nine of twelve five-point runs. These failures cannot be attributed to the routing decision. A [separate paced retry cell](kkbox.py) preserves the unpaced results, reuses the same evidence and scorer, counts provider attempts and retries, and stops issuing calls when the endpoint remains limited. The live result is recorded below.
+All 11 execution failures were `OpenAIRateLimitError`, including nine of twelve five-point runs. These failures cannot be attributed to the routing decision. A [separate paced retry cell](../kkbox/churn-audit.py) preserves the unpaced results, reuses the same evidence and scorer, counts provider attempts and retries, and stops issuing calls when the endpoint remains limited. The live result is recorded below.
 
 ### Paced five-point comparison
 
