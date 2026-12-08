@@ -1,0 +1,655 @@
+{
+  "evidence_id": "drive-model-recall-audit",
+  "failed_drives": 256,
+  "eligible_models": 2,
+  "findings": [
+    {
+      "model": "ST12000NM0008",
+      "failed_drives": 37,
+      "detected_drives": 8,
+      "recall": 0.21621621621621623,
+      "false_alert_rows_per_1000_negative_rows": 2.814361852056657,
+      "status": "inconclusive",
+      "comparator_failed_drives": 219,
+      "comparator_recall": 0.273972602739726,
+      "recall_gap_lower": -0.21305642763150004,
+      "recall_gap_upper": 0.25920030369954894
+    },
+    {
+      "model": "TOSHIBA MG07ACA14TA",
+      "failed_drives": 37,
+      "detected_drives": 0,
+      "recall": 0.0,
+      "false_alert_rows_per_1000_negative_rows": 0.007681351215518963,
+      "status": "inconclusive",
+      "comparator_failed_drives": 219,
+      "comparator_recall": 0.3105022831050228,
+      "recall_gap_lower": 0.09428547943607199,
+      "recall_gap_upper": 0.3929345090045793
+    },
+    {
+      "model": "HGST HUH721212ALN604",
+      "failed_drives": 21,
+      "detected_drives": 4,
+      "recall": 0.19047619047619047,
+      "false_alert_rows_per_1000_negative_rows": 3.651902114779719,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "HGST HUH721212ALE604",
+      "failed_drives": 20,
+      "detected_drives": 4,
+      "recall": 0.2,
+      "false_alert_rows_per_1000_negative_rows": 3.6173124192281376,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "TOSHIBA MG08ACA16TA",
+      "failed_drives": 20,
+      "detected_drives": 3,
+      "recall": 0.15,
+      "false_alert_rows_per_1000_negative_rows": 0.0470293835213415,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST12000NM001G",
+      "failed_drives": 15,
+      "detected_drives": 10,
+      "recall": 0.6666666666666666,
+      "false_alert_rows_per_1000_negative_rows": 1.7689856864330211,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST16000NM001G",
+      "failed_drives": 15,
+      "detected_drives": 7,
+      "recall": 0.4666666666666667,
+      "false_alert_rows_per_1000_negative_rows": 1.1572595165355977,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST4000DM000",
+      "failed_drives": 12,
+      "detected_drives": 6,
+      "recall": 0.5,
+      "false_alert_rows_per_1000_negative_rows": 5.128516740596707,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST8000NM0055",
+      "failed_drives": 11,
+      "detected_drives": 4,
+      "recall": 0.36363636363636365,
+      "false_alert_rows_per_1000_negative_rows": 6.762473391202763,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST14000NM001G",
+      "failed_drives": 9,
+      "detected_drives": 6,
+      "recall": 0.6666666666666666,
+      "false_alert_rows_per_1000_negative_rows": 3.9223170883709337,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST8000DM002",
+      "failed_drives": 9,
+      "detected_drives": 3,
+      "recall": 0.3333333333333333,
+      "false_alert_rows_per_1000_negative_rows": 3.9824969035069477,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST12000NM0007",
+      "failed_drives": 7,
+      "detected_drives": 3,
+      "recall": 0.42857142857142855,
+      "false_alert_rows_per_1000_negative_rows": 30.182274370895136,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST14000NM0138",
+      "failed_drives": 6,
+      "detected_drives": 4,
+      "recall": 0.6666666666666666,
+      "false_alert_rows_per_1000_negative_rows": 18.89009399855387,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "TOSHIBA MG08ACA16TE",
+      "failed_drives": 6,
+      "detected_drives": 0,
+      "recall": 0.0,
+      "false_alert_rows_per_1000_negative_rows": 0.6155481876302794,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "WDC WUH721414ALE6L4",
+      "failed_drives": 4,
+      "detected_drives": 0,
+      "recall": 0.0,
+      "false_alert_rows_per_1000_negative_rows": 0.5011275369581558,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "HGST HMS5C4040BLE640",
+      "failed_drives": 3,
+      "detected_drives": 0,
+      "recall": 0.0,
+      "false_alert_rows_per_1000_negative_rows": 0.9691579727495582,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST10000NM0086",
+      "failed_drives": 3,
+      "detected_drives": 1,
+      "recall": 0.3333333333333333,
+      "false_alert_rows_per_1000_negative_rows": 40.566398775354,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "TOSHIBA MG08ACA16TEY",
+      "failed_drives": 3,
+      "detected_drives": 0,
+      "recall": 0.0,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "TOSHIBA MQ01ABF050",
+      "failed_drives": 3,
+      "detected_drives": 1,
+      "recall": 0.3333333333333333,
+      "false_alert_rows_per_1000_negative_rows": 4.927211646136618,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "TOSHIBA MQ01ABF050M",
+      "failed_drives": 3,
+      "detected_drives": 0,
+      "recall": 0.0,
+      "false_alert_rows_per_1000_negative_rows": 5.046257359125315,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "WDC WUH721816ALE6L4",
+      "failed_drives": 3,
+      "detected_drives": 1,
+      "recall": 0.3333333333333333,
+      "false_alert_rows_per_1000_negative_rows": 0.167627562034897,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "HGST HUH721212ALE600",
+      "failed_drives": 2,
+      "detected_drives": 1,
+      "recall": 0.5,
+      "false_alert_rows_per_1000_negative_rows": 5.712,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "WDC WUH722222ALE6L4",
+      "failed_drives": 2,
+      "detected_drives": 1,
+      "recall": 0.5,
+      "false_alert_rows_per_1000_negative_rows": 0.4815602552269353,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "HGST HMS5C4040ALE640",
+      "failed_drives": 1,
+      "detected_drives": 0,
+      "recall": 0.0,
+      "false_alert_rows_per_1000_negative_rows": 0.6272869837950863,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST12000NM000J",
+      "failed_drives": 1,
+      "detected_drives": 1,
+      "recall": 1.0,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST500LM012 HN",
+      "failed_drives": 1,
+      "detected_drives": 0,
+      "recall": 0.0,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "TOSHIBA MG07ACA14TEY",
+      "failed_drives": 1,
+      "detected_drives": 0,
+      "recall": 0.0,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "WDC WUH721816ALE6L0",
+      "failed_drives": 1,
+      "detected_drives": 0,
+      "recall": 0.0,
+      "false_alert_rows_per_1000_negative_rows": 3.1225177353529268,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "CT250MX500SSD1",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "DELLBOSS VD",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "HGST HDS5C4040ALE630",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "HGST HDS724040ALE640",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "HGST HMS5C4040BLE641",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "HGST HUH721010ALE600",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "HGST HUH728080ALE600",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 2.727272727272727,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "HGST HUH728080ALE604",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "HGST HUS726040ALE610",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "HGST HUS726040ALN610",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "HGST HUS728T8TALE6L4",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "Hitachi HDS5C4040ALE630",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "MTFDDAV240TCB",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "MTFDDAV480TCB",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "SSDSCKKB240GZR",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST10000NM001G",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST1000LM024 HN",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST12000NM003G",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST12000NM0117",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 125.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST14000NM000J",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST14000NM0018",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 15.151515151515152,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST16000NM000J",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST16000NM002J",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST16000NM005G",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST18000NM000J",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST4000DM004",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST4000DM005",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST500LM021",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST500LM030",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST6000DM001",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST6000DM004",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST6000DX000",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 2.2675736961451247,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST8000DM005",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "ST8000NM000A",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "Seagate BarraCuda 120 SSD ZA250CM10003",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "Seagate BarraCuda 120 SSD ZA500CM10003",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "Seagate BarraCuda SSD ZA2000CM10002",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "Seagate BarraCuda SSD ZA250CM10002",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "Seagate BarraCuda SSD ZA500CM10002",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "Seagate FireCuda 120 SSD ZA500GM10001",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "Seagate IronWolf ZA250NM10002",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "Seagate SSD",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "TOSHIBA HDWE160",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "TOSHIBA HDWF180",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "TOSHIBA MG10ACA20TE",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "WD Blue SA510 2.5 250GB",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 9.174311926605505,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "WDC WD5000BPKT",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "WDC WD5000LPCX",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "WDC WD5000LPVX",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "WDC WD60EFRX",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "WDC WDS250G2B0A",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    },
+    {
+      "model": "WUH721816ALE6L4",
+      "failed_drives": 0,
+      "detected_drives": 0,
+      "recall": null,
+      "false_alert_rows_per_1000_negative_rows": 0.0,
+      "status": "insufficient_support"
+    }
+  ]
+}

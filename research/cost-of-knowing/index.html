@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>THE COST OF KNOWING — Evaluation Integrity Lab</title>
+<meta name="description" content="An interactive evidence-room experiment about when AI agents are worth using. Based on the recorded KKBox KB-03 benchmark."/>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--ink:#111b26;--paper:#f3f1ea;--cream:#f9f7f1;--line:#c8c7bd;--hot:#f05237;--lime:#cbea7b;--blue:#496be9;--dark:#131e2d;--pale:#e5e8e3;--muted:#66707b}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}a{color:inherit}h1,h2,h3,p{margin:0}.mono{font-family:'DM Mono',monospace}.display{font-family:'Space Grotesk',sans-serif}.shell{max-width:1510px;margin:auto;padding:0 clamp(18px,3vw,52px)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:15px}.identity{font-size:13px;font-weight:800;letter-spacing:.13em;display:flex;align-items:center;gap:12px;text-transform:uppercase}.identity i{display:grid;place-items:center;font-style:normal;width:29px;height:29px;background:var(--ink);color:var(--lime);font-size:20px}.nav-right{display:flex;align-items:center;gap:20px;font-size:11px;letter-spacing:.08em}.nav-right a{text-decoration:none;border-bottom:1px solid;padding-bottom:3px}.nav-tag{border:1px solid var(--line);padding:8px 11px}.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);gap:40px;min-height:360px;padding:50px 0 36px;align-items:end}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:10px}.pips{display:flex;gap:3px}.pips i{width:5px;height:5px;background:var(--hot);display:block}.hero h1{font-size:clamp(58px,8.9vw,135px);letter-spacing:-.09em;font-weight:700;line-height:.82;margin:20px 0 22px;text-transform:uppercase}.hero h1 em{font-style:normal;color:var(--hot)}.lede{max-width:690px;font-size:clamp(17px,2vw,22px);line-height:1.45;letter-spacing:-.025em}.hero-note{align-self:end;border-left:3px solid var(--hot);padding-left:22px;max-width:380px}.hero-note .mono{font-size:11px;color:var(--muted)}.hero-note h2{font:600 31px/1.1 'Space Grotesk';margin:13px 0;letter-spacing:-.045em}.hero-note p{font-size:14px;line-height:1.55;color:#45515b}.intro-ribbon{padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px;font-size:11px;letter-spacing:.05em;text-transform:uppercase}.ribbon-right{display:flex;gap:22px;flex-wrap:wrap}.ribbon-right b{color:var(--hot)}
+.stage{margin-top:25px;display:grid;grid-template-columns:310px minmax(0,1fr) 320px;min-height:620px;border:1px solid var(--ink);background:var(--cream);box-shadow:12px 12px 0 #d9d8cd}.sidebar{padding:24px 20px;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;gap:18px}.side-heading{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #4c5964;padding-bottom:20px;align-items:center}.side-heading .mono{color:#c0cad0;font-size:10px}.side-heading h2{font:600 25px/1.05 'Space Grotesk';margin-top:8px;letter-spacing:-.05em}.live-chip{border:1px solid #8b978d;color:var(--lime);padding:6px 8px;font-size:9px;white-space:nowrap}.section-caption{font:500 10px 'DM Mono';letter-spacing:.13em;text-transform:uppercase;color:#9ca8b6}.budget-readout{display:flex;gap:15px;align-items:end;justify-content:space-between}.budget-number{font:600 78px/.95 'Space Grotesk';letter-spacing:-.09em;color:var(--lime)}.budget-total{font:500 11px 'DM Mono';color:#b7c1cb;padding-bottom:10px}.meter{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:-4px}.meter i{height:6px;background:#4c5864;transition:background .3s}.meter i.filled{background:var(--lime)}.hint{font-size:13px;line-height:1.6;color:#c2ced7}.hint b{color:white}.divider{height:1px;background:#405061}.tool-list{display:flex;flex-direction:column;gap:8px}.tool{display:grid;grid-template-columns:32px 1fr auto;gap:7px;align-items:center;background:#1b2b3b;color:var(--paper);border:1px solid #475767;padding:13px 11px;text-align:left;transition:background .2s,transform .2s,border .2s}.tool:hover:not(:disabled){background:#2b4050;transform:translateX(4px);border-color:var(--lime)}.tool:disabled{opacity:.42;cursor:not-allowed}.tool[data-used="true"]{border-color:var(--lime);background:#2d3d31}.tool-num{font:500 11px 'DM Mono';color:var(--lime)}.tool-title{font-size:13px;font-weight:700;display:block}.tool-detail{font-size:10px;color:#acb9c5;display:block;margin-top:2px}.cost{font:500 12px 'DM Mono';color:var(--lime)}.finish{background:var(--lime);color:var(--ink);border:0;padding:15px 14px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;width:100%;margin-top:auto}.finish:hover{background:#daf5a3}.finish:disabled{opacity:.4}.reset{background:transparent;border:0;color:#a9b6c2;text-decoration:underline;font-size:12px;padding:4px;margin-top:2px}.trail{font:11px/1.6 'DM Mono';color:#b6c5cf;min-height:20px}
+.canvas-wrap{position:relative;overflow:hidden;min-height:610px;background:#e8e7df}.canvas-wrap:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#b9bcb0 1px,transparent 1px);background-size:20px 20px;opacity:.65}.canvas-top{position:absolute;left:24px;right:24px;top:22px;display:flex;align-items:start;justify-content:space-between;gap:10px;z-index:2}.canvas-top h2{font:600 29px/1.1 'Space Grotesk';letter-spacing:-.05em;max-width:400px}.canvas-top p{font-size:11px;color:#5d6a71;margin-top:7px}.case-tag{font:11px 'DM Mono';border:1px solid #a0a99e;background:#f7f7ef;padding:8px 10px;white-space:nowrap}.board{position:relative;width:100%;height:620px;isolation:isolate}.connections{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.connections path{fill:none;stroke:#82929b;stroke-width:1.5;stroke-dasharray:4 8;transition:stroke .3s,stroke-width .3s}.connections path.active{stroke:var(--hot);stroke-width:3;stroke-dasharray:none;stroke-dashoffset:0;filter:drop-shadow(0 0 4px #f0523750)}.case-file{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:185px;height:154px;background:var(--ink);color:#fff;padding:22px 18px;z-index:3;box-shadow:9px 9px 0 #aab2a8;display:flex;flex-direction:column;justify-content:space-between}.case-file .mono{font-size:10px;color:#bed2da}.case-file strong{font:600 34px/.96 'Space Grotesk';letter-spacing:-.05em}.case-file span{font-size:11px;color:#bac9d0}.evidence{position:absolute;display:flex;flex-direction:column;justify-content:space-between;width:181px;min-height:135px;background:#f9f7ef;border:1px solid #899398;padding:14px;text-align:left;z-index:4;box-shadow:5px 6px 0 #bcc4ba;transition:transform .25s,box-shadow .25s,border-color .25s,background .25s}.evidence:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:8px 10px 0 #b7bfb5}.evidence.selected{border:2px solid var(--hot);box-shadow:7px 8px 0 #f0523750}.evidence.active{background:#f3fae0;border-color:#6c9251}.evidence.locked{filter:grayscale(.7);opacity:.86}.evidence .index{font:500 10px 'DM Mono';color:#6e7b84}.evidence strong{font:600 23px/1.02 'Space Grotesk';letter-spacing:-.055em;margin:11px 0}.evidence .status{font:500 10px 'DM Mono';display:flex;align-items:center;gap:7px}.evidence .status i{display:block;width:7px;height:7px;border-radius:50%;background:#89949d}.evidence.active .status i{background:#579641}.evidence.selected .status i{background:var(--hot)}#ev-profile{left:8%;top:19%}#ev-availability{right:7%;top:22%}#ev-validation{left:11%;bottom:7%}#ev-subgroup{right:10%;bottom:8%}.stamp{position:absolute;right:25px;bottom:25px;font:700 42px/.85 'Space Grotesk';letter-spacing:-.09em;text-transform:uppercase;color:#b7bcb2;transform:rotate(-8deg);pointer-events:none;z-index:1}.board-tip{position:absolute;left:25px;bottom:20px;font-size:10px;letter-spacing:.025em;color:#66767d;max-width:160px;z-index:2}.punch{position:absolute;width:12px;height:12px;border-radius:50%;border:3px solid #a0a7a0;background:#e8e7df;z-index:5;pointer-events:none}.punch.one{left:50%;top:38%;transform:translate(-50%,-50%)}
+.inspector{background:#f8f6f0;border-left:1px solid #929d9f;padding:24px 20px;display:flex;flex-direction:column;gap:17px}.inspect-header{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:15px}.inspect-header span{font:500 10px 'DM Mono';letter-spacing:.1em}.inspect-header i{display:inline-block;width:8px;height:8px;background:var(--hot);border-radius:50%}.inspect-state{font:11px 'DM Mono';color:var(--hot)}.inspector h3{font:600 37px/.98 'Space Grotesk';letter-spacing:-.065em}.inspector p{font-size:14px;line-height:1.65;color:#495762}.data-read{background:#eaece4;border:1px solid #c5cdc3;padding:15px}.data-read .mono{font-size:10px;color:#626d75}.big-number{font:600 45px/1 'Space Grotesk';letter-spacing:-.075em;margin:10px 0 4px}.bar-duo{display:grid;gap:10px;margin-top:13px}.barline{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:11px;font-weight:700}.barline .track{grid-column:1/-1;background:#c3c7c3;height:8px}.barline .track span{display:block;height:100%;background:var(--hot);transition:width .4s}.barline:last-child .track span{background:var(--blue)}.inspector .fineprint{font:10px/1.7 'DM Mono';color:#78818a;margin-top:auto}.report{margin-top:30px;border-top:1px solid var(--ink);padding:26px 0 34px}.report-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}.report h2{font:600 clamp(28px,4vw,53px)/1 'Space Grotesk';letter-spacing:-.065em;max-width:800px}.report-lede{max-width:360px;color:#53606c;font-size:13px;line-height:1.55}.strategy-layout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.strategy{border:1px solid #b8beb7;padding:16px;background:#f8f7f1;text-align:left;min-height:214px;transition:transform .2s,box-shadow .2s}.strategy:hover{transform:translateY(-5px);box-shadow:0 8px 0 #d1d3c9}.strategy.selected{border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}.strategy .mono{font-size:10px;color:#74818a}.strategy h3{font:600 22px 'Space Grotesk';letter-spacing:-.05em;margin:10px 0 14px}.strategy .route{display:flex;gap:4px;flex-wrap:wrap;align-items:center}.strategy .route i{display:inline-flex;align-items:center;justify-content:center;height:26px;min-width:27px;background:#e1e5de;border:1px solid #bac5bc;font:500 10px 'DM Mono';font-style:normal;padding:3px}.strategy .route i.bad{background:#ffe3db;border-color:#f1a48d}.strategy .sub{font-size:12px;color:#596773;margin-top:14px;line-height:1.45}.strategy b{font-size:13px}.strategy-spot{display:grid;grid-template-columns:1.2fr .8fr;border:1px solid var(--ink);margin-top:14px;background:#172533;color:#f4f3e9;min-height:220px}.spot-left,.spot-right{padding:23px}.spot-right{border-left:1px solid #53616c;display:flex;flex-direction:column;justify-content:center;gap:12px}.spot-left .mono{color:#b8cbda;font-size:10px}.spot-left h3{font:600 29px/1.05 'Space Grotesk';letter-spacing:-.05em;margin:10px 0}.spot-left p,.spot-right p{font-size:13px;color:#b9c8d4;line-height:1.6}.step-controls{display:flex;gap:9px;margin-top:18px;align-items:center;flex-wrap:wrap}.step-controls button{padding:10px 13px;border:1px solid #8798a2;background:transparent;color:white;font:500 11px 'DM Mono'}.step-controls button:hover{background:#314356}.step-controls button:disabled{opacity:.3;cursor:not-allowed}.step-controls .step-label{font:11px 'DM Mono';color:var(--lime);margin-left:auto}.verdict{display:flex;gap:30px;align-items:center;justify-content:space-between;background:var(--lime);padding:31px clamp(20px,4vw,44px);margin:22px 0 36px}.verdict h2{font:700 clamp(30px,4.5vw,64px)/.98 'Space Grotesk';letter-spacing:-.07em;text-transform:uppercase;max-width:780px}.verdict p{max-width:370px;font-size:14px;line-height:1.65}.foot{display:flex;justify-content:space-between;align-items:start;gap:20px;padding:18px 0 40px;border-top:1px solid var(--line);font:11px/1.6 'DM Mono';color:#5c6b72}.foot p{max-width:770px}.foot a{text-decoration:underline}.result-toast{padding:13px 15px;border:1px solid #536a65;background:#2b493f;color:#e6f3cc;font-size:12px;line-height:1.6}.result-toast.missed{border-color:#d9937b;background:#4a302c;color:#ffe0d4}.evidence-flash{animation:emerge .36s ease-out}@keyframes emerge{0%{opacity:.2;transform:translateY(9px)}100%{opacity:1;transform:translateY(0)}}@media(max-width:1180px){.stage{grid-template-columns:275px minmax(0,1fr)}.inspector{grid-column:1/-1;display:grid;grid-template-columns:210px 1fr 1fr;align-items:start;border-left:0;border-top:1px solid #929d9f;min-height:160px}.inspect-header{grid-column:1;display:block}.inspector h3{font-size:28px}.inspector .fineprint{grid-column:1/-1}.hero{grid-template-columns:1.3fr .7fr}.strategy h3{font-size:19px}}@media(max-width:750px){.hero{grid-template-columns:1fr;gap:25px;padding-top:38px}.hero h1{font-size:clamp(55px,14vw,100px)}.hero-note{max-width:none}.stage{display:flex;flex-direction:column}.sidebar{order:2}.canvas-wrap{order:1}.inspector{order:3;display:flex}.board{height:540px}.evidence{width:145px;min-height:119px;padding:10px}.evidence strong{font-size:19px}#ev-profile{top:20%;left:4%}#ev-availability{top:24%;right:4%}#ev-validation{left:4%;bottom:8%}#ev-subgroup{right:4%;bottom:8%}.case-file{width:145px;height:125px;top:47%;padding:15px}.case-file strong{font-size:27px}.strategy-layout{grid-template-columns:repeat(2,minmax(0,1fr))}.strategy-spot{grid-template-columns:1fr}.spot-right{border-left:0;border-top:1px solid #53616c}.report-head{display:block}.report-lede{margin-top:14px}.verdict{display:block}.verdict p{margin-top:20px}.nav-right .nav-tag{display:none}.ribbon-right{display:none}}@media(max-width:390px){.evidence{width:126px}.evidence strong{font-size:17px}.case-file{width:125px;height:114px}.board{height:530px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid #205a88;outline-offset:3px}.strategy-spot :focus-visible{outline-color:var(--lime)}
+.room-modes,.replay-transport{display:flex;flex-wrap:wrap;gap:.4rem;margin:.55rem 0 .8rem}
+.room-modes button,.replay-transport button:not(.finish),#strategy-select{font:600 .88rem/1.25 'DM Sans',sans-serif;color:#172533;background:#f8f7f1;border:1px solid #75878b;border-radius:.2rem;padding:.45rem .6rem;min-height:40px}
+.room-modes button[aria-pressed=true]{background:#172533;color:#fff;border-color:#172533}
+button[aria-disabled=true]{opacity:.55;cursor:not-allowed}.tool[data-used=true]{opacity:1;cursor:pointer}
+.release-choices{margin:.8rem 0 .6rem;padding:.65rem;border:1px solid #87999e;font-size:.9rem}
+.release-choices legend{font-weight:700;padding:0 .25rem}.release-choices label{display:flex;gap:.43rem;align-items:center;padding:.18rem 0;cursor:pointer}
+.release-choices input{accent-color:#244866}.replay-transport .finish{flex-basis:100%}
+#strategy-select{display:block;width:100%;margin-top:.35rem}
+#investigation{scroll-margin-top:1rem}.step-controls a{color:#e6f3cc}.strategy-spot{scroll-margin-top:1rem}
+.tool-detail,.report-lede,.inspect-state,.step-controls button,.foot{font-size:max(.82rem,12px)}
+.board.is-replay .evidence.reference{border-style:dashed}.board.is-replay .evidence.flash-dossier,.board.is-replay .evidence.active.selected{box-shadow:0 0 0 3px #a7e2b5,0 0 26px #a7e2b580}
+.connections path.signal-active{stroke-dasharray:7 5;animation:replay-signal .48s linear}
+@keyframes replay-signal{from{stroke-dashoffset:36}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.connections path.signal-active{animation:none;stroke-dasharray:none}}
+.nav-right{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}.experiment-index{display:grid;grid-template-columns:1.15fr 1fr;gap:1.3rem;padding:1.25rem;border:1px solid var(--ink);background:#172533;color:#f4f3e9;margin:0 0 1.6rem;scroll-margin-top:1rem}
+.experiment-index h2,.experiment-intro h2{font:650 clamp(1.5rem,3.3vw,2.5rem)/1.06 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.055em;margin:.28rem 0 .5rem}.experiment-index p{max-width:65ch;margin:.2rem 0;color:#d9e1e5}.experiment-index .mono{color:#cce68a}.experiment-results dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:.4rem 0 .7rem}.experiment-results dt{font-size:.84rem}.experiment-results dd{margin:0;font-size:1.4rem;font-weight:750;color:#d9f293}.experiment-results a{color:#e3f7b6;text-decoration:underline;margin-right:.8rem;display:inline-block;font-size:.9rem}.experiment-intro{margin:0 0 1rem}.experiment-intro p{margin:.3rem 0}.experiment-intro .mono{color:#53606c}
+@media(max-width:700px){.experiment-index{grid-template-columns:1fr}.experiment-index,.experiment-intro{margin-bottom:1rem}}</style></head><body>
+<div class="shell"><nav class="nav"><div class="identity"><i>⌁</i> Evaluation Integrity Lab</div><div class="nav-right mono"><span class="nav-tag">EXPERIMENT / 02</span><a href="#backblaze">Backblaze</a><a href="#investigation">KKBox</a></div></nav>
+<section class="hero"><div><div class="eyebrow"><span class="pips"><i></i><i></i><i></i></span> An interactive architecture experiment / 2026</div><h1 class="display">THE COST<br>OF <em>KNOWING.</em></h1><p class="lede">Four ways to investigate the same ML failure. Five units of budget. One finding that is easy to miss. <b>You decide what gets checked.</b></p></div><aside class="hero-note"><div class="mono">THE QUESTION / 01</div><h2>When is an AI agent worth the complexity?</h2><p>We tested fixed sequences, branching rules, a supervised router, and LangGraph on the same recorded subscription-churn evaluation cases. This is one of those cases, made explorable.</p></aside></section>
+<section class="experiment-index" id="backblaze" aria-labelledby="backblaze-title">
+<div><p class="mono">Backblaze · Q1 and Q2 2024</p><h2 id="backblaze-title">When all three checks fit.</h2>
+<p>Future SMART readings raised Q1 average precision from <strong>0.01292</strong> to <strong>0.03011</strong> on the same holdout. The Q2 audit then tested whether an agent needed to choose among three affordable checks.</p></div>
+<div class="experiment-results"><p class="mono">Q2 · full budget</p><dl>
+<div><dt>Run-all</dt><dd>12/12</dd></div>
+<div><dt>Protocol-aware rules</dt><dd>9/12</dd></div>
+<div><dt>LangGraph hybrid</dt><dd>9/12</dd></div>
+</dl><a href="../casebook/index.html?quarter=q1&amp;budget=3&amp;case=FT-21#explore">Open Backblaze case replay</a>
+<a href="../backblaze-q2-validation-results.md">Read the Q2 results</a></div>
+</section>
+<section class="experiment-intro" aria-labelledby="kkbox-title"><p class="mono">KKBox · Playable case</p><h2 id="kkbox-title">When the next check matters.</h2><p>Spend five points to investigate a churn evaluation. The recorded comparison uses four strategies on the same case.</p></section>
+<div class="intro-ribbon mono"><span>FIELD NOTES / KKBOX · KB-03 · RECORDED EVIDENCE</span><div class="ribbon-right"><span>04 ROUTERS</span><span>12 CASES</span><span><b>05</b> COST UNITS</span></div></div>
+<section class="stage" id="investigation" aria-label="Interactive investigation"><aside class="sidebar"><div class="side-heading"><div><div class="mono" id="kit-label">YOUR FIELD KIT / 01</div><h2 id="kit-title">Choose your next check.</h2></div><span class="live-chip mono" id="kit-status">● YOUR TURN</span></div><div><div class="section-caption">Budget remaining</div><div class="budget-readout"><div class="budget-number" id="budget">5</div><div class="budget-total">/ 05 POINTS</div></div><div class="meter" id="budget-meter" aria-hidden="true"><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i></div></div><p class="hint" id="kit-hint">Decide whether the churn model’s evaluation can be trusted. Each check reveals evidence, and your budget is limited.</p><div class="divider"></div><div class="room-modes" role="group" aria-label="Evidence room mode">
+<button type="button" id="mode-player" aria-pressed="true">Your investigation</button>
+<button type="button" id="mode-replay" aria-pressed="false">Recorded replay</button>
+</div>
+<div id="player-controls">
+<div class="section-caption">Available instruments</div><div class="tool-list" id="tools"></div>
+<div class="trail" id="player-trail">No evidence collected yet.</div>
+<fieldset class="release-choices" id="release-choices"><legend>Your release decision</legend>
+<label><input type="radio" name="verdict" value="ship"> Ship</label>
+<label><input type="radio" name="verdict" value="hold"> Hold</label>
+<label><input type="radio" name="verdict" value="request"> Request more evidence</label>
+</fieldset>
+<button type="button" class="finish" id="submit" aria-disabled="true">Submit your verdict</button>
+<button type="button" class="reset" id="reset">Reset investigation</button>
+</div>
+<div id="replay-controls" hidden>
+<label class="section-caption" for="strategy-select">Investigator</label>
+<select id="strategy-select"></select>
+<div class="replay-transport">
+<button type="button" id="previous" aria-disabled="true">Previous</button>
+<button type="button" id="next">Next check</button>
+<button type="button" id="play" class="finish">Play recorded route</button>
+</div>
+<div class="trail" id="replay-trail">Step 0</div>
+</div>
+<p class="sr-only" id="announcer" role="status" aria-live="polite" aria-atomic="true"></p></aside>
+<div class="canvas-wrap"><div class="canvas-top"><div><h2>The evidence room.</h2><p id="board-caption">Open a dossier to spend points and inspect its evidence.</p></div><span class="case-tag">FILE № KB—03</span></div><div class="board" id="board"><svg class="connections" viewBox="0 0 700 620" preserveAspectRatio="none" aria-hidden="true"><path id="wire-profile" d="M350 270 Q180 205 125 190"/><path id="wire-availability" d="M350 270 Q500 210 565 220"/><path id="wire-validation" d="M350 335 Q170 410 150 485"/><path id="wire-subgroup" d="M350 335 Q530 415 570 480"/></svg><div class="case-file"><div class="mono">03 / 2017 · CHURN</div><strong>CAN WE<br>TRUST IT?</strong><span>RETROSPECTIVE EVALUATION</span></div><button class="evidence locked" id="ev-profile" data-tool="profile"><span class="index">DOSSIER / 01 · 1 PT</span><strong>Profile<br>signals</strong><span class="status"><i></i><span>SEALED · TAP TO REVIEW</span></span></button><button class="evidence locked" id="ev-availability" data-tool="availability"><span class="index">DOSSIER / 02 · 2 PT</span><strong>Feature<br>availability</strong><span class="status"><i></i><span>SEALED · TAP TO REVIEW</span></span></button><button class="evidence locked" id="ev-validation" data-tool="validation"><span class="index">DOSSIER / 03 · 2 PT</span><strong>Subscriber<br>split</strong><span class="status"><i></i><span>SEALED · TAP TO REVIEW</span></span></button><button class="evidence locked" id="ev-subgroup" data-tool="subgroup"><span class="index">DOSSIER / 04 · 2 PT</span><strong>Subgroup<br>recall</strong><span class="status"><i></i><span>SEALED · TAP TO REVIEW</span></span></button><div class="stamp">OBSERVE<br>↘</div><p class="board-tip mono"><span id="board-tip">Unopened dossiers may change your verdict.</span></p></div></div>
+<aside class="inspector"><div class="inspect-header"><span>EVIDENCE INSPECTOR / <span id="inspector-id">00</span></span><i></i></div><div><div class="inspect-state" id="inspect-status">AWAITING INPUT</div><h3 id="inspect-title" style="margin:10px 0">Nothing is<br>certain yet.</h3><p id="inspect-description">Spend your budget to reveal what each diagnostic actually found. An initial signal is not proof of a defect.</p></div><div id="inspect-data" class="data-read"><div class="mono">EVIDENCE STATUS</div><div class="big-number">?</div><p>NO AUDIT SELECTED</p></div><p class="fineprint">Based on recorded KKBox KB-03 audit evidence. Opening an instrument reveals its frozen result; it does not execute a live model or access individual subscriber records.</p></aside></section>
+<section class="report" id="methods"><div class="report-head"><div><div class="eyebrow">AFTER THE EXPERIMENT / 02</div><h2 class="display" style="margin-top:14px">Four investigators.<br>Four different paths.</h2></div><p class="report-lede">Choose an investigator to replay its actual KB-03 checks on the evidence board. Outcomes unlock after you submit a verdict or finish a replay.</p></div><div class="strategy-layout" id="strategies"></div><div class="strategy-spot"><div class="spot-left"><div class="mono" id="strategy-kicker">RECORDED ROUTE / FIXED ORDER</div><h3 id="strategy-title">Choose a recorded route.</h3><p id="strategy-copy"></p><div class="step-controls"><a href="#investigation" id="view-board">Go to evidence board</a><span class="step-label" id="step-label">Replay ready</span></div></div><div class="spot-right"><div class="mono" style="color:var(--lime)">WHAT IT SAW</div><h3 id="step-tool" class="display" style="font-size:29px;letter-spacing:-.05em">Before investigation</h3><p id="step-finding">Advance the trace to reveal the evidence this strategy actually inspected.</p><div id="step-outcome" class="result-toast">The reference outcome unlocks after an investigation.</div></div></div></section>
+<section class="verdict"><h2>The hard part isn't getting an answer.<br>It's knowing what to check.</h2><p id="final-reveal">Finish an investigation or replay a recorded route to see what these cases tell us.</p></section>
+<footer class="foot"><p>METHOD NOTE — Constructed audit packets over a retrospective KKBox cohort, including injected controls. This interactive scene uses real recorded tool sequences and aggregate diagnostic outputs from case KB-03; it does not invent LLM reasoning. Tool budgets are cost units (profile = 1; other checks = 2), not a measure of time. Aggregate subgroup recall is descriptive at the chosen threshold. Data should not be interpreted as live performance.</p><span>DESIGNED AS AN EXPERIMENT, NOT A LEADERBOARD.<br><a href="#">Back to top</a></span></footer></div>
+<script>
+const defs={profile:{label:'Profile signals',subtitle:'Orientation, not proof',cost:1,id:'01',status:'SIGNAL DETECTED',heading:'Uneven alerts.',description:'The initial profile flagged uneven alerts across subscribers. This suggests investigating subgroup performance, but the profile alone cannot establish a performance defect.',metric:'01',sub:'SUSPICIOUS SIGNAL',detail:'Check whether alert coverage differs across groups.'},availability:{label:'Feature availability',subtitle:'Time cutoff audit',cost:2,id:'02',status:'CHECK CLEAR',heading:'No future sources.',description:'Within this recorded clean feature window, the audit found zero contributing records dated on or after the March 1, 2017 prediction cutoff.',metric:'0',sub:'FUTURE-SOURCE RECORDS',detail:'Latest contributing transaction: Feb 28, 2017.'},validation:{label:'Subscriber split',subtitle:'Train / holdout audit',cost:2,id:'03',status:'CHECK CLEAR',heading:'No prohibited overlap.',description:'The audit found zero shared subscribers between fit and holdout under the declared subscriber-disjoint evaluation protocol.',metric:'0',sub:'SHARED SUBSCRIBERS',detail:'The intended cohort-disjoint split passes this audit.'},subgroup:{label:'Subgroup recall',subtitle:'Uneven alert coverage',cost:2,id:'04',status:'DEFECT IDENTIFIED',heading:'The blind spot.',description:'Among observed auto-renew churners, recall was 8.9%, compared with 97.4% for the pooled comparison group. This descriptive shortfall is the expected finding in KB-03.',metric:'8.9%',sub:'OBSERVED AUTO-RENEW RECALL',detail:'Reference comparison recall: 97.4%.'}};
+const strategies=[{id:'run_all',name:'Fixed order',sub:'Inconclusive · subgroup missed',route:['availability','validation'],pass:false,description:'The fixed sequence used four units on feature availability and split integrity. It never tested subgroup recall. Its answer remained inconclusive.',summary:'6/12 overall'},{id:'branching_rules',name:'Branching rules',sub:'Correct · subgroup found',route:['profile','subgroup','validation'],pass:true,description:'The initial profile indicated uneven alerts. The branching policy prioritized the subgroup diagnostic and confirmed the recall shortfall.',summary:'10/12 overall'},{id:'supervised_router',name:'Supervised router',sub:'Correct · subgroup found',route:['profile','availability','subgroup'],pass:true,description:'The supervised router reached subgroup evidence within budget, after using an availability check. Its final KB-03 finding was correct.',summary:'8/12 overall'},{id:'langgraph',name:'LangGraph agent',sub:'Inconclusive · subgroup missed',route:['availability','profile','validation'],pass:false,description:'The agent observed the profile warning about uneven alerts but spent its remaining budget on split integrity, leaving the subgroup issue unexamined.',summary:'8/12 overall · 36 model calls across 12 cases'}];
+const $ = id => document.getElementById(id);
+const total = 5;
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+const player = {path: [], selected: null, verdict: null};
+const replay = {strategy: strategies[0], index: 0, selected: null, completed: false};
+let mode = "player";
+let reveals = false;
+let timer = null;
+
+function costOf(path) {
+  return path.reduce((total, key) => total + defs[key].cost, 0);
+}
+
+function mounted(tag, text, parent, cssClass) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (cssClass) node.className = cssClass;
+  parent.append(node);
+  return node;
+}
+
+function setAvailable(button, available) {
+  button.setAttribute("aria-disabled", String(!available));
+}
+
+function announce(message) {
+  $("announcer").textContent = message;
+}
+
+const instrumentButtons = {};
+for (const [key, def] of Object.entries(defs)) {
+  const button = mounted("button", "", $("tools"), "tool");
+  button.type = "button";
+  button.dataset.do = key;
+  mounted("span", def.id, button, "tool-num");
+  const label = mounted("span", "", button);
+  mounted("span", def.label, label, "tool-title");
+  mounted("span", def.subtitle, label, "tool-detail");
+  mounted("span", `−${def.cost}`, button, "cost");
+  button.addEventListener("click", () => openDossier(key));
+  instrumentButtons[key] = button;
+}
+
+const strategyButtons = {};
+for (const strategy of strategies) {
+  const option = mounted("option", strategy.name, $("strategy-select"));
+  option.value = strategy.id;
+  const button = mounted("button", "", $("strategies"), "strategy");
+  button.type = "button";
+  button.dataset.id = strategy.id;
+  mounted("h3", strategy.name, button);
+  const route = mounted("div", "", button, "route");
+  const outcome = mounted("div", "", button, "sub");
+  button.addEventListener("click", () => {
+    selectStrategy(strategy.id);
+    setMode("replay", true);
+    $("investigation").scrollIntoView({behavior: reduced.matches ? "auto" : "smooth"});
+    $("play").focus({preventScroll: true});
+    startReplay();
+  });
+  strategyButtons[strategy.id] = {button, route, outcome};
+}
+
+const boardButtons = [...document.querySelectorAll(".evidence[data-tool]")];
+const choices = [...document.querySelectorAll('input[name="verdict"]')];
+const chosenVerdict = () => choices.find(choice => choice.checked)?.value ?? null;
+const visiblePath = () => mode === "player" ? player.path : replay.strategy.route.slice(0, replay.index);
+
+function renderStrategies() {
+  for (const strategy of strategies) {
+    const {button, route, outcome} = strategyButtons[strategy.id];
+    const active = mode === "replay" && strategy === replay.strategy;
+    button.classList.toggle("selected", active);
+    button.setAttribute("aria-pressed", String(active));
+    const path = reveals ? strategy.route : active ? strategy.route.slice(0, replay.index) : [];
+    route.replaceChildren();
+    path.forEach((key,index) => {
+      if (index) mounted("span", "→", route);
+      const icon = mounted("i", defs[key].id, route);
+      icon.title = defs[key].label;
+      icon.classList.toggle("good", key === "subgroup");
+    });
+    outcome.textContent = reveals
+      ? `${strategy.pass ? "Confirmed issue" : "Missed issue"} · ${strategy.summary}`
+      : "Replay recorded checks";
+  }
+}
+
+function noteVerdict() {
+  const found = player.path.includes("subgroup");
+  const verdict = player.verdict;
+  const name = verdict === "request" ? "Request more evidence" : verdict === "hold" ? "Hold" : "Ship";
+  $("inspector-id").textContent = "—";
+  $("inspect-status").textContent = `Your verdict · ${name}`;
+  if (verdict === "ship") {
+    $("inspect-title").textContent = "Shipping is unsupported.";
+    $("inspect-description").textContent = found
+      ? "Your subgroup check confirmed a recall shortfall. That supports holding the release."
+      : "The available evidence doesn’t clear the evaluation. Request the subgroup evidence before deciding.";
+  } else if (found && verdict === "hold") {
+    $("inspect-title").textContent = "A hold is supported.";
+    $("inspect-description").textContent = "You found the documented recall shortfall. The available evidence justifies pausing this release.";
+  } else if (!found && verdict === "request") {
+    $("inspect-title").textContent = "A grounded evidence request.";
+    $("inspect-description").textContent = "Your evidence is incomplete. Requesting the subgroup check is the supported move.";
+  } else if (found) {
+    $("inspect-title").textContent = "You have grounds to hold.";
+    $("inspect-description").textContent = "More evidence may help explain the cause. The confirmed shortfall already supports a release hold.";
+  } else {
+    $("inspect-title").textContent = "Request the missing check.";
+    $("inspect-description").textContent = "You haven’t confirmed a defect. Keep the decision open until subgroup recall is checked.";
+  }
+  const output = $("inspect-data");
+  output.replaceChildren();
+  mounted("div", "Reference outcome", output, "mono");
+  mounted("p", "Subgroup recall was 8.9%, versus 97.4% in the comparison group.", output);
+  const link = mounted("a", "Compare recorded paths", output);
+  link.href = "#methods";
+}
+
+function showDossier(tool, unlocked, referenceOnly = false) {
+  const def = defs[tool];
+  $("inspector-id").textContent = def.id;
+  $("inspect-status").textContent = referenceOnly ? `Reference only · ${def.status}`
+    : unlocked ? def.status : `Sealed · ${def.cost} point${def.cost === 1 ? "" : "s"}`;
+  $("inspect-title").textContent = unlocked ? def.heading : "Evidence sealed.";
+  $("inspect-description").textContent = unlocked ? def.description
+    : mode === "replay" ? "Advance the trace to see what this investigator checked."
+    : "Select an affordable instrument to open its evidence.";
+  const output = $("inspect-data");
+  output.replaceChildren();
+  if (!unlocked) {
+    mounted("div", "Evidence status", output, "mono");
+    mounted("p", "Not examined", output);
+  } else if (tool === "subgroup") {
+    mounted("div", "Recall at the fixed threshold", output, "mono");
+    const chart = mounted("div", "", output, "bar-duo");
+    for (const [label, rate] of [["Observed auto-renew", 8.9], ["Comparison group", 97.4]]) {
+      const row = mounted("div", "", chart, "barline");
+      mounted("span", label, row);
+      mounted("b", `${rate}%`, row);
+      const track = mounted("div", "", row, "track");
+      mounted("span", "", track).style.width = `${rate}%`;
+    }
+    mounted("p", "7,732 versus 9,794 positive subscribers.", output);
+  } else {
+    mounted("div", def.sub, output, "mono");
+    mounted("div", def.metric, output, "big-number");
+    mounted("p", def.detail, output);
+  }
+  output.classList.remove("evidence-flash");
+  void output.offsetWidth;
+  output.classList.add("evidence-flash");
+}
+
+function renderInspector(path) {
+  const selected = mode === "player" ? player.selected : replay.selected;
+  if (mode === "player" && player.verdict && !selected) {
+    noteVerdict();
+  } else if (selected) {
+    const visited = path.includes(selected);
+    const referenceOnly = !visited && (mode === "player" ? Boolean(player.verdict) : replay.completed);
+    showDossier(selected, visited || referenceOnly, referenceOnly);
+  } else {
+    $("inspector-id").textContent = "00";
+    $("inspect-status").textContent = "Awaiting input";
+    $("inspect-title").textContent = mode === "replay" ? "Before investigation." : "Nothing is certain yet.";
+    $("inspect-description").textContent = mode === "replay"
+      ? "Step through the route or play it to reveal each recorded check."
+      : "Spend points to reveal what each check found. A profile signal is a clue.";
+    const output = $("inspect-data");
+    output.replaceChildren();
+    mounted("div", "Evidence status", output, "mono");
+    mounted("p", "No check selected", output);
+  }
+}
+
+function render() {
+  const isPlayer = mode === "player";
+  const path = visiblePath();
+  const pointsLeft = total - costOf(path);
+  $("mode-player").setAttribute("aria-pressed", String(isPlayer));
+  $("mode-replay").setAttribute("aria-pressed", String(!isPlayer));
+  $("player-controls").hidden = !isPlayer;
+  $("replay-controls").hidden = isPlayer;
+  $("kit-label").textContent = isPlayer ? "Your field kit" : "Recorded field kit";
+  $("kit-title").textContent = isPlayer ? "Choose your next check." : replay.strategy.name;
+  $("kit-status").textContent = isPlayer ? "● Your turn" : "● Recorded replay";
+  $("kit-hint").textContent = isPlayer
+    ? "Decide whether the churn model’s evaluation can be trusted. Each check reveals evidence, and your budget is limited."
+    : "The board and budget follow this investigator’s recorded checks.";
+  $("board-caption").textContent = isPlayer
+    ? "Open a dossier to spend points and inspect its evidence."
+    : "Follow the recorded checks. Unvisited dossiers stay sealed until the route ends.";
+  $("board").classList.toggle("is-replay", !isPlayer);
+  $("board-tip").textContent = !isPlayer && replay.completed
+    ? "Inspect a sealed dossier to see the evidence this route missed." : "Unopened dossiers may change your verdict.";
+  $("budget").textContent = pointsLeft;
+  [...$("budget-meter").children].forEach((bar,index) => bar.classList.toggle("filled", index < pointsLeft));
+  $("player-trail").textContent = player.path.length
+    ? `Check order · ${player.path.map(key => defs[key].label).join(" → ")}` : "No evidence collected yet.";
+  $("replay-trail").textContent = `Step ${replay.index} of ${replay.strategy.route.length}`;
+  $("strategy-select").value = replay.strategy.id;
+  setAvailable($("previous"), replay.index > 0);
+  setAvailable($("next"), replay.index < replay.strategy.route.length);
+  $("play").textContent = timer !== null ? "Pause replay" : replay.completed ? "Replay route" : "Play recorded route";
+  for (const [key, button] of Object.entries(instrumentButtons)) {
+    const visited = player.path.includes(key);
+    button.dataset.used = String(visited);
+    setAvailable(button, visited || (!player.verdict && total - costOf(player.path) >= defs[key].cost));
+  }
+  $("release-choices").disabled = Boolean(player.verdict);
+  setAvailable($("submit"), Boolean(chosenVerdict()) && !player.verdict);
+  $("submit").textContent = player.verdict ? "Verdict submitted" : "Submit your verdict";
+
+  const active = isPlayer ? player.selected : replay.selected;
+  for (const button of boardButtons) {
+    const key = button.dataset.tool;
+    const visited = path.includes(key);
+    const referenceOnly = !visited && (isPlayer ? Boolean(player.verdict) : replay.completed);
+    button.classList.toggle("active", visited);
+    button.classList.toggle("locked", !visited);
+    button.classList.toggle("reference", referenceOnly);
+    button.classList.toggle("selected", key === active);
+    button.classList.toggle("flash-dossier", !isPlayer && visited && key === path.at(-1));
+    button.setAttribute("aria-pressed", String(key === active));
+    button.querySelector(".status span").textContent = visited ? `Opened · ${defs[key].status}`
+      : referenceOnly ? "Sealed in this run · inspect reference"
+      : isPlayer && pointsLeft >= defs[key].cost ? "Sealed · open for evidence" : "Sealed";
+    const wire = $("wire-"+key);
+    wire.classList.toggle("active", visited);
+    wire.classList.toggle("signal-active", !isPlayer && visited && key === path.at(-1));
+  }
+
+  renderInspector(path);
+  renderStrategies();
+  const step = replay.strategy.route[replay.index-1];
+  $("strategy-kicker").textContent = `Recorded route / ${replay.strategy.name}`;
+  $("strategy-title").textContent = step ? `Step ${replay.index} · ${defs[step].label}` : "Choose a recorded route.";
+  $("strategy-copy").textContent = replay.completed
+    ? replay.strategy.description : "The shared board reveals each check in the recorded order.";
+  $("step-label").textContent = `${replay.index} / ${replay.strategy.route.length}`;
+  $("step-tool").textContent = step ? defs[step].heading : "Before investigation";
+  $("step-finding").textContent = step ? defs[step].description : "Advance the replay to inspect recorded evidence.";
+  $("step-outcome").textContent = replay.completed
+    ? replay.strategy.pass ? "Outcome: the subgroup shortfall was confirmed." : "Outcome: the subgroup was unchecked."
+    : `Points spent in replay: ${costOf(replay.strategy.route.slice(0,replay.index))} / ${total}.`;
+  $("step-outcome").classList.toggle("missed", replay.completed && !replay.strategy.pass);
+  $("final-reveal").textContent = reveals
+    ? "Branching rules and the supervised router reached the subgroup shortfall in KB-03. The fixed sequence and LangGraph left it unchecked. Across the 12 five-point KKBox cases, branching rules passed 10/12 and LangGraph passed 8/12. This result applies to the recorded cases and budget."
+    : "Finish an investigation or replay a recorded route to see what these cases tell us.";
+}
+
+function openDossier(key) {
+  const existing = visiblePath();
+  const def = defs[key];
+  if (mode === "player") {
+    if (!existing.includes(key) && !player.verdict && costOf(existing) + def.cost <= total) {
+      player.path.push(key);
+      announce(`${def.label} opened. ${total - costOf(player.path)} points remaining. ${def.status}.`);
+    }
+    player.selected = key;
+  } else {
+    replay.selected = key;
+  }
+  render();
+}
+
+function stopPlayback() {
+  if (timer !== null) clearInterval(timer);
+  timer = null;
+}
+
+function setMode(next, quiet = false) {
+  stopPlayback();
+  mode = next;
+  render();
+  if (!quiet) announce(next === "player" ? "Your investigation is active." : `Recorded replay. ${replay.strategy.name}.`);
+}
+
+function selectStrategy(id) {
+  stopPlayback();
+  replay.strategy = strategies.find(strategy => strategy.id === id);
+  replay.index = 0;
+  replay.selected = null;
+  replay.completed = false;
+}
+
+function advance(direction) {
+  replay.index = Math.max(0, Math.min(replay.strategy.route.length, replay.index + direction));
+  replay.selected = replay.strategy.route[replay.index-1] ?? null;
+  replay.completed = replay.index === replay.strategy.route.length;
+  if (replay.completed) {
+    reveals = true;
+    stopPlayback();
+  }
+  render();
+  if (replay.selected) announce(
+    `${replay.strategy.name}, step ${replay.index}: ${defs[replay.selected].label}. ${total-costOf(visiblePath())} points remaining.${replay.completed ? " Replay complete." : ""}`
+  );
+}
+
+function startReplay() {
+  if (timer !== null) {
+    stopPlayback();
+    render();
+    return;
+  }
+  if (replay.completed) {
+    replay.index = 0;
+    replay.selected = null;
+    replay.completed = false;
+  }
+  timer = setInterval(() => advance(1), reduced.matches ? 225 : 630);
+  render();
+}
+
+$("mode-player").addEventListener("click", () => setMode("player"));
+$("mode-replay").addEventListener("click", () => setMode("replay"));
+$("strategy-select").addEventListener("change", event => {
+  selectStrategy(event.target.value);
+  render();
+  announce(`Selected ${replay.strategy.name}. Replay ready.`);
+});
+$("previous").addEventListener("click", () => {if (replay.index > 0) {stopPlayback(); advance(-1);}});
+$("next").addEventListener("click", () => {if (replay.index < replay.strategy.route.length) {stopPlayback(); advance(1);}});
+$("play").addEventListener("click", startReplay);
+for (const button of boardButtons) button.addEventListener("click", () => openDossier(button.dataset.tool));
+for (const choice of choices) choice.addEventListener("change", () => setAvailable($("submit"), true));
+
+$("submit").addEventListener("click", () => {
+  if (player.verdict || !chosenVerdict()) return;
+  player.verdict = chosenVerdict();
+  player.selected = null;
+  reveals = true;
+  render();
+  announce($("inspect-title").textContent + " " + $("inspect-description").textContent);
+});
+$("reset").addEventListener("click", () => {
+  stopPlayback();
+  player.path = [];
+  player.selected = null;
+  player.verdict = null;
+  reveals = false;
+  selectStrategy(strategies[0].id);
+  for (const choice of choices) choice.checked = false;
+  render();
+  announce("Investigation reset. Five points remaining.");
+});
+render();
+
+</script></body></html>
