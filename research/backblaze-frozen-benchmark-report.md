@@ -1,4 +1,4 @@
-# Evaluation Integrity Lab · final core benchmark report
+# Worth the Agent? · Final core benchmark report
 
 The frozen benchmark supports running all three diagnostics when they are available. Protocol-aware rules matched run-all at two calls with three fewer attempts. With one call, LangGraph selected a relevant first diagnostic in more issue cases and reported one more supported issue than protocol-aware rules. That benefit came with higher latency and no improvement in strict full passes.
 

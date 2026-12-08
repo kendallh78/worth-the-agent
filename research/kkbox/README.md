@@ -10,7 +10,7 @@ Use the three extracted CSVs from the [KKBox Churn Prediction Challenge](https:/
 ```
 
 1. Create the `kkbox` folder inside the existing `raw` volume and upload the three CSVs. The notebook does not use the listening logs, member profiles, or the earlier label file.
-2. Import [kkbox_churn_evaluation.py](kkbox_churn_evaluation.py) as a Python notebook in the Evaluation Integrity Lab Workspace folder. Use compute with scikit-learn and, if logging is enabled, MLflow.
+2. Import [kkbox_churn_evaluation.py](kkbox_churn_evaluation.py) as a Python notebook in your Databricks project folder. Use compute with scikit-learn and, if logging is enabled, MLflow.
 3. Run the first cell and confirm the `data_dir` widget points to the CSV folder. Optionally set `output_path` to a new file path such as `/Volumes/workspace/evaluation_integrity_lab/raw/exports/kkbox-paired-v1.json`. Set `log_mlflow` to `no` if the experiment is unavailable.
 4. Run the remaining cells. The notebook reports two separately fitted models, their matched evaluation counts, average precision and ROC AUC, recall and false alerts at one fixed threshold, subgroup support, and dates proving which features used future transactions.
 

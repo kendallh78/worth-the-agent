@@ -1,6 +1,6 @@
 # Worth the Agent?
 
-An interactive case study from Evaluation Integrity Lab. Explore a recorded Backblaze hard-drive evaluation, investigate a KKBox churn evaluation on a five-point budget, then compare your decisions with recorded investigators.
+In this interactive case study, explore a recorded Backblaze hard-drive evaluation, investigate a KKBox churn evaluation on a five-point budget, then compare your decisions with recorded investigators.
 
 ## Run locally
 
