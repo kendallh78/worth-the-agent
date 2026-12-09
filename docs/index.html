@@ -204,9 +204,10 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) clamp(15rem, 26%, 20rem);
     align-items: start;
-    gap: clamp(24px, 4vw, 56px);
+    column-gap: clamp(24px, 4vw, 56px);
     margin-bottom: 24px;
   }
+  .findings-intro > .eyebrow { grid-column: 1 / -1; }
   .findings-intro .results-lead, .findings-intro .pass-definition { margin-bottom: 0; }
 }
 
@@ -507,8 +508,8 @@ body { overflow-x: clip; }
 
 <section class="verdict" id="verdict">
   <div class="findings-intro">
+    <div class="eyebrow" style="color:#afd4b5;margin-bottom:18px">THE RESULT / MAKE THE ENGINEERING DECISION</div>
     <div>
-      <div class="eyebrow" style="color:#afd4b5;margin-bottom:18px">THE RESULT / MAKE THE ENGINEERING DECISION</div>
       <h2>So, which approach<br/><em>was worth it?</em></h2>
       <p class="results-lead">We tested whether more sophisticated investigators found problems more reliably. Here are the results across two different experiments—not one combined ranking.</p>
     </div>
