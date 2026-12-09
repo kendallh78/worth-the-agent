@@ -199,6 +199,17 @@
 .results-lead { max-width: 72ch; margin: 22px 0; color: #d6e3d9; line-height: 1.65; }
 .pass-definition { max-width: 76ch; margin: 0 0 24px; padding: 14px 16px; border: 1px solid #52675c; border-radius: 6px; color: #d6e3d9; line-height: 1.55; }
 .pass-definition .eyebrow { margin-bottom: 5px; color: #e7bdd0; }
+@media (min-width: 1100px) {
+  .findings-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(15rem, 26%, 20rem);
+    align-items: start;
+    gap: clamp(24px, 4vw, 56px);
+    margin-bottom: 24px;
+  }
+  .findings-intro .results-lead, .findings-intro .pass-definition { margin-bottom: 0; }
+}
+
 .strategy-summary { margin: 0 0 24px; }
 .strategy-summary dl {
   display: grid;
@@ -494,12 +505,18 @@ body { overflow-x: clip; }
 </div>
 <div class="chapter-end"><a class="chapter-back" href="#constraint">← The constraint</a><a class="primary" href="#verdict">See the findings →</a></div></section>
 
-<section class="verdict" id="verdict"><div class="eyebrow" style="color:#afd4b5;margin-bottom:18px">THE RESULT / MAKE THE ENGINEERING DECISION</div><h2>So, which approach<br/><em>was worth it?</em></h2>
-<p class="results-lead">We tested whether more sophisticated investigators found problems more reliably. Here are the results across two different experiments—not one combined ranking.</p>
-<div class="pass-definition">
-  <div class="eyebrow">What is a pass?</div>
-  <p>A method gets a full pass when it reports every required finding, makes no unsupported claim, and handles missing evidence correctly. A safe “I don’t know yet” can be the right answer.</p>
-</div>
+<section class="verdict" id="verdict">
+  <div class="findings-intro">
+    <div>
+      <div class="eyebrow" style="color:#afd4b5;margin-bottom:18px">THE RESULT / MAKE THE ENGINEERING DECISION</div>
+      <h2>So, which approach<br/><em>was worth it?</em></h2>
+      <p class="results-lead">We tested whether more sophisticated investigators found problems more reliably. Here are the results across two different experiments—not one combined ranking.</p>
+    </div>
+    <div class="pass-definition">
+      <div class="eyebrow">What is a pass?</div>
+      <p>A method gets a full pass when it reports every required finding, makes no unsupported claim, and handles missing evidence correctly. A safe “I don’t know yet” can be the right answer.</p>
+    </div>
+  </div>
 <section class="strategy-summary" aria-labelledby="strategy-summary-title">
   <h3 id="strategy-summary-title">What I built</h3>
   <dl>
