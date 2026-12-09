@@ -2,9 +2,11 @@
 
 In this interactive case study, explore a recorded Backblaze hard-drive evaluation, investigate a KKBox churn evaluation on a five-point budget, then compare your decisions with recorded investigators.
 
-## Run locally
+## Interactive demo
 
-Etiher access [here](https://kendallh78.github.io/worth-the-agent/), or ppen `index.html` in a browser or run `python3 -m http.server 8000` from this directory and open `http://localhost:8000`. 
+[Open the live demo](https://kendallh78.github.io/worth-the-agent/). The [standalone website](docs/index.html) lives in this repository alongside the research.
+
+To preview the site locally, run `python3 -m http.server 8000 --directory docs` from the repository root and open [the local preview](http://127.0.0.1:8000/).
 
 The site uses recorded aggregate evidence and runs as a static page. The Findings chapter presents the two benchmarks separately and includes methodology and limitations.
 
